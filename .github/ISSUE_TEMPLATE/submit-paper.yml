@@ -1,0 +1,113 @@
+name: Submit a Paper
+description: Suggest a new empirical paper or peer-reviewed venue update for the 3-axis LLM-agent world models corpus.
+title: "[Paper] "
+labels: ["paper-submission", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to **Awesome World Models for LLM-Based Agents**!
+        Please confirm that the paper satisfies **both** operational inclusion criteria:
+        1. **Substantive LLM/VLM Agent Host (`pi_theta`)** handling state interpretation, planning, action selection, or policy learning.
+        2. **Actionable World Modeling (`M_phi`)** maintaining latent state (`H=0`), action-conditioned transitions (`H>=1`), adaptive actors, or executable laws.
+
+  - type: input
+    id: title
+    attributes:
+      label: Paper Title
+      placeholder: "e.g., WebDreamer: Is Your LLM Secretly a World Model of the Internet?"
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Paper URL (arXiv or DOI)
+      description: Canonical arXiv abstract URL (`https://arxiv.org/abs/...`) or publisher DOI link.
+      placeholder: "https://arxiv.org/abs/2411.06559"
+    validations:
+      required: true
+
+  - type: input
+    id: venue_year
+    attributes:
+      label: Venue & Year
+      placeholder: "e.g., ICML 2026 or arXiv 2026"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope_group
+    attributes:
+      label: Scope Cohort
+      options:
+        - "Method System (Axis III functional consumption)"
+        - "Evaluation / Benchmark / Diagnostic Probe Study (Section 6)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: axis1_substrate
+    attributes:
+      label: "Axis I: Primary Representational Substrate"
+      options:
+        - "Natural Language & DOM Observations"
+        - "Structured Text & Schemas"
+        - "State Deltas"
+        - "Symbolic Graphs"
+        - "Explicit Belief Carriers"
+        - "Executable Code & PDDL"
+        - "Pixel / Video Rollouts"
+        - "3D / Active-View / Physics"
+        - "Latent & Visual Features"
+        - "Prompt-Only Implicit Probes"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: axis2_coupling
+    attributes:
+      label: "Axis II: WM–Policy Coupling Topology"
+      options:
+        - "Decoupled External Engine"
+        - "Shared-Backbone Loop"
+        - "Deployment-Free Internalized"
+        - "Hybrid / Co-Evolution"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: axis3_consumption
+    attributes:
+      label: "Axis III: Functional Consumption Pathway(s) (Multi-Label)"
+      options:
+        - label: "Epistemic Grounding & Retrieval"
+        - label: "Deliberative Foresight & Search"
+        - label: "Safety Guardrails & Recovery"
+        - label: "Training, Surrogate RL & Co-Evolution"
+        - label: "Evaluation, Benchmarks & Probes"
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Interactive Domain
+      options:
+        - "Web / GUI / OS"
+        - "Code / SWE / Tools"
+        - "Games & Long-Horizon Planning"
+        - "Embodied Robotics & VLN"
+        - "Autonomous Driving"
+        - "Social & User Simulation"
+        - "Scientific & Clinical"
+        - "General Benchmarks & Cross-Domain"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: One-Sentence Contribution Summary
+      description: Crisp English sentence (30-195 chars) summarizing what the world model computes and how the LLM/VLM agent consumes it.
+      placeholder: "Uses an LLM to simulate short natural-language next-page rollouts and value-rank candidate web actions prior to live execution."
+    validations:
+      required: true

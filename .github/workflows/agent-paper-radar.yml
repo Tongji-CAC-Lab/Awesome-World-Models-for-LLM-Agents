@@ -1,0 +1,81 @@
+name: Agent Paper Radar (Draft PR)
+
+on:
+  schedule:
+    # Runs every Monday at 06:00 UTC (adjust to daily '0 6 * * *' if preferred)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Lookback window in days"
+        required: false
+        default: "14"
+      max_results:
+        description: "Max arXiv records to screen"
+        required: false
+        default: "40"
+      dry_run:
+        description: "Run offline dry-run self-test only (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  paper-radar:
+    name: Screen New Papers & Open Draft PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install jsonschema for strict post-triage checks
+        run: python -m pip install --upgrade pip jsonschema
+
+      - name: Run LLM Paper Triage Agent
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python -X utf8 scripts/llm_paper_triage.py --dry-run
+          else
+            python -X utf8 scripts/llm_paper_triage.py \
+              --days "${{ github.event.inputs.days || '14' }}" \
+              --max-results "${{ github.event.inputs.max_results || '40' }}" \
+              --report-out triage_report.md
+          fi
+
+      - name: Check for staged corpus updates
+        id: diff_check
+        run: |
+          if git diff --quiet data/papers.json README.md docs/by_domain.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open Draft Pull Request (Never direct-push to main)
+        if: steps.diff_check.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: radar/automated-paper-update
+          delete-branch: true
+          draft: true
+          commit-message: "chore(radar): stage newly triaged LLM-agent world model papers"
+          title: "[Paper Radar] Newly Triaged LLM-Agent World Model Papers"
+          body-path: triage_report.md
+          labels: |
+            paper-radar
+            needs-maintainer-review

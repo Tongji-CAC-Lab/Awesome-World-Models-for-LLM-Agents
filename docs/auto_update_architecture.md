@@ -1,0 +1,86 @@
+# Automated Paper Radar Architecture: LLM Triage Agent → Draft Pull Request
+
+This document explains why naive keyword scrapers break down on *"world model"* literature and details the production architecture implemented in [`scripts/llm_paper_triage.py`](../scripts/llm_paper_triage.py) and [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml).
+
+---
+
+## 1. Why Pure Keyword Scrapers Fail
+
+In our screening protocol (adapted from PRISMA 2020), broad bibliographic queries for `"world model" + "LLM / agent"` returned **18,263 initial records**, from which **477 full texts** were assessed and **433 empirical studies (2.4%)** survived deduplication and full-text eligibility screening. Pure keyword rules fail along four systematic axes:
+
+| False-Positive Category | Why Keyword Matching Triggers | Why Our Survey Excludes It |
+| :--- | :--- | :--- |
+| **Host-Less Video / 3D World Generators** | Titles prominently mention *"World Model"*, *"Multimodal"*, and *"Interactive"* | No substantive LLM/VLM decision-making host (`pi_theta`) consumes the generated rollout |
+| **Classical Non-LLM MBRL / VLA Policies** | Abstracts mention *"world model"*, *"planning"*, and *"agent"* | Controllers are Dreamer/TD-MPC/diffusion-policy networks without an LLM/VLM host, or standard VLAs without predictive objectives |
+| **Static RAG & Episodic Memory** | Papers call retrieved knowledge graphs *"world knowledge"* or *"agent memory"* | No actionable latent-state filtering (`H=0`) or action-conditioned transition operator (`M_phi`) |
+| **Offline Environment Factories & Opinion Drafts** | Papers discuss *"world models for agents"* conceptually or generate static benchmarks offline | Lacks an empirical agent consumption loop or experimental validation |
+
+Conversely, strict narrow keywords miss valid studies that never put `"world model"` in the title (e.g., active 3D viewpoint exploration or predictive runtime guardrails). High recall requires **broad API retrieval** paired with **semantic criteria-grounded LLM triage**.
+
+---
+
+## 2. Pipeline Architecture
+
+```text
+  [arXiv Atom API]   [HuggingFace Daily Papers]
+  (cs.AI/CL/CV/RO/LG)   (filtered daily feed)
+           \                 /
+            v               v
+     1. Deterministic Deduplication
+        (canonical arXiv ID w/o version, DOI, normalized title vs data/papers.json)
+                    |
+                    v
+     2. Criteria-Grounded LLM Triage (temperature = 0.0, strict JSON output)
+        - Evaluates Criterion 1 (LLM/VLM host) + Criterion 2 (Actionable WM)
+        - Codes Axis I, Axis II, Axis III (multi-label), Domain, Eval Role, Summary
+        - Outputs decision + confidence (0-1) + concise rationale
+                    |
+                    v
+     3. Anti-Hallucination Deterministic Verification
+        - Re-fetches canonical title, authors, year, URL from arXiv Atom API
+        - NEVER trusts LLM-reproduced bibliographic metadata
+        - Validates all enum fields & summary rules against data/schema.json
+                    |
+                    v
+     4. Deterministic Regeneration & CI Validation
+        - Updates data/papers.json + refreshes metadata counts
+        - Runs scripts/build_readme.py (updates README.md & docs/by_domain.md)
+        - Runs scripts/validate_data.py (0 schema/dup/link/sync errors)
+                    |
+                    v
+     5. Human-in-the-Loop Draft Pull Request
+        - peter-evans/create-pull-request opens a DRAFT PR with audit table
+        - NEVER direct-pushes unreviewed entries to main
+```
+
+---
+
+## 3. Prompt & Schema Engineering Safeguards
+
+1. **Explicit Inclusion + Exclusion Anchoring:** The system prompt in `scripts/llm_paper_triage.py` embeds both operational criteria and all four explicit exclusion classes (host-less video generators, non-LLM MBRL, static RAG/memory, offline factories/position drafts).
+2. **Closed-Vocabulary Enum Enforcement:** Every taxonomy field (`axis1_substrate`, `axis2_coupling`, `axis3_consumption`, `domain`, `eval_role`, `scope_group`) is constrained to the exact string enums declared in [`data/schema.json`](../data/schema.json). Any out-of-vocabulary LLM output is automatically discarded before touching `data/papers.json`.
+3. **Confidence Gating:** Candidates below `--min-confidence` (default `0.75`) are logged in the triage report as rejected/borderline rather than staged into the corpus.
+4. **Bibliographic Grounding (Zero Hallucinated Citations):** Title, author array, publication year, and canonical `https://arxiv.org/abs/<id>` URL are always populated deterministically from the official arXiv Atom API XML response—never copied from LLM completions.
+
+---
+
+## 4. Provider Flexibility & Operating Cost
+
+`scripts/llm_paper_triage.py` uses **zero third-party pip packages** (standard library `urllib` + `xml.etree.ElementTree`) and supports three API backends via environment variables:
+
+| Provider | `LLM_PROVIDER` | Required Secret | Default Model | Typical Weekly Cost (~30–50 novel abstracts) |
+| :--- | :---: | :--- | :--- | :---: |
+| **OpenAI-Compatible** | `openai` | `OPENAI_API_KEY` (+ optional `OPENAI_BASE_URL`) | `gpt-4o-mini` | ~\$0.01 – \$0.03 / week |
+| **Google Gemini** | `gemini` | `GEMINI_API_KEY` | `gemini-2.5-flash` | ~\$0.01 – \$0.02 / week |
+| **Anthropic Claude** | `anthropic` | `ANTHROPIC_API_KEY` | `claude-3-5-haiku-latest` | ~\$0.03 – \$0.06 / week |
+
+*(Each paper screening call consumes ~900 input tokens and ~220 output tokens at `temperature=0.0`, making automated weekly screening effectively negligible in cost while keeping human maintainers strictly in control via Draft PR review.)*
+
+---
+
+## 5. Governance: Draft PRs Only
+
+In [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml):
+- The workflow checks out `main`, runs `scripts/llm_paper_triage.py`, and exits cleanly with zero commits if no novel high-confidence papers are found.
+- When new papers pass verification and `validate_data.py`, `peter-evans/create-pull-request@v7` creates or updates a **Draft Pull Request** (`draft: true`) containing a Markdown audit table showing each paper's link, assigned 3-axis codes, confidence score, and LLM rationale.
+- Maintainers inspect the diff, adjust any nuanced taxonomy labels or promote venue metadata if needed, and merge only after `ci-validate.yml` passes green.
