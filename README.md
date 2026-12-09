@@ -9,9 +9,9 @@
   </picture>
 </a>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Papers](https://img.shields.io/badge/Papers-433-1d6f72?style=flat-square)](#latest-papers) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Papers](https://img.shields.io/badge/Papers-443-1d6f72?style=flat-square)](#latest-papers) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
 
-**433 audited papers** (`365` method systems + `68` evaluation studies) | **181** peer-reviewed, **252** preprints | **Last updated:** `2026-12-05`
+**443 audited papers** (`373` method systems + `70` evaluation studies) | **182** peer-reviewed, **261** preprints | **Last updated:** `2026-12-09`
 
 </div>
 
@@ -27,9 +27,9 @@ A continuously updated reading list of empirical research on **world models for 
 
 2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and 145-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:
 
-- **Substrates (`N = 433`):** `354` symbolic/programmatic, `75` non-text (`27` pixel/video, `11` 3D/physics, `37` latent), and `4` prompt-only implicit probes.
-- **Training & Coupling:** `203` / `433` (`46.9%`) train a world model; `268` use external engines, `101` share the backbone, `48` internalize dynamics for zero test-time calls, and `16` co-evolve.
-- **Evaluation Reality:** `409` papers (`94.5%`) report empirical negative results (top failure: compute/latency overhead at `20.6%`), and only `36 / 433` (`8.3%`) satisfy all four methodological rigor checks.
+- **Substrates (`N = 443`):** `360` symbolic/programmatic, `78` non-text (`28` pixel/video, `12` 3D/physics, `38` latent), and `5` prompt-only implicit probes.
+- **Training & Coupling:** `203 / 433` (`46.9%`) in the audited core train a world model; across all `443` tracked papers, `275` use external engines, `102` share the backbone, `49` internalize dynamics for zero test-time calls, and `17` co-evolve.
+- **Evaluation Reality (`N = 433` survey snapshot):** `409` papers (`94.5%`) report empirical negative results (top failure: compute/latency overhead at `20.6%`), and only `36 / 433` (`8.3%`) satisfy all four methodological rigor checks.
 
 <p align="center">
   <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>
@@ -37,7 +37,8 @@ A continuously updated reading list of empirical research on **world models for 
 
 ## News
 
-- **`[2026-12-05]`** Released the structured **433-paper corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** ([`data/transfer_audit_145.json`](data/transfer_audit_145.json)), organized both **chronologically** and **by taxonomy**.
+- **`[2026-12-09]`** Added **10 new verified papers** (living list **`443` papers**; core survey audit remains anchored at `N = 433` through `2026-12-05`), synced peer-reviewed venue labels (`181 / 433` in core, `182 / 443` overall), and updated Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.
+- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** ([`data/transfer_audit_145.json`](data/transfer_audit_145.json)), organized both **chronologically** and **by taxonomy**.
 - **`[Automation]`** Enabled a weekly GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs.
 - **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).
 
@@ -50,26 +51,26 @@ A continuously updated reading list of empirical research on **world models for 
 ## Table of Contents
 
 - [**Latest Papers** *(Chronological, newest first)*](#latest-papers)
-  - [**Year 2026** (296)](#year-2026)
+  - [**Year 2026** (306)](#year-2026)
   - [**Year 2025** (87)](#year-2025)
   - [**Year 2024** (37)](#year-2024)
   - [**Year 2023** (13)](#year-2023)
 - [**Papers by Category** *(Three-Axis Taxonomy)*](#papers-by-category)
   - [**1. Representational Substrates (Axis I)**](#1-representational-substrates-axis-i)
-    - [1.1 Natural Language & DOM Observations (59)](#substrate-natural-language-dom)
+    - [1.1 Natural Language & DOM Observations (60)](#substrate-natural-language-dom)
     - [1.2 Structured Text & Schemas (83)](#substrate-structured-text-schemas)
-    - [1.3 State Deltas (35)](#substrate-state-deltas)
-    - [1.4 Symbolic Graphs (59)](#substrate-symbolic-graphs)
-    - [1.5 Explicit Belief Carriers (53)](#substrate-explicit-belief-carriers)
-    - [1.6 Executable Code & PDDL (65)](#substrate-executable-code-pddl)
-    - [1.7 Pixel / Video Rollouts (27)](#substrate-pixel-video-rollouts)
-    - [1.8 3D / Active-View / Physics (11)](#substrate-3d-active-view-physics)
-    - [1.9 Latent & Visual Features (37)](#substrate-latent-visual-features)
-    - [1.10 Prompt-Only Implicit Probes (4)](#substrate-prompt-only-implicit-probes)
+    - [1.3 State Deltas (36)](#substrate-state-deltas)
+    - [1.4 Symbolic Graphs (61)](#substrate-symbolic-graphs)
+    - [1.5 Explicit Belief Carriers (54)](#substrate-explicit-belief-carriers)
+    - [1.6 Executable Code & PDDL (66)](#substrate-executable-code-pddl)
+    - [1.7 Pixel / Video Rollouts (28)](#substrate-pixel-video-rollouts)
+    - [1.8 3D / Active-View / Physics (12)](#substrate-3d-active-view-physics)
+    - [1.9 Latent & Visual Features (38)](#substrate-latent-visual-features)
+    - [1.10 Prompt-Only Implicit Probes (5)](#substrate-prompt-only-implicit-probes)
   - [**2. Coupling Topologies (Axis II)**](#2-coupling-topologies-axis-ii) *(full view: [by_coupling.md](docs/by_coupling.md))*
   - [**3. Agent Consumption Roles (Axis III)**](#3-agent-consumption-roles-axis-iii) *(full view: [by_consumption.md](docs/by_consumption.md))*
   - [**4. Interactive World Domains**](#4-interactive-world-domains) *(full view: [by_domain.md](docs/by_domain.md))*
-  - [**5. Evaluation & Benchmarks** (68)](#5-evaluation-and-benchmarks)
+  - [**5. Evaluation & Benchmarks** (70)](#5-evaluation-and-benchmarks)
   - [**6. Related Surveys**](#6-related-surveys)
 - [**Data, Analysis & Multi-Axis Views**](#data-analysis-and-multi-axis-views)
 - [**Contributing & Auto-Update**](#contributing-and-auto-update)
@@ -79,312 +80,322 @@ A continuously updated reading list of empirical research on **world models for 
 
 # Latest Papers
 
-All **433 papers** sorted chronologically (newest first by `YYYY.MM`). Recent papers are expanded by default; click any collapsible bar to view earlier entries from that year.
+All **443 papers** sorted chronologically (newest first by `YYYY.MM`). Recent papers are expanded by default; click any collapsible bar to view earlier entries from that year.
 
 <a id="year-2026"></a>
 
-## Year 2026 (296 papers)
+## Year 2026 (306 papers)
 
-1. `[arXiv 2026.12]` **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs [[paper]](https://arxiv.org/abs/2612.06157)
-2. `[arXiv 2026.12]` **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents [[paper]](https://arxiv.org/abs/2612.04946)
-3. `[arXiv 2026.12]` From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making [[paper]](https://arxiv.org/abs/2612.03548)
-4. `[arXiv 2026.12]` **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation [[paper]](https://arxiv.org/abs/2612.03051)
-5. `[arXiv 2026.12]` **FaB-Fly**: Foresight and Backtracking for Aerial Vision-and-Language Navigation [[paper]](https://arxiv.org/abs/2612.01211)
-6. `[arXiv 2026.12]` **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents [[paper]](https://arxiv.org/abs/2612.00802)
-7. `[arXiv 2026.11]` **RoMA**: VLM as Universal Robot Policy via Environment Scaling [[paper]](https://arxiv.org/abs/2611.41797)
-8. `[arXiv 2026.11]` **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models [[paper]](https://arxiv.org/abs/2611.41270)
-9. `[arXiv 2026.11]` **ForeSay**: Reading World-Model Predictions with Language [[paper]](https://arxiv.org/abs/2611.41120)
-10. `[arXiv 2026.11]` Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models [[paper]](https://arxiv.org/abs/2611.41017)
-11. `[arXiv 2026.11]` **AWAM-0**: Agentic World Action Model for Embodied Intelligence [[paper]](https://arxiv.org/abs/2611.39553)
-12. `[arXiv 2026.11]` **PAN 2**: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning [[paper]](https://arxiv.org/abs/2611.38268)
-13. `[arXiv 2026.11]` **PlaySmith**: From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model [[paper]](https://arxiv.org/abs/2611.35702)
-14. `[arXiv 2026.11]` Do We Still Need Reinforcement Learning When We Can Read the World Model? [[paper]](https://arxiv.org/abs/2611.34656)
-15. `[arXiv 2026.11]` Economic World Model [[paper]](https://arxiv.org/abs/2611.32663)
-16. `[arXiv 2026.11]` **ActField**: Learning Action Effects as Continuous-Time Latent Dynamics [[paper]](https://arxiv.org/abs/2611.30659)
-17. `[2026.11, NeurIPS 2026]` Seeing Together, Acting Apart: Shared Environmental Understanding for Multi-Robot Navigation [[paper]](https://arxiv.org/abs/2611.30310)
-18. `[arXiv 2026.11]` **Persuasion from Within**: Model-Based Insider Attacks in Multi-Agent LLM Debate and Consensus [[paper]](https://arxiv.org/abs/2611.28660)
-19. `[arXiv 2026.11]` Beyond Future Views: Exploring Future-State World Models for Vision-Language Navigation [[paper]](https://arxiv.org/abs/2611.27418)
-20. `[arXiv 2026.11]` **Verify2Act**: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans [[paper]](https://arxiv.org/abs/2611.25243)
-21. `[arXiv 2026.11]` Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness [[paper]](https://arxiv.org/abs/2611.22432)
-22. `[arXiv 2026.11]` Macro Control and Capability Evaluation of Black-Box World Models: A Two-Regime Framework for LLM-Agent Markets [[paper]](https://arxiv.org/abs/2611.19311)
-23. `[arXiv 2026.11]` Large language models as oncology world models [[paper]](https://arxiv.org/abs/2611.18994)
-24. `[arXiv 2026.11]` **POSG-Eval**: Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning [[paper]](https://arxiv.org/abs/2611.14419)
-25. `[arXiv 2026.11]` **ShopMind**: A Mental World Model for Personalized and Realistic E-Commerce User Simulation [[paper]](https://arxiv.org/abs/2611.11897)
-26. `[arXiv 2026.11]` **WorldMind**: Test-Time Scaling for Visual Spatial Reasoning Through Latent World Simulation [[paper]](https://arxiv.org/abs/2611.10151)
-27. `[arXiv 2026.11]` Toward the Era of Agentic Embodied Intelligence [[paper]](https://arxiv.org/abs/2611.09124)
-28. `[arXiv 2026.11]` **MKD2World**: A Typed Spatial Markdown World Model for Web Agents [[paper]](https://arxiv.org/abs/2611.06544)
-29. `[arXiv 2026.11]` **Jev with Foresight**: Safe Language-Guided Autonomous Driving via a Language World Model [[paper]](https://arxiv.org/abs/2611.05448)
-30. `[arXiv 2026.11]` **RAG-PJ**: Computer-Use Agents Gain Little Benefit from a World Model When Conditioned on Tutorials [[paper]](https://arxiv.org/abs/2611.04073)
-31. `[arXiv 2026.11]` Can You Predict the Next Mind in the Symphony? Toward Multi-Turn Multi-Party Mental World Modeling [[paper]](https://arxiv.org/abs/2611.02988)
-32. `[arXiv 2026.11]` **Predictive Guardrails Audit**: Predictive Safety Guardrails Do Not Always Make LLM Agents Safer [[paper]](https://arxiv.org/abs/2611.02815)
-33. `[2026.11, IEEE ICTAI 2026]` Creating Hybrid Interactive Narrative Systems with LLM: From Formal Description to Evaluation [[paper]](https://arxiv.org/abs/2611.02807)
-34. `[arXiv 2026.11]` **RUBRICWORLD**: World Model-Guided Rubric Optimization for LLM Graders [[paper]](https://arxiv.org/abs/2611.01986)
-35. `[2026.11, NeurIPS 2026]` **SCOUT**: Planning under Occlusion via Object-Centric World Model Rollouts [[paper]](https://arxiv.org/abs/2611.01600)
-36. `[arXiv 2026.11]` **WorldSketch**: Sketching World Models for Zero-Shot Mobile Manipulation [[paper]](https://arxiv.org/abs/2611.00513)
+1. `[arXiv 2026.12]` **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents [[paper]](https://arxiv.org/abs/2612.13675)
+2. `[arXiv 2026.12]` **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents [[paper]](https://arxiv.org/abs/2612.13437)
+3. `[arXiv 2026.12]` **HAWM**: Height-Aware World Modeling for Continuous Vision-and-Language Navigation [[paper]](https://arxiv.org/abs/2612.13264)
+4. `[arXiv 2026.12]` **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis [[paper]](https://arxiv.org/abs/2612.13258)
+5. `[arXiv 2026.12]` **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling [[paper]](https://arxiv.org/abs/2612.13192)
+6. `[arXiv 2026.12]` **WebLinker**: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents [[paper]](https://arxiv.org/abs/2612.13085)
+7. `[arXiv 2026.12]` **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning [[paper]](https://arxiv.org/abs/2612.13006)
+8. `[arXiv 2026.12]` **The Idea Gap**: Why Open LLM Agents Fail New Environments [[paper]](https://arxiv.org/abs/2612.08999)
+9. `[arXiv 2026.12]` **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs [[paper]](https://arxiv.org/abs/2612.06157)
+10. `[arXiv 2026.12]` **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents [[paper]](https://arxiv.org/abs/2612.04946)
+11. `[arXiv 2026.12]` From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making [[paper]](https://arxiv.org/abs/2612.03548)
+12. `[arXiv 2026.12]` **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation [[paper]](https://arxiv.org/abs/2612.03051)
+13. `[arXiv 2026.12]` **WASD**: Writing Agents Steer Dreams [[paper]](https://arxiv.org/abs/2612.02446)
+14. `[arXiv 2026.12]` **FaB-Fly**: Foresight and Backtracking for Aerial Vision-and-Language Navigation [[paper]](https://arxiv.org/abs/2612.01211)
+15. `[arXiv 2026.12]` **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents [[paper]](https://arxiv.org/abs/2612.00802)
+16. `[arXiv 2026.11]` **RoMA**: VLM as Universal Robot Policy via Environment Scaling [[paper]](https://arxiv.org/abs/2611.41797)
+17. `[arXiv 2026.11]` **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models [[paper]](https://arxiv.org/abs/2611.41270)
+18. `[arXiv 2026.11]` **ForeSay**: Reading World-Model Predictions with Language [[paper]](https://arxiv.org/abs/2611.41120)
+19. `[arXiv 2026.11]` Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models [[paper]](https://arxiv.org/abs/2611.41017)
+20. `[arXiv 2026.11]` **AWAM-0**: Agentic World Action Model for Embodied Intelligence [[paper]](https://arxiv.org/abs/2611.39553)
+21. `[arXiv 2026.11]` **PAN 2**: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning [[paper]](https://arxiv.org/abs/2611.38268)
+22. `[arXiv 2026.11]` **PlaySmith**: From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model [[paper]](https://arxiv.org/abs/2611.35702)
+23. `[arXiv 2026.11]` Do We Still Need Reinforcement Learning When We Can Read the World Model? [[paper]](https://arxiv.org/abs/2611.34656)
+24. `[arXiv 2026.11]` Economic World Model [[paper]](https://arxiv.org/abs/2611.32663)
+25. `[arXiv 2026.11]` **ActField**: Learning Action Effects as Continuous-Time Latent Dynamics [[paper]](https://arxiv.org/abs/2611.30659)
+26. `[2026.11, NeurIPS 2026]` Seeing Together, Acting Apart: Shared Environmental Understanding for Multi-Robot Navigation [[paper]](https://arxiv.org/abs/2611.30310)
+27. `[arXiv 2026.11]` **Persuasion from Within**: Model-Based Insider Attacks in Multi-Agent LLM Debate and Consensus [[paper]](https://arxiv.org/abs/2611.28660)
+28. `[arXiv 2026.11]` Beyond Future Views: Exploring Future-State World Models for Vision-Language Navigation [[paper]](https://arxiv.org/abs/2611.27418)
+29. `[arXiv 2026.11]` **Verify2Act**: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans [[paper]](https://arxiv.org/abs/2611.25243)
+30. `[arXiv 2026.11]` Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness [[paper]](https://arxiv.org/abs/2611.22432)
+31. `[arXiv 2026.11]` Macro Control and Capability Evaluation of Black-Box World Models: A Two-Regime Framework for LLM-Agent Markets [[paper]](https://arxiv.org/abs/2611.19311)
+32. `[arXiv 2026.11]` Large language models as oncology world models [[paper]](https://arxiv.org/abs/2611.18994)
+33. `[arXiv 2026.11]` **POSG-Eval**: Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning [[paper]](https://arxiv.org/abs/2611.14419)
+34. `[arXiv 2026.11]` **ShopMind**: A Mental World Model for Personalized and Realistic E-Commerce User Simulation [[paper]](https://arxiv.org/abs/2611.11897)
+35. `[arXiv 2026.11]` **WorldMind**: Test-Time Scaling for Visual Spatial Reasoning Through Latent World Simulation [[paper]](https://arxiv.org/abs/2611.10151)
+36. `[arXiv 2026.11]` Toward the Era of Agentic Embodied Intelligence [[paper]](https://arxiv.org/abs/2611.09124)
+37. `[arXiv 2026.11]` **MKD2World**: A Typed Spatial Markdown World Model for Web Agents [[paper]](https://arxiv.org/abs/2611.06544)
+38. `[arXiv 2026.11]` **Jev with Foresight**: Safe Language-Guided Autonomous Driving via a Language World Model [[paper]](https://arxiv.org/abs/2611.05448)
+39. `[arXiv 2026.11]` **RAG-PJ**: Computer-Use Agents Gain Little Benefit from a World Model When Conditioned on Tutorials [[paper]](https://arxiv.org/abs/2611.04073)
+40. `[arXiv 2026.11]` Can You Predict the Next Mind in the Symphony? Toward Multi-Turn Multi-Party Mental World Modeling [[paper]](https://arxiv.org/abs/2611.02988)
+41. `[arXiv 2026.11]` **Predictive Guardrails Audit**: Predictive Safety Guardrails Do Not Always Make LLM Agents Safer [[paper]](https://arxiv.org/abs/2611.02815)
+42. `[2026.11, IEEE ICTAI 2026]` Creating Hybrid Interactive Narrative Systems with LLM: From Formal Description to Evaluation [[paper]](https://arxiv.org/abs/2611.02807)
+43. `[arXiv 2026.11]` **RUBRICWORLD**: World Model-Guided Rubric Optimization for LLM Graders [[paper]](https://arxiv.org/abs/2611.01986)
+44. `[2026.11, NeurIPS 2026]` **SCOUT**: Planning under Occlusion via Object-Centric World Model Rollouts [[paper]](https://arxiv.org/abs/2611.01600)
+45. `[arXiv 2026.11]` **WorldSketch**: Sketching World Models for Zero-Shot Mobile Manipulation [[paper]](https://arxiv.org/abs/2611.00513)
 
 <details>
-<summary><strong>View earlier 260 papers from 2026 (2026–2026.10)</strong></summary>
+<summary><strong>View earlier 261 papers from 2026 (2026–2026.10)</strong></summary>
 
-37. `[arXiv 2026.10]` **AWM (Read-Grounded)**: Agentic World Modeling for Agent Test-Time Scaling without Environment Replica [[paper]](https://arxiv.org/abs/2610.40927)
-38. `[arXiv 2026.10]` Vision-Language Agents Can Learn in Their Own Latent Worlds [[paper]](https://arxiv.org/abs/2610.36925)
-39. `[arXiv 2026.10]` How Humans Learn Unfamiliar Worlds: A Think-Aloud Dataset on ARC-AGI-3 [[paper]](https://arxiv.org/abs/2610.34523)
-40. `[2026.10, NeurIPS 2026]` **Social-WM-EvalGap**: The Social World Model Evaluation Gap [[paper]](https://arxiv.org/abs/2610.33014)
-41. `[arXiv 2026.10]` Anticipating Social Consequences with Distributional World Models [[paper]](https://arxiv.org/abs/2610.30657)
-42. `[arXiv 2026.10]` From Single-Actor Environments to Multi-Actor Event Worlds: Can LLMs Be Event World Models? [[paper]](https://arxiv.org/abs/2610.30488)
-43. `[arXiv 2026.10]` Agentic World Action Models [[paper]](https://arxiv.org/abs/2610.30136)
-44. `[arXiv 2026.10]` Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model [[paper]](https://arxiv.org/abs/2610.29139)
-45. `[arXiv 2026.10]` Self-Improving Agents with World Model Predictive Paths [[paper]](https://arxiv.org/abs/2610.28945)
-46. `[arXiv 2026.10]` **LAMB**: Latent Multi-Hypothesis Beliefs for Long-Horizon Large Language Agents [[paper]](https://arxiv.org/abs/2610.26955)
-47. `[arXiv 2026.10]` **Agima**: Train An Imaginative Agent [[paper]](https://arxiv.org/abs/2610.26845)
-48. `[2026.10, NeurIPS 2026]` **EmbodiedWorld-200K**: Toward Embodied World Agents via Embodied-Planning Dataset and Interactive World Models [[paper]](https://arxiv.org/abs/2610.25959)
-49. `[2026.10, Findings EMNLP 2026]` **TESS**: LLM-guided Translation, Exploration, Simulation, and Search for Embodied Task Planning [[paper]](https://arxiv.org/abs/2610.25930)
-50. `[2026.10, NeurIPS 2026]` From Views to Worlds: Active Exploration over 3D Worlds for Vision-Language Models [[paper]](https://arxiv.org/abs/2610.24676)
-51. `[2026.10, NeurIPS 2026]` Axiomatic World Modeling for Physics Reasoning [[paper]](https://arxiv.org/abs/2610.24519)
-52. `[arXiv 2026.10]` Beyond Next-Screen Prediction: The Decision Value of GUI World Models [[paper]](https://arxiv.org/abs/2610.24372)
-53. `[arXiv 2026.10]` Language Models Learn to Improve Language Models [[paper]](https://arxiv.org/abs/2610.23344)
-54. `[arXiv 2026.10]` **LAW**: Unifying Language, Action, and World Modeling for Agentic Physical Intelligence [[paper]](https://arxiv.org/abs/2610.23334)
-55. `[arXiv 2026.10]` **GlobeBench**: Evaluating Text-Based World Model Capabilities for Scalable Environment Simulations [[paper]](https://arxiv.org/abs/2610.22708)
-56. `[arXiv 2026.10]` **OntoAct**: Hypothesis-Based Neuro-Symbolic Agents through Ontological Abstraction [[paper]](https://arxiv.org/abs/2610.21983)
-57. `[arXiv 2026.10]` **CoWorld Reasoner**: Agentic Multimodal Reasoning with the Evolving Video World Model-Driven Harness [[paper]](https://arxiv.org/abs/2610.21910)
-58. `[arXiv 2026.10]` Look Before You Restore: Learning to Predict Before Acting for Agentic Image Restoration [[paper]](https://arxiv.org/abs/2610.20384)
-59. `[arXiv 2026.10]` **Model What Matters**: Decision-Guided Selective World Modeling for Language Agents [[paper]](https://arxiv.org/abs/2610.19642)
-60. `[arXiv 2026.10]` Write Once, Plan Many: Building Reusable Visual Planning Systems from One Scene [[paper]](https://arxiv.org/abs/2610.19234)
-61. `[arXiv 2026.10]` Failure Recovery via Belief Updates and World Modeling for Long-Horizon Agents [[paper]](https://arxiv.org/abs/2610.18082)
-62. `[arXiv 2026.10]` **CivWorldBench**: Evaluating Language World Models in Structured Multi-Agent Sandbox Worlds [[paper]](https://arxiv.org/abs/2610.16450)
-63. `[arXiv 2026.10]` **ANTE**: Anticipate, Then Execute -- Learning Internal World Models for Coding Agents from Verified Beliefs [[paper]](https://arxiv.org/abs/2610.15368)
-64. `[arXiv 2026.10]` **ObsSpec**: Accelerating Agentic Reinforcement Learning with Observation Speculation [[paper]](https://arxiv.org/abs/2610.15246)
-65. `[arXiv 2026.10]` **ExeWorldBench**: Benchmarking Code-Based Executable 3D World Modeling [[paper]](https://arxiv.org/abs/2610.15166)
-66. `[arXiv 2026.10]` Latent World Action Model for GUI Agents [[paper]](https://arxiv.org/abs/2610.14228)
-67. `[arXiv 2026.10]` Predict Before You Modify: Learning Improvement Dynamics for Self-Evolving Agents [[paper]](https://arxiv.org/abs/2610.13991)
-68. `[arXiv 2026.10]` Training User Simulators with Latent Intrinsic Feedback [[paper]](https://arxiv.org/abs/2610.13617)
-69. `[arXiv 2026.10]` **JANUS**: Enhancing Long-Horizon Autonomous Research with Co-Evolving World Models [[paper]](https://arxiv.org/abs/2610.13194)
-70. `[arXiv 2026.10]` **RoleWorld**: Knowledge Transfer in World Modeling with Functional Role Abstractions [[paper]](https://arxiv.org/abs/2610.13172)
-71. `[arXiv 2026.10]` **EvoBelief**: Falsifiable World Models for Self-Improving LLM Agents [[paper]](https://arxiv.org/abs/2610.12789)
-72. `[arXiv 2026.10]` Language Models as AI Research World Models [[paper]](https://arxiv.org/abs/2610.12235)
-73. `[arXiv 2026.10]` Right Screen, Wrong Transition: World Models as Verifiers for GUI Agents [[paper]](https://arxiv.org/abs/2610.11942)
-74. `[arXiv 2026.10]` **MEMENTO 3**: Model-Based Recursive Self-Improvement through Reflective Rulebooks [[paper]](https://arxiv.org/abs/2610.11794)
-75. `[arXiv 2026.10]` Safe, Persistent, and Evolving Agent Harness for Understanding Partially Observable Worlds [[paper]](https://arxiv.org/abs/2610.11552)
-76. `[arXiv 2026.10]` Environmental Feedback Modeling Matters: Rethinking Feedback Treatment in Agentic Hindsight Self-Distillation [[paper]](https://arxiv.org/abs/2610.11384)
-77. `[arXiv 2026.10]` **LLM-IDEA**: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models [[paper]](https://arxiv.org/abs/2610.11253)
-78. `[arXiv 2026.10]` **MemoWM**: How World Models Change What Agents Need to Remember [[paper]](https://arxiv.org/abs/2610.10778)
-79. `[arXiv 2026.10]` **MIMESIS**: Learning User Simulators as Training Environments for Interactive Agents [[paper]](https://arxiv.org/abs/2610.09484)
-80. `[arXiv 2026.10]` **AdvSim2Real**: Training Web Agents Against Adaptive Prompt Injection in a Web World Model [[paper]](https://arxiv.org/abs/2610.08773)
-81. `[arXiv 2026.10]` **WorldSolver**: Can LLM Agents Simulate the Physical Dynamics via Solver Generation? [[paper]](https://arxiv.org/abs/2610.08720)
-82. `[arXiv 2026.10]` **latent-SR**: Long-Horizon Textual World Modeling through Structured Reasoning [[paper]](https://arxiv.org/abs/2610.06637)
-83. `[arXiv 2026.10]` From Traces to Agentic Worlds: Agentic Language World Models for Interactive Environment Simulation [[paper]](https://arxiv.org/abs/2610.06100)
-84. `[arXiv 2026.10]` **Imagine to Act**: High-Fidelity Data Synthesis via Image Editing World Model for Scalable GUI Agent Training [[paper]](https://arxiv.org/abs/2610.05861)
-85. `[arXiv 2026.10]` **Software World Models**: From Consequence Prediction to Decision Value [[paper]](https://arxiv.org/abs/2610.04940)
-86. `[arXiv 2026.10]` **CURIO**: Curiosity-Driven Test-Time Learning for Open-Ended Discovery [[paper]](https://arxiv.org/abs/2610.04851)
-87. `[arXiv 2026.10]` **Video2World**: Benchmarking Coding Agents for Interactive World Modeling from Embodied Videos [[paper]](https://arxiv.org/abs/2610.04432)
-88. `[arXiv 2026.10]` **PB-GRPO**: Learning Socially Adaptive LLM Agents from Persona-Driven Simulation with Preference-Batched GRPO [[paper]](https://arxiv.org/abs/2610.04132)
-89. `[2026.10, NeurIPS 2026]` **ReFract**: Benchmarking Perspective Awareness in Language Model Agents with Text World Models [[paper]](https://arxiv.org/abs/2610.03356)
-90. `[2026.10, Findings EMNLP 2026]` **EpiWorld**: Grounding LLM Policy Agents in Epidemiological World Models [[paper]](https://arxiv.org/abs/2610.02744)
-91. `[arXiv 2026.10]` **Ego2World**: Compiling Egocentric Cooking Videos into Executable Worlds for Belief-State Planning [[paper]](https://arxiv.org/abs/2610.02715)
-92. `[arXiv 2026.10]` How To Train Your World Model: Fine-tuning vs RAG for LM-based World Modeling [[paper]](https://arxiv.org/abs/2610.02542)
-93. `[arXiv 2026.10]` **Mimir**: Physics-Grounded LLM Agents for Long-Horizon Irrigation Control [[paper]](https://arxiv.org/abs/2610.02038)
-94. `[arXiv 2026.10]` **AutoGUIWorld**: Image Generators as Visual World Models for GUI Agent [[paper]](https://arxiv.org/abs/2610.01215)
-95. `[2026.10, NeurIPS 2026]` **Kepler**: Auditable World Models for ARC-AGI-3 [[paper]](https://arxiv.org/abs/2610.00834)
-96. `[arXiv 2026.10]` When Do Causal World Models Help Modular LLM Agents [[paper]](https://arxiv.org/abs/2610.00012)
-97. `[arXiv 2026.10]` Heavy-Tailed Memory Traces in Long-Horizon Language Agents [[paper]](https://arxiv.org/abs/2610.00010)
-98. `[arXiv 2026.09]` **Schema**: Discovering Unknown Environments via Agentic Program Induction [[paper]](https://arxiv.org/abs/2609.39140)
-99. `[arXiv 2026.09]` **Asking the World**: Generalist Physical Reasoning through Agentic World Modeling and Probing [[paper]](https://arxiv.org/abs/2609.39135)
-100. `[2026.09, NeurIPS 2026]` Beyond Prediction: Steering VLM Agents with Retrospective World Modeling [[paper]](https://arxiv.org/abs/2609.39101)
-101. `[arXiv 2026.09]` **EVOKE**: Eliciting World Knowledge in Agents for Transferable Decision-Making [[paper]](https://arxiv.org/abs/2609.38334)
-102. `[arXiv 2026.09]` **PrecogUI**: Proactive GUI Agents via Pre-cognitive Simulation and Experience Retrieval [[paper]](https://arxiv.org/abs/2609.36923)
-103. `[arXiv 2026.09]` **DEEPREWIND**: Predicting and Repairing Premature Commitments in Deep Research Agents [[paper]](https://arxiv.org/abs/2609.36344)
-104. `[2026.09, ACM ICMR 2026]` **Lookahead-R**: Budget-Aware Tool Retrieval via Execution-Centric Planning [[paper]](https://arxiv.org/abs/2609.35811)
-105. `[arXiv 2026.09]` Before Acting, Change the State: Prospective State Intervention for Web Agents under Deceptive Interfaces [[paper]](https://arxiv.org/abs/2609.34974)
-106. `[arXiv 2026.09]` Proactive Dialogue Policy Optimization via Cognitive-State Transition [[paper]](https://arxiv.org/abs/2609.34948)
-107. `[arXiv 2026.09]` **CompoWorld**: Compositional Environment Scaling for General Agents [[paper]](https://arxiv.org/abs/2609.33665)
-108. `[arXiv 2026.09]` Does Learning to Predict the World Help Agents Act? Auditing World-Model PostTraining [[paper]](https://arxiv.org/abs/2609.33335)
-109. `[arXiv 2026.09]` **World Agent**: Can Language Models Keep a World Running? [[paper]](https://arxiv.org/abs/2609.32692)
-110. `[arXiv 2026.09]` The GUI Is Not the State: Diagnosing State Aliasing in GUI World Models [[paper]](https://arxiv.org/abs/2609.32679)
-111. `[arXiv 2026.09]` **COUNTERMEM**: World-Model Verified Counter-Factual Memory for Language Agents [[paper]](https://arxiv.org/abs/2609.31874)
-112. `[arXiv 2026.09]` **Agent-Editing World Model**: Rethinking World Modeling for LLM Agents [[paper]](https://arxiv.org/abs/2609.28416)
-113. `[arXiv 2026.09]` World State Generator [[paper]](https://arxiv.org/abs/2609.24744)
-114. `[arXiv 2026.09]` Few-Shot Demonstrations Elicit the Use of In-Context World Representations in LLMs [[paper]](https://arxiv.org/abs/2609.24352)
-115. `[arXiv 2026.09]` **GAVEL**: Graph World Models for Verified and Efficient Long-Horizon LLM Task Planning [[paper]](https://arxiv.org/abs/2609.19315)
-116. `[arXiv 2026.09]` **World Model Science**: Self-Organized Criticality, Weak Chaos, and Metastable Belief Dynamics in Long-Horizon LLM Agents [[paper]](https://arxiv.org/abs/2609.17419)
-117. `[arXiv 2026.09]` Token Efficient Task Execution via Application Behavior Modeling for Web Agents [[paper]](https://arxiv.org/abs/2609.13491)
-118. `[arXiv 2026.09]` **Belief-State Engine**: Augmenting LLMs for Principled Planning Under Partial Observability [[paper]](https://arxiv.org/abs/2609.10036)
-119. `[arXiv 2026.09]` World-Time Compute with Verified Code World Models [[paper]](https://arxiv.org/abs/2609.09163)
-120. `[arXiv 2026.09]` **VeriScene**: Reconstructing Crime Scenes from Legal Evidence via World-Model Agent [[paper]](https://arxiv.org/abs/2609.08342)
-121. `[arXiv 2026.09]` **VeriPhy**: Agentic Physical Reasoning for World Model Evaluation and Refinement [[paper]](https://arxiv.org/abs/2609.03153)
-122. `[2026.09, Findings EMNLP 2026]` **Discriminative WM**: Discriminative World Models for Web Agents [[paper]](https://arxiv.org/abs/2609.02885)
-123. `[arXiv 2026.09]` Belief-Calibrated Optimization: An Explicit World Model for Agentic Optimization [[paper]](https://arxiv.org/abs/2609.01861)
-124. `[arXiv 2026.09]` **WMLLM**: Self-Evolving Optimization Agents via Predict-Then-Act World Modeling [[paper]](https://arxiv.org/abs/2609.01608)
-125. `[arXiv 2026.09]` **StudentSim**: Training LLM-based Student Simulators [[paper]](https://arxiv.org/abs/2609.01591)
-126. `[2026.09, EMNLP 2026]` World Model-Guided Reinforcement Learning via Counterfactual User Engagement Simulation [[paper]](https://arxiv.org/abs/2609.01067)
-127. `[arXiv 2026.09]` **BB-WM**: Towards a belief-based world model for LLM agents [[paper]](https://arxiv.org/abs/2609.00455)
-128. `[2026.09, Findings EMNLP 2026]` **GUI-CC**: Benchmarking Contextual Consistency of GUI World Models as Agent Environments [[paper]](https://arxiv.org/abs/2609.00048)
-129. `[arXiv 2026.09]` **HyperWorld**: Hypergraph-Structured State Serialization Improves Learned Textual World Models [[paper]](https://arxiv.org/abs/2609.00002)
-130. `[2026.08, EMNLP 2026]` **WebWorld**: The Browser as a World Model for Self-Improving Web Code [[paper]](https://arxiv.org/abs/2608.30530)
-131. `[2026.08, EMNLP 2026]` **WM-Policy SVD**: How do World Models and Policies Compose in LLM Agents? A Joint Spectral and Behavioral Account [[paper]](https://arxiv.org/abs/2608.30067)
-132. `[arXiv 2026.08]` An Enclosed Mode Is a Gauge Choice: Topology Relative to Reach in Certified Code World Models [[paper]](https://arxiv.org/abs/2608.28541)
-133. `[arXiv 2026.08]` **Code as Worlds**: Agentic Discovery of Executable World Representations for Physical Reasoning [[paper]](https://arxiv.org/abs/2608.27549)
-134. `[arXiv 2026.08]` **WM-R1**: Training GUI Agents to Reason and leverage World Models with Reinforcement Learning [[paper]](https://arxiv.org/abs/2608.27508)
-135. `[2026.08, IEEE RO-MAN 2026]` **STEP**: State-Aware Task Estimation and Planning with Multi-Modal LLMs for Human-Robot Collaboration [[paper]](https://arxiv.org/abs/2608.27225)
-136. `[arXiv 2026.08]` Agentic Game Development as a Verifiable Trajectory Data Engine for Scaling World Models [[paper]](https://arxiv.org/abs/2608.25518)
-137. `[arXiv 2026.08]` **ParallelWorld**: Test-Time Scaling for Agentic Embodied Reasoning [[paper]](https://arxiv.org/abs/2608.22971)
-138. `[2026.08, IROS 2026]` World-Model-Grounded LLM Planning for AUV and ASV Navigation Near Offshore Wind Farms [[paper]](https://arxiv.org/abs/2608.19661)
-139. `[arXiv 2026.08]` **GAPL**: Grounded Action-effect Policy Learning for LLM-Based Trajectory Planning [[paper]](https://arxiv.org/abs/2608.18254)
-140. `[arXiv 2026.08]` An Omitted Mode Is a Rare Rule: The Sampling-Verification Danger Law in Continuous Code World Models [[paper]](https://arxiv.org/abs/2608.17956)
-141. `[arXiv 2026.08]` When Stories Evolve: Benchmarking LLM Storytelling Across Agent Architectures in Open-Ended World Simulations [[paper]](https://arxiv.org/abs/2608.15654)
-142. `[2026.08, AAAI 2027]` **Twin**: Playing an Unknown Game with a Test-Time Digital Twin [[paper]](https://arxiv.org/abs/2608.14490)
-143. `[arXiv 2026.08]` Scaling Automatic Research Agents via World Models [[paper]](https://arxiv.org/abs/2608.12564)
-144. `[arXiv 2026.08]` **AutoWorldModel-Bench**: A State-Centric Benchmark for Automated World-Model Research [[paper]](https://arxiv.org/abs/2608.11216)
-145. `[arXiv 2026.08]` **Model Discovery Agent**: LLM-assisted Bayesian experiment design for data-efficient discovery of mechanistic world models [[paper]](https://arxiv.org/abs/2608.09696)
-146. `[2026.08, EMNLP 2026]` **MemWM**: Memory-Augmented Text-Based World Model [[paper]](https://arxiv.org/abs/2608.07107)
-147. `[arXiv 2026.08]` **EnvACE**: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2608.06197)
-148. `[arXiv 2026.08]` **AppDeltaWorld**: Transition-Grounded Delta Code World Model for Mobile GUI Agents [[paper]](https://arxiv.org/abs/2608.05891)
-149. `[arXiv 2026.08]` **DreamGuard**: Efficient Runtime Guardrail for LLM Agents via Risk-Aware World Model [[paper]](https://arxiv.org/abs/2608.05695)
-150. `[arXiv 2026.08]` **PhysMind**: From Video to Executable Worlds for Training-Free Physical Reasoning [[paper]](https://arxiv.org/abs/2608.04575)
-151. `[arXiv 2026.08]` Structured LLM Reasoning for Zero-Shot Human--Robot Coordination Under Hidden Goals [[paper]](https://arxiv.org/abs/2608.04309)
-152. `[2026.08, ESORICS 2026]` Agentic Incident Response through Digital Twin-Enhanced Multiscale Planning [[paper]](https://arxiv.org/abs/2608.02422)
-153. `[arXiv 2026.08]` **FedWorld**: Scope-Aware Federation of Agent World Models [[paper]](https://arxiv.org/abs/2608.01561)
-154. `[arXiv 2026.07]` **NeSyFS**: A Neuro-symbolic Fast-Slow Thinking Framework for LLM Agent under Partial Observability [[paper]](https://arxiv.org/abs/2607.28942)
-155. `[arXiv 2026.07]` Learning Stateful Predictive Knowledge From Experience [[paper]](https://arxiv.org/abs/2607.28638)
-156. `[arXiv 2026.07]` **Tycho**: Active Abstraction with Programmatic World Models for ARC-AGI-3 [[paper]](https://arxiv.org/abs/2607.28287)
-157. `[arXiv 2026.07]` **TAPO**: Transition-Aware Policy Optimization for LLM Agents [[paper]](https://arxiv.org/abs/2607.27973)
-158. `[arXiv 2026.07]` Mental World Modeling [[paper]](https://arxiv.org/abs/2607.27201)
-159. `[arXiv 2026.07]` The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation [[paper]](https://arxiv.org/abs/2607.24720)
-160. `[arXiv 2026.07]` **STP**: Scaling GUI Agents with Visual State Transitions [[paper]](https://arxiv.org/abs/2607.24112)
-161. `[2026.07, CROS 2026]` **Embodied GPT-5.1**: Evidence of a World Model? [[paper]](https://arxiv.org/abs/2607.23899)
-162. `[2026.07, ACM AISec 2026]` **False Prophets**: On the Security of World Models in Agentic Systems [[paper]](https://arxiv.org/abs/2607.23147)
-163. `[arXiv 2026.07]` **Agentic Real2Sim**: Physics-based World Modeling with Vision-Language Agents [[paper]](https://arxiv.org/abs/2607.19190)
-164. `[2026.07, Findings EMNLP 2026]` **EvolvingWorld**: An Open-Schema Framework for Co-Evolving Role-Play Agents and World Model in Interactive Literary World [[paper]](https://arxiv.org/abs/2607.17250)
-165. `[arXiv 2026.07]` Reward-Driven LLM Agent Workflows: Synthesizing POMDP Routing and Self-Correction for Autonomous Decision-Making [[paper]](https://arxiv.org/abs/2607.17038)
-166. `[arXiv 2026.07]` **Simulate to Generalize**: Scaling Stateful Supervision for API-calling Agents using LLM World Models [[paper]](https://arxiv.org/abs/2607.16900)
-167. `[arXiv 2026.07]` Reflective Agentic Physics Control for Physically Plausible Video Generation [[paper]](https://arxiv.org/abs/2607.16355)
-168. `[2026.07, NeurIPS 2026]` Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL [[paper]](https://arxiv.org/abs/2607.16204)
-169. `[arXiv 2026.07]` **DSWorld**: A Data Science World Model for Efficient Autonomous Agents [[paper]](https://arxiv.org/abs/2607.15901)
-170. `[arXiv 2026.07]` **ToolVerse**: Unlocking Massive Environments and Long-Horizon Tasks for Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2607.15660)
-171. `[2026.07, ACM MM 2026]` **SeerGuard**: A Safety Framework for Mobile GUI Agents via World Model Prediction [[paper]](https://arxiv.org/abs/2607.15550)
-172. `[arXiv 2026.07]` Do Coding Agents Need Executable World Models, Simplification, and Verification to Solve ARC-AGI-3? [[paper]](https://arxiv.org/abs/2607.15439)
-173. `[arXiv 2026.07]` **Play-Adequacy**: When a Verified World Model Still Loses: Play-Adequacy vs Prediction-Accuracy in LLM-Synthesized Code World Models [[paper]](https://arxiv.org/abs/2607.14169)
-174. `[arXiv 2026.07]` Measuring Harness-Induced Belief Divergence in Multi-Step LLM Agents [[paper]](https://arxiv.org/abs/2607.04528)
-175. `[arXiv 2026.07]` Object-Centric Environment Modeling for Agentic Tasks [[paper]](https://arxiv.org/abs/2607.02846)
-176. `[arXiv 2026.07]` Repair the Amplifier, Not the Symptom: Stable World-Model Correction for Agent Rollouts [[paper]](https://arxiv.org/abs/2607.01767)
-177. `[2026.07, IEEE IAECST 2025]` **PASE**: Safe and Adaptive Cloud Healing: Verifying LLM-Generated Recovery Plans with a Neural-Symbolic World Model [[paper]](https://arxiv.org/abs/2607.01595)
-178. `[arXiv 2026.07]` **OPINE-World**: Programmatic World Modeling with Ontology-error-Prioritized Interactive Exploration for ARC-AGI-3 [[paper]](https://arxiv.org/abs/2607.01531)
-179. `[arXiv 2026.06]` Ask the World Before Acting: Environment Probing for Calibrated Agent World Models [[paper]](https://arxiv.org/abs/2606.31422)
-180. `[2026.06, Findings EMNLP 2026]` **WorldEvolver**: Self-Evolving World Models for LLM Agent Planning [[paper]](https://arxiv.org/abs/2606.30639)
-181. `[arXiv 2026.06]` **FutureNav**: Unified World-Action Modeling for Vision-and-Language Navigation [[paper]](https://arxiv.org/abs/2606.30367)
-182. `[arXiv 2026.06]` **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving [[paper]](https://arxiv.org/abs/2606.29879)
-183. `[arXiv 2026.06]` Cognitive World Model for Progressive BDI/E Trajectory Evaluation of Conversational Agents [[paper]](https://arxiv.org/abs/2606.29495)
-184. `[arXiv 2026.06]` Agent vs. Parametric World Models: Hybrid Planning for Reliable Language Agents [[paper]](https://arxiv.org/abs/2606.27806)
-185. `[arXiv 2026.06]` Textual Belief States for World Models: Identifiable Representation Learning Under Strict Mediation [[paper]](https://arxiv.org/abs/2606.27681)
-186. `[2026.06, EMNLP 2026]` **Internalizing the Future**: A Unified Agentic Training Paradigm for World Model Planning [[paper]](https://arxiv.org/abs/2606.27483)
-187. `[arXiv 2026.06]` Towards Evaluation of Implicit Software World Models in Coding LLMs [[paper]](https://arxiv.org/abs/2606.27406)
-188. `[2026.06, EMNLP 2026]` **AAWM**: Beyond Next-Observation Prediction: Agent-Authored World Modeling for Sequential Decision Making [[paper]](https://arxiv.org/abs/2606.25421)
-189. `[arXiv 2026.06]` **Qwen-AgentWorld**: Language World Models for General Agents [[paper]](https://arxiv.org/abs/2606.24597)
-190. `[arXiv 2026.06]` Social World Model for Lifelong Social Intelligence [[paper]](https://arxiv.org/abs/2606.21315)
-191. `[arXiv 2026.06]` **EnvRL**: Learn from Environment Dynamics in Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2606.17680)
-192. `[arXiv 2026.06]` Model Validation of Agentic AI Systems: A POMDP-Based Framework for Belief-State, Forecast, and Policy Validation [[paper]](https://arxiv.org/abs/2606.17383)
-193. `[arXiv 2026.06]` Can Agents Infer Environment from Interaction? Evidence from Agentic Automata Learning [[paper]](https://arxiv.org/abs/2606.16576)
-194. `[arXiv 2026.06]` **Mind-Studio**: Executable World Models with Lookahead Evaluation for Partially Observable Games [[paper]](https://arxiv.org/abs/2606.16070)
-195. `[2026.06, COLM 2026]` **SIMMER**: Benchmarking Latent Failures in LLM Executable Planning with a World Model [[paper]](https://arxiv.org/abs/2606.14574)
-196. `[arXiv 2026.06]` **ProPlay**: Procedural World Models for Self-Evolving LLM Agents [[paper]](https://arxiv.org/abs/2606.12780)
-197. `[arXiv 2026.06]` **ReflectiChain**: Epistemic Grounding in LLM-Driven World Models for Supply Chain Resilience [[paper]](https://arxiv.org/abs/2606.10359)
-198. `[arXiv 2026.06]` **Sim2Schedule**: A Simulator-Guided LLM Framework for Autonomous Open-Pit Mine Scheduling [[paper]](https://arxiv.org/abs/2606.10286)
-199. `[arXiv 2026.06]` Learning Explicit Behavioral Models with Adaptive Questions and World-Model Probes [[paper]](https://arxiv.org/abs/2606.07127)
-200. `[2026.06, NeurIPS 2026]` **Astra-WM**: Thinking with Imagination: Agentic Visual Spatial Reasoning with World Simulators [[paper]](https://arxiv.org/abs/2606.06476)
-201. `[2026.06, NeurIPS 2026]` Autoregressive Diffusion World Models for Off-Policy Evaluation of LLM Agents [[paper]](https://arxiv.org/abs/2606.05558)
-202. `[arXiv 2026.06]` **MIRAGE**: Mobile Agents with Implicit Reasoning and Generative World Models [[paper]](https://arxiv.org/abs/2606.04627)
-203. `[arXiv 2026.06]` **Simulate, Reason, Decide**: Scientific Reasoning with LLMs for Simulation-Driven Decision Making [[paper]](https://arxiv.org/abs/2606.04505)
-204. `[arXiv 2026.06]` **WM-Recovery**: A Close Look At World Model Recovery In Supervised Fine-Tuned LLM Planners [[paper]](https://arxiv.org/abs/2606.03685)
-205. `[arXiv 2026.06]` **See, Foresee, Act**: Intent-Aware World Modeling for Proactive Retail Assistance [[paper]](https://arxiv.org/abs/2606.03371)
-206. `[2026.06, EMNLP 2026]` **PaW**: Policy and World Modeling Co-Training for Language Agents [[paper]](https://arxiv.org/abs/2606.02388)
-207. `[2026.06, EMNLP 2026]` **COMAP**: Co-Evolving World Models and Agent Policies for LLM Agents [[paper]](https://arxiv.org/abs/2606.02372)
-208. `[2026.06, ACM SIGKDD 2026]` Scaling Agentic Capabilities via Grounded Interaction Synthesis [[paper]](https://arxiv.org/abs/2606.02001)
-209. `[2026.06, ACL 2026]` **SafeMCP**: Proactive Power Regulation for LLM Agent Defense via Environment-Grounded Look-Ahead Reasoning [[paper]](https://arxiv.org/abs/2606.01991)
-210. `[2026.06, medRxiv 2026]` **MedGenesis**: Toward a World Model for Autonomous Clinical and Translational Research [[paper]](https://doi.org/10.64898/2026.06.14.26355612)
-211. `[arXiv 2026.05]` **PatchWorld**: Gradient-Free Optimization of Executable World Models for Agent Environments [[paper]](https://arxiv.org/abs/2605.30880)
-212. `[arXiv 2026.05]` From Static Context to Calibrated Interactive RL: Mitigating Distribution Shift in Multi-turn Dialogue with Aligned Simulator [[paper]](https://arxiv.org/abs/2605.26403)
-213. `[2026.05, Findings EMNLP 2026]` **VeriTrace**: Evolving Mental Models for Deep Research Agents [[paper]](https://arxiv.org/abs/2605.26081)
-214. `[arXiv 2026.05]` Know You Before You Speak: User-State Modeling for LLM Personalization in Multi-Turn Conversation [[paper]](https://arxiv.org/abs/2605.24647)
-215. `[2026.05, NeurIPS 2026]` **ECHO**: Terminal Agents Learn World Models for Free [[paper]](https://arxiv.org/abs/2605.24517)
-216. `[2026.05, IEEE ITSC 2026]` **Reason--Imagine--Act**: Closed-Loop LLM Decision Making with World Models for Autonomous Driving [[paper]](https://arxiv.org/abs/2605.24004)
-217. `[arXiv 2026.05]` Efficient Agentic Reasoning Through Self-Regulated Simulative Planning [[paper]](https://arxiv.org/abs/2605.22138)
-218. `[arXiv 2026.05]` **OSCToM**: RL-Guided Adversarial Generation for High-Order Theory of Mind [[paper]](https://arxiv.org/abs/2605.20423)
-219. `[arXiv 2026.05]` Rewarding Beliefs, Not Actions: Consistency-Guided Credit Assignment for Long-Horizon Agents [[paper]](https://arxiv.org/abs/2605.20061)
-220. `[2026.05, NeurIPS 2026]` **Baba in Wonderland**: Online Self-Supervised Dynamics Discovery for Executable World Models [[paper]](https://arxiv.org/abs/2605.16725)
-221. `[arXiv 2026.05]` Agentifying Patient Dynamics within LLMs through Interacting with Clinical World Model [[paper]](https://arxiv.org/abs/2605.14723)
-222. `[2026.05, NeurIPS 2026]` Learning POMDP World Models from Observations with Language-Model Priors [[paper]](https://arxiv.org/abs/2605.13740)
-223. `[2026.05, SIGDIAL 2026]` Embodied Multi-Agent Coordination by Aligning World Models Through Dialogue [[paper]](https://arxiv.org/abs/2605.12920)
-224. `[arXiv 2026.05]` How Mobile World Model Guides GUI Agents? [[paper]](https://arxiv.org/abs/2605.10347)
-225. `[arXiv 2026.05]` **MCP-Cosmos**: World Model-Augmented Agents for Complex Task Execution in MCP Environments [[paper]](https://arxiv.org/abs/2605.09131)
-226. `[arXiv 2026.05]` **EnvSimBench**: A Benchmark for Evaluating and Improving LLM-Based Environment Simulation [[paper]](https://arxiv.org/abs/2605.07247)
-227. `[arXiv 2026.05]` The Context Gathering Decision Process: A POMDP Framework for Agentic Search [[paper]](https://arxiv.org/abs/2605.07042)
-228. `[2026.05, Artificial General Intelligence 2026]` Executable World Models for ARC-AGI-3 in the Era of Coding Agents [[paper]](https://arxiv.org/abs/2605.05138)
-229. `[arXiv 2026.05]` Distilling Bayesian Belief States into Language Models for Auditable Negotiation [[paper]](https://arxiv.org/abs/2605.04507)
-230. `[2026.04, ACM MM 2026]` **WorldVLM**: Distilling World Model Imagination into VLMs for Dynamic Spatial Reasoning [[paper]](https://arxiv.org/abs/2604.26934)
-231. `[2026.04, Lecture Notes in Networks and Systems 2026]` **AGEL-Comp**: A Neuro-Symbolic Framework for Compositional Generalization in Interactive Agents [[paper]](https://arxiv.org/abs/2604.26522)
-232. `[2026.04, COLM 2026]` Learning Reasoning World Models for Parallel Code [[paper]](https://arxiv.org/abs/2604.20926)
-233. `[2026.04, ACL 2026]` **TriEx**: A Game-based Tri-View Framework for Explaining Internal Reasoning in Multi-Agent LLMs [[paper]](https://arxiv.org/abs/2604.20043)
-234. `[arXiv 2026.04]` **Agent-World**: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence [[paper]](https://arxiv.org/abs/2604.18292)
-235. `[arXiv 2026.04]` **Aether**: Network Validation Using Agentic AI and Digital Twin [[paper]](https://arxiv.org/abs/2604.18233)
-236. `[arXiv 2026.04]` Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration [[paper]](https://arxiv.org/abs/2604.18131)
-237. `[2026.04, Findings ACL 2026]` **Seeing Isn't Believing**: Mitigating Belief Inertia via Active Intervention in Embodied Agents [[paper]](https://arxiv.org/abs/2604.17252)
-238. `[2026.04, EMNLP 2026]` Beyond State Consistency: Behavior Consistency in Text-Based World Models [[paper]](https://arxiv.org/abs/2604.13824)
-239. `[arXiv 2026.04]` From Topology to Trajectory: LLM-Driven World Models for Supply Chain Resilience [[paper]](https://arxiv.org/abs/2604.11041)
-240. `[arXiv 2026.04]` Do LLMs Build Spatial World Models? Evidence from Grid-World Maze Tasks [[paper]](https://arxiv.org/abs/2604.10690)
-241. `[arXiv 2026.04]` **WorldMAP**: Bootstrapping Vision-Language Navigation Trajectory Prediction with Generative World Models [[paper]](https://arxiv.org/abs/2604.07957)
-242. `[arXiv 2026.04]` Coupling Macro Dynamics and Micro States for Long-Horizon Social Simulation [[paper]](https://arxiv.org/abs/2604.05516)
-243. `[arXiv 2026.04]` **Readable Minds**: Emergent Theory-of-Mind-Like Behavior in LLM Poker Agents [[paper]](https://arxiv.org/abs/2604.04157)
-244. `[arXiv 2026.04]` User Simulator-Guided Multi-Turn Preference Optimization for Reasoning LLM-based Conversational Recommendation [[paper]](https://arxiv.org/abs/2604.03671)
-245. `[2026.04, Findings EMNLP 2026]` **UI-Oceanus**: Scaling GUI Agents with Synthetic Environmental Dynamics [[paper]](https://arxiv.org/abs/2604.02345)
-246. `[2026.03, ECCV 2026]` **Describe-Then-Act**: Proactive Agent Steering via Distilled Language-Action World Models [[paper]](https://arxiv.org/abs/2603.23149)
-247. `[arXiv 2026.03]` **Mind over Space**: Can Multimodal Large Language Models Mentally Navigate? [[paper]](https://arxiv.org/abs/2603.21577)
-248. `[arXiv 2026.03]` **DreamPlan**: Efficient Reinforcement Fine-Tuning of Vision-Language Planners via Video World Models [[paper]](https://arxiv.org/abs/2603.16860)
-249. `[2026.03, AAAI 2026]` Adaptive Theory of Mind for LLM-based Multi-Agent Coordination [[paper]](https://arxiv.org/abs/2603.16264)
-250. `[arXiv 2026.03]` Dynamic Theory of Mind as a Temporal Memory Problem: Evidence from Large Language Models [[paper]](https://arxiv.org/abs/2603.14646)
-251. `[arXiv 2026.03]` **ICPRL**: Acquiring Physical Intuition from Interactive Control [[paper]](https://arxiv.org/abs/2603.13295)
-252. `[arXiv 2026.03]` Towards a Neural Debugger for Python [[paper]](https://arxiv.org/abs/2603.09951)
-253. `[arXiv 2026.03]` Reward Prediction with Factorized World States [[paper]](https://arxiv.org/abs/2603.09400)
-254. `[arXiv 2026.03]` Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation [[paper]](https://arxiv.org/abs/2603.06064)
-255. `[arXiv 2026.03]` Specification-Driven Generation and Evaluation of Discrete-Event World Models via the DEVS Formalism [[paper]](https://arxiv.org/abs/2603.03784)
-256. `[arXiv 2026.02]` Code World Models for Parameter Control in Evolutionary Algorithms [[paper]](https://arxiv.org/abs/2602.22260)
-257. `[arXiv 2026.02]` **ActionEngine**: From Reactive to Programmatic Web Agents via State Machine Memory [[paper]](https://arxiv.org/abs/2602.20502)
-258. `[2026.02, ICML 2026]` Scaling Inference-Time Computation via Opponent Simulation: Enabling Online Strategic Adaptation in Repeated Negotiation [[paper]](https://arxiv.org/abs/2602.19309)
-259. `[arXiv 2026.02]` **K-Search**: LLM Kernel Generation via Co-Evolving Intrinsic World Model [[paper]](https://arxiv.org/abs/2602.19128)
-260. `[arXiv 2026.02]` Computer-using world model [[paper]](https://arxiv.org/abs/2602.17365)
-261. `[arXiv 2026.02]` **VLM-DEWM**: Dynamic External World Model for Verifiable and Resilient Vision-Language Planning in Manufacturing [[paper]](https://arxiv.org/abs/2602.15549)
-262. `[arXiv 2026.02]` World-Model Augmented Web Agents with Action Correction [[paper]](https://arxiv.org/abs/2602.15384)
-263. `[2026.02, EMNLP 2026]` World Models for Policy Refinement in StarCraft II [[paper]](https://arxiv.org/abs/2602.14857)
-264. `[2026.02, ICML 2026]` **WebWorld**: A Large-Scale World Model for Web Agent Training [[paper]](https://arxiv.org/abs/2602.14721)
-265. `[arXiv 2026.02]` Budget-Constrained Agentic Large Language Models: Intention-Based Planning for Costly Tool Use [[paper]](https://arxiv.org/abs/2602.11541)
-266. `[2026.02, COLM 2026]` Neuro-Symbolic Synergy for World Modeling [[paper]](https://arxiv.org/abs/2602.10480)
-267. `[arXiv 2026.02]` Affordances Enable Partial World Modeling with LLMs [[paper]](https://arxiv.org/abs/2602.10390)
-268. `[2026.02, ICML 2026]` **AWM (Infinity)**: Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2602.10090)
-269. `[2026.02, NeurIPS 2026]` **Code2World**: A GUI World Model via Renderable Code Generation [[paper]](https://arxiv.org/abs/2602.09856)
-270. `[arXiv 2026.02]` Debugging code world models [[paper]](https://arxiv.org/abs/2602.07672)
-271. `[2026.02, ICLR 2026]` **Theory of Space**: Can Foundation Models Construct Spatial Beliefs through Active Exploration? [[paper]](https://arxiv.org/abs/2602.07055)
-272. `[2026.02, ICLR 2026]` Codified Finite-state Machines for Role-playing [[paper]](https://arxiv.org/abs/2602.05905)
-273. `[2026.02, NeurIPS 2026]` Reinforcement World Model Learning for LLM-based Agents [[paper]](https://arxiv.org/abs/2602.05842)
-274. `[2026.02, Findings EMNLP 2026]` **SWE-World**: Building Software Engineering Agents in Docker-Free Environments [[paper]](https://arxiv.org/abs/2602.03419)
-275. `[arXiv 2026.02]` **SafePred**: A Predictive Guardrail for Computer-Using Agents via World Models [[paper]](https://arxiv.org/abs/2602.01725)
-276. `[2026.02, NeurIPS 2026]` **ARTIS**: Agentic Risk-Aware Test-Time Scaling via Iterative Simulation [[paper]](https://arxiv.org/abs/2602.01709)
-277. `[2026.02, ICML 2026]` Generative Visual Code Mobile World Models [[paper]](https://arxiv.org/abs/2602.01576)
-278. `[arXiv 2026.02]` Learning Abstractions for Hierarchical Planning in Program-Synthesis Agents [[paper]](https://arxiv.org/abs/2602.00929)
-279. `[2026.01, ICLR 2026]` Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments [[paper]](https://arxiv.org/abs/2601.22647)
-280. `[2026.01, EMNLP 2026]` **DynaWeb**: Model-Based Reinforcement Learning of Web Agents [[paper]](https://arxiv.org/abs/2601.22149)
-281. `[arXiv 2026.01]` **World of Workflows**: A Benchmark for Bringing World Models to Enterprise Systems [[paper]](https://arxiv.org/abs/2601.22130)
-282. `[2026.01, ICML 2026]` **PathWise**: Planning through World Model for Automated Heuristic Design via Self-Evolving LLMs [[paper]](https://arxiv.org/abs/2601.20539)
-283. `[arXiv 2026.01]` **CASSANDRA**: Programmatic and Probabilistic Learning and Inference for Stochastic World Modeling [[paper]](https://arxiv.org/abs/2601.18620)
-284. `[2026.01, Findings EMNLP 2026]` Aligning Agentic World Models via Knowledgeable Experience Learning [[paper]](https://arxiv.org/abs/2601.13247)
-285. `[arXiv 2026.01]` What Do LLM Agents Know About Their World? Task2Quiz: A Paradigm for Studying Environment Understanding [[paper]](https://arxiv.org/abs/2601.09503)
-286. `[2026.01, Findings EMNLP 2026]` **MACRO-LLM**: LLM-Empowered Multi-Agent Collaborative Reasoning under Spatiotemporal Partial Observability [[paper]](https://arxiv.org/abs/2601.09295)
-287. `[2026.01, ACL 2026]` **FOREAGENT**: Can We Predict Before Executing Machine Learning Agents? [[paper]](https://arxiv.org/abs/2601.05930)
-288. `[2026.01, Findings EMNLP 2026]` **MobileDreamer**: Generative Sketch World Model for GUI Agent [[paper]](https://arxiv.org/abs/2601.04035)
-289. `[2026.01, ACL 2026]` **WM-Tool Audit**: Current Agents Fail to Leverage World Model as Tool for Foresight [[paper]](https://arxiv.org/abs/2601.03905)
-290. `[2026.01, ACL 2026]` **AlignUSER**: Human-Aligned LLM Agents via World Models for Recommender System Evaluation [[paper]](https://arxiv.org/abs/2601.00930)
-291. `[2026, ACL 2026]` **Word-to-World**: From Word to World: Can Large Language Models be Implicit Text-based World Models? [[paper]](https://arxiv.org/abs/2512.18832)
-292. `[2026, AAMAS 2026]` **MENSA**: Leveraging Mental Simulation for In-Context Policy Improvement in LLM Agents [[paper]](https://doi.org/10.65109/bbrh3447)
-293. `[2026, MLNLPM 2026]` **NovaWM**: An Action-Conditioned World Model for State Simulation in StarCraft II [[paper]](https://doi.org/10.1145/3832928.3832995)
-294. `[2026, IEEE RO-MAN 2026]` **PRISM**: Planning with Belief under Incomplete World Models [[paper]](https://doi.org/10.1109/ro-man72286.2026.11714809)
-295. `[2026, Research Square 2026]` The World Is a Hypothesis: Epistemic Control for Executable World-Model Agents in Novel Interactive Environments [[paper]](https://doi.org/10.21203/rs.3.rs-10462949/v1)
-296. `[2026, AAMAS 2026]` Towards Foresighted AI Cooperators with LLM-driven Decision-Time Planning [[paper]](https://doi.org/10.65109/xalp4331)
+46. `[arXiv 2026.10]` **AWM (Read-Grounded)**: Agentic World Modeling for Agent Test-Time Scaling without Environment Replica [[paper]](https://arxiv.org/abs/2610.40927)
+47. `[arXiv 2026.10]` Vision-Language Agents Can Learn in Their Own Latent Worlds [[paper]](https://arxiv.org/abs/2610.36925)
+48. `[arXiv 2026.10]` How Humans Learn Unfamiliar Worlds: A Think-Aloud Dataset on ARC-AGI-3 [[paper]](https://arxiv.org/abs/2610.34523)
+49. `[2026.10, NeurIPS 2026]` **Social-WM-EvalGap**: The Social World Model Evaluation Gap [[paper]](https://arxiv.org/abs/2610.33014)
+50. `[arXiv 2026.10]` Anticipating Social Consequences with Distributional World Models [[paper]](https://arxiv.org/abs/2610.30657)
+51. `[arXiv 2026.10]` From Single-Actor Environments to Multi-Actor Event Worlds: Can LLMs Be Event World Models? [[paper]](https://arxiv.org/abs/2610.30488)
+52. `[arXiv 2026.10]` Agentic World Action Models [[paper]](https://arxiv.org/abs/2610.30136)
+53. `[arXiv 2026.10]` Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model [[paper]](https://arxiv.org/abs/2610.29139)
+54. `[arXiv 2026.10]` Self-Improving Agents with World Model Predictive Paths [[paper]](https://arxiv.org/abs/2610.28945)
+55. `[arXiv 2026.10]` **LAMB**: Latent Multi-Hypothesis Beliefs for Long-Horizon Large Language Agents [[paper]](https://arxiv.org/abs/2610.26955)
+56. `[arXiv 2026.10]` **Agima**: Train An Imaginative Agent [[paper]](https://arxiv.org/abs/2610.26845)
+57. `[2026.10, NeurIPS 2026]` **EmbodiedWorld-200K**: Toward Embodied World Agents via Embodied-Planning Dataset and Interactive World Models [[paper]](https://arxiv.org/abs/2610.25959)
+58. `[2026.10, Findings EMNLP 2026]` **TESS**: LLM-guided Translation, Exploration, Simulation, and Search for Embodied Task Planning [[paper]](https://arxiv.org/abs/2610.25930)
+59. `[2026.10, NeurIPS 2026]` From Views to Worlds: Active Exploration over 3D Worlds for Vision-Language Models [[paper]](https://arxiv.org/abs/2610.24676)
+60. `[2026.10, NeurIPS 2026]` Axiomatic World Modeling for Physics Reasoning [[paper]](https://arxiv.org/abs/2610.24519)
+61. `[arXiv 2026.10]` Beyond Next-Screen Prediction: The Decision Value of GUI World Models [[paper]](https://arxiv.org/abs/2610.24372)
+62. `[arXiv 2026.10]` Language Models Learn to Improve Language Models [[paper]](https://arxiv.org/abs/2610.23344)
+63. `[arXiv 2026.10]` **LAW**: Unifying Language, Action, and World Modeling for Agentic Physical Intelligence [[paper]](https://arxiv.org/abs/2610.23334)
+64. `[arXiv 2026.10]` **GlobeBench**: Evaluating Text-Based World Model Capabilities for Scalable Environment Simulations [[paper]](https://arxiv.org/abs/2610.22708)
+65. `[arXiv 2026.10]` **OntoAct**: Hypothesis-Based Neuro-Symbolic Agents through Ontological Abstraction [[paper]](https://arxiv.org/abs/2610.21983)
+66. `[arXiv 2026.10]` **CoWorld Reasoner**: Agentic Multimodal Reasoning with the Evolving Video World Model-Driven Harness [[paper]](https://arxiv.org/abs/2610.21910)
+67. `[arXiv 2026.10]` Look Before You Restore: Learning to Predict Before Acting for Agentic Image Restoration [[paper]](https://arxiv.org/abs/2610.20384)
+68. `[arXiv 2026.10]` **Model What Matters**: Decision-Guided Selective World Modeling for Language Agents [[paper]](https://arxiv.org/abs/2610.19642)
+69. `[arXiv 2026.10]` Write Once, Plan Many: Building Reusable Visual Planning Systems from One Scene [[paper]](https://arxiv.org/abs/2610.19234)
+70. `[arXiv 2026.10]` Failure Recovery via Belief Updates and World Modeling for Long-Horizon Agents [[paper]](https://arxiv.org/abs/2610.18082)
+71. `[arXiv 2026.10]` **CivWorldBench**: Evaluating Language World Models in Structured Multi-Agent Sandbox Worlds [[paper]](https://arxiv.org/abs/2610.16450)
+72. `[arXiv 2026.10]` **ANTE**: Anticipate, Then Execute -- Learning Internal World Models for Coding Agents from Verified Beliefs [[paper]](https://arxiv.org/abs/2610.15368)
+73. `[arXiv 2026.10]` **ObsSpec**: Accelerating Agentic Reinforcement Learning with Observation Speculation [[paper]](https://arxiv.org/abs/2610.15246)
+74. `[arXiv 2026.10]` **ExeWorldBench**: Benchmarking Code-Based Executable 3D World Modeling [[paper]](https://arxiv.org/abs/2610.15166)
+75. `[arXiv 2026.10]` Latent World Action Model for GUI Agents [[paper]](https://arxiv.org/abs/2610.14228)
+76. `[arXiv 2026.10]` Predict Before You Modify: Learning Improvement Dynamics for Self-Evolving Agents [[paper]](https://arxiv.org/abs/2610.13991)
+77. `[arXiv 2026.10]` Training User Simulators with Latent Intrinsic Feedback [[paper]](https://arxiv.org/abs/2610.13617)
+78. `[arXiv 2026.10]` **JANUS**: Enhancing Long-Horizon Autonomous Research with Co-Evolving World Models [[paper]](https://arxiv.org/abs/2610.13194)
+79. `[arXiv 2026.10]` **RoleWorld**: Knowledge Transfer in World Modeling with Functional Role Abstractions [[paper]](https://arxiv.org/abs/2610.13172)
+80. `[arXiv 2026.10]` **EvoBelief**: Falsifiable World Models for Self-Improving LLM Agents [[paper]](https://arxiv.org/abs/2610.12789)
+81. `[arXiv 2026.10]` Language Models as AI Research World Models [[paper]](https://arxiv.org/abs/2610.12235)
+82. `[arXiv 2026.10]` Right Screen, Wrong Transition: World Models as Verifiers for GUI Agents [[paper]](https://arxiv.org/abs/2610.11942)
+83. `[arXiv 2026.10]` **MEMENTO 3**: Model-Based Recursive Self-Improvement through Reflective Rulebooks [[paper]](https://arxiv.org/abs/2610.11794)
+84. `[arXiv 2026.10]` Safe, Persistent, and Evolving Agent Harness for Understanding Partially Observable Worlds [[paper]](https://arxiv.org/abs/2610.11552)
+85. `[arXiv 2026.10]` Environmental Feedback Modeling Matters: Rethinking Feedback Treatment in Agentic Hindsight Self-Distillation [[paper]](https://arxiv.org/abs/2610.11384)
+86. `[arXiv 2026.10]` **LLM-IDEA**: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models [[paper]](https://arxiv.org/abs/2610.11253)
+87. `[arXiv 2026.10]` **MemoWM**: How World Models Change What Agents Need to Remember [[paper]](https://arxiv.org/abs/2610.10778)
+88. `[arXiv 2026.10]` **MIMESIS**: Learning User Simulators as Training Environments for Interactive Agents [[paper]](https://arxiv.org/abs/2610.09484)
+89. `[arXiv 2026.10]` **AdvSim2Real**: Training Web Agents Against Adaptive Prompt Injection in a Web World Model [[paper]](https://arxiv.org/abs/2610.08773)
+90. `[arXiv 2026.10]` **WorldSolver**: Can LLM Agents Simulate the Physical Dynamics via Solver Generation? [[paper]](https://arxiv.org/abs/2610.08720)
+91. `[arXiv 2026.10]` **latent-SR**: Long-Horizon Textual World Modeling through Structured Reasoning [[paper]](https://arxiv.org/abs/2610.06637)
+92. `[arXiv 2026.10]` From Traces to Agentic Worlds: Agentic Language World Models for Interactive Environment Simulation [[paper]](https://arxiv.org/abs/2610.06100)
+93. `[arXiv 2026.10]` **Imagine to Act**: High-Fidelity Data Synthesis via Image Editing World Model for Scalable GUI Agent Training [[paper]](https://arxiv.org/abs/2610.05861)
+94. `[arXiv 2026.10]` **Software World Models**: From Consequence Prediction to Decision Value [[paper]](https://arxiv.org/abs/2610.04940)
+95. `[arXiv 2026.10]` **CURIO**: Curiosity-Driven Test-Time Learning for Open-Ended Discovery [[paper]](https://arxiv.org/abs/2610.04851)
+96. `[arXiv 2026.10]` **Video2World**: Benchmarking Coding Agents for Interactive World Modeling from Embodied Videos [[paper]](https://arxiv.org/abs/2610.04432)
+97. `[arXiv 2026.10]` **PB-GRPO**: Learning Socially Adaptive LLM Agents from Persona-Driven Simulation with Preference-Batched GRPO [[paper]](https://arxiv.org/abs/2610.04132)
+98. `[2026.10, NeurIPS 2026]` **ReFract**: Benchmarking Perspective Awareness in Language Model Agents with Text World Models [[paper]](https://arxiv.org/abs/2610.03356)
+99. `[2026.10, Findings EMNLP 2026]` **EpiWorld**: Grounding LLM Policy Agents in Epidemiological World Models [[paper]](https://arxiv.org/abs/2610.02744)
+100. `[arXiv 2026.10]` **Ego2World**: Compiling Egocentric Cooking Videos into Executable Worlds for Belief-State Planning [[paper]](https://arxiv.org/abs/2610.02715)
+101. `[arXiv 2026.10]` How To Train Your World Model: Fine-tuning vs RAG for LM-based World Modeling [[paper]](https://arxiv.org/abs/2610.02542)
+102. `[arXiv 2026.10]` **Mimir**: Physics-Grounded LLM Agents for Long-Horizon Irrigation Control [[paper]](https://arxiv.org/abs/2610.02038)
+103. `[arXiv 2026.10]` **AutoGUIWorld**: Image Generators as Visual World Models for GUI Agent [[paper]](https://arxiv.org/abs/2610.01215)
+104. `[2026.10, NeurIPS 2026]` **Kepler**: Auditable World Models for ARC-AGI-3 [[paper]](https://arxiv.org/abs/2610.00834)
+105. `[arXiv 2026.10]` When Do Causal World Models Help Modular LLM Agents [[paper]](https://arxiv.org/abs/2610.00012)
+106. `[arXiv 2026.10]` Heavy-Tailed Memory Traces in Long-Horizon Language Agents [[paper]](https://arxiv.org/abs/2610.00010)
+107. `[arXiv 2026.09]` **Schema**: Discovering Unknown Environments via Agentic Program Induction [[paper]](https://arxiv.org/abs/2609.39140)
+108. `[arXiv 2026.09]` **Asking the World**: Generalist Physical Reasoning through Agentic World Modeling and Probing [[paper]](https://arxiv.org/abs/2609.39135)
+109. `[2026.09, NeurIPS 2026]` Beyond Prediction: Steering VLM Agents with Retrospective World Modeling [[paper]](https://arxiv.org/abs/2609.39101)
+110. `[arXiv 2026.09]` **EVOKE**: Eliciting World Knowledge in Agents for Transferable Decision-Making [[paper]](https://arxiv.org/abs/2609.38334)
+111. `[arXiv 2026.09]` **PrecogUI**: Proactive GUI Agents via Pre-cognitive Simulation and Experience Retrieval [[paper]](https://arxiv.org/abs/2609.36923)
+112. `[arXiv 2026.09]` **DEEPREWIND**: Predicting and Repairing Premature Commitments in Deep Research Agents [[paper]](https://arxiv.org/abs/2609.36344)
+113. `[2026.09, ACM ICMR 2026]` **Lookahead-R**: Budget-Aware Tool Retrieval via Execution-Centric Planning [[paper]](https://arxiv.org/abs/2609.35811)
+114. `[arXiv 2026.09]` Before Acting, Change the State: Prospective State Intervention for Web Agents under Deceptive Interfaces [[paper]](https://arxiv.org/abs/2609.34974)
+115. `[arXiv 2026.09]` Proactive Dialogue Policy Optimization via Cognitive-State Transition [[paper]](https://arxiv.org/abs/2609.34948)
+116. `[arXiv 2026.09]` **CompoWorld**: Compositional Environment Scaling for General Agents [[paper]](https://arxiv.org/abs/2609.33665)
+117. `[arXiv 2026.09]` Does Learning to Predict the World Help Agents Act? Auditing World-Model PostTraining [[paper]](https://arxiv.org/abs/2609.33335)
+118. `[arXiv 2026.09]` **World Agent**: Can Language Models Keep a World Running? [[paper]](https://arxiv.org/abs/2609.32692)
+119. `[arXiv 2026.09]` The GUI Is Not the State: Diagnosing State Aliasing in GUI World Models [[paper]](https://arxiv.org/abs/2609.32679)
+120. `[arXiv 2026.09]` **COUNTERMEM**: World-Model Verified Counter-Factual Memory for Language Agents [[paper]](https://arxiv.org/abs/2609.31874)
+121. `[arXiv 2026.09]` **Agent-Editing World Model**: Rethinking World Modeling for LLM Agents [[paper]](https://arxiv.org/abs/2609.28416)
+122. `[arXiv 2026.09]` World State Generator [[paper]](https://arxiv.org/abs/2609.24744)
+123. `[arXiv 2026.09]` Few-Shot Demonstrations Elicit the Use of In-Context World Representations in LLMs [[paper]](https://arxiv.org/abs/2609.24352)
+124. `[arXiv 2026.09]` **GAVEL**: Graph World Models for Verified and Efficient Long-Horizon LLM Task Planning [[paper]](https://arxiv.org/abs/2609.19315)
+125. `[arXiv 2026.09]` **World Model Science**: Self-Organized Criticality, Weak Chaos, and Metastable Belief Dynamics in Long-Horizon LLM Agents [[paper]](https://arxiv.org/abs/2609.17419)
+126. `[arXiv 2026.09]` Token Efficient Task Execution via Application Behavior Modeling for Web Agents [[paper]](https://arxiv.org/abs/2609.13491)
+127. `[arXiv 2026.09]` **Belief-State Engine**: Augmenting LLMs for Principled Planning Under Partial Observability [[paper]](https://arxiv.org/abs/2609.10036)
+128. `[arXiv 2026.09]` World-Time Compute with Verified Code World Models [[paper]](https://arxiv.org/abs/2609.09163)
+129. `[arXiv 2026.09]` **VeriScene**: Reconstructing Crime Scenes from Legal Evidence via World-Model Agent [[paper]](https://arxiv.org/abs/2609.08342)
+130. `[arXiv 2026.09]` **VeriPhy**: Agentic Physical Reasoning for World Model Evaluation and Refinement [[paper]](https://arxiv.org/abs/2609.03153)
+131. `[2026.09, Findings EMNLP 2026]` **Discriminative WM**: Discriminative World Models for Web Agents [[paper]](https://arxiv.org/abs/2609.02885)
+132. `[arXiv 2026.09]` Belief-Calibrated Optimization: An Explicit World Model for Agentic Optimization [[paper]](https://arxiv.org/abs/2609.01861)
+133. `[arXiv 2026.09]` **WMLLM**: Self-Evolving Optimization Agents via Predict-Then-Act World Modeling [[paper]](https://arxiv.org/abs/2609.01608)
+134. `[arXiv 2026.09]` **StudentSim**: Training LLM-based Student Simulators [[paper]](https://arxiv.org/abs/2609.01591)
+135. `[2026.09, EMNLP 2026]` World Model-Guided Reinforcement Learning via Counterfactual User Engagement Simulation [[paper]](https://arxiv.org/abs/2609.01067)
+136. `[arXiv 2026.09]` **BB-WM**: Towards a belief-based world model for LLM agents [[paper]](https://arxiv.org/abs/2609.00455)
+137. `[2026.09, Findings EMNLP 2026]` **GUI-CC**: Benchmarking Contextual Consistency of GUI World Models as Agent Environments [[paper]](https://arxiv.org/abs/2609.00048)
+138. `[arXiv 2026.09]` **HyperWorld**: Hypergraph-Structured State Serialization Improves Learned Textual World Models [[paper]](https://arxiv.org/abs/2609.00002)
+139. `[2026.08, EMNLP 2026]` **WebWorld**: The Browser as a World Model for Self-Improving Web Code [[paper]](https://arxiv.org/abs/2608.30530)
+140. `[2026.08, EMNLP 2026]` **WM-Policy SVD**: How do World Models and Policies Compose in LLM Agents? A Joint Spectral and Behavioral Account [[paper]](https://arxiv.org/abs/2608.30067)
+141. `[arXiv 2026.08]` An Enclosed Mode Is a Gauge Choice: Topology Relative to Reach in Certified Code World Models [[paper]](https://arxiv.org/abs/2608.28541)
+142. `[arXiv 2026.08]` **Code as Worlds**: Agentic Discovery of Executable World Representations for Physical Reasoning [[paper]](https://arxiv.org/abs/2608.27549)
+143. `[arXiv 2026.08]` **WM-R1**: Training GUI Agents to Reason and leverage World Models with Reinforcement Learning [[paper]](https://arxiv.org/abs/2608.27508)
+144. `[2026.08, IEEE RO-MAN 2026]` **STEP**: State-Aware Task Estimation and Planning with Multi-Modal LLMs for Human-Robot Collaboration [[paper]](https://arxiv.org/abs/2608.27225)
+145. `[arXiv 2026.08]` Agentic Game Development as a Verifiable Trajectory Data Engine for Scaling World Models [[paper]](https://arxiv.org/abs/2608.25518)
+146. `[arXiv 2026.08]` **ParallelWorld**: Test-Time Scaling for Agentic Embodied Reasoning [[paper]](https://arxiv.org/abs/2608.22971)
+147. `[2026.08, IROS 2026]` World-Model-Grounded LLM Planning for AUV and ASV Navigation Near Offshore Wind Farms [[paper]](https://arxiv.org/abs/2608.19661)
+148. `[arXiv 2026.08]` **GAPL**: Grounded Action-effect Policy Learning for LLM-Based Trajectory Planning [[paper]](https://arxiv.org/abs/2608.18254)
+149. `[arXiv 2026.08]` An Omitted Mode Is a Rare Rule: The Sampling-Verification Danger Law in Continuous Code World Models [[paper]](https://arxiv.org/abs/2608.17956)
+150. `[arXiv 2026.08]` When Stories Evolve: Benchmarking LLM Storytelling Across Agent Architectures in Open-Ended World Simulations [[paper]](https://arxiv.org/abs/2608.15654)
+151. `[2026.08, AAAI 2027]` **Twin**: Playing an Unknown Game with a Test-Time Digital Twin [[paper]](https://arxiv.org/abs/2608.14490)
+152. `[arXiv 2026.08]` Scaling Automatic Research Agents via World Models [[paper]](https://arxiv.org/abs/2608.12564)
+153. `[arXiv 2026.08]` **AutoWorldModel-Bench**: A State-Centric Benchmark for Automated World-Model Research [[paper]](https://arxiv.org/abs/2608.11216)
+154. `[arXiv 2026.08]` **Model Discovery Agent**: LLM-assisted Bayesian experiment design for data-efficient discovery of mechanistic world models [[paper]](https://arxiv.org/abs/2608.09696)
+155. `[2026.08, EMNLP 2026]` **MemWM**: Memory-Augmented Text-Based World Model [[paper]](https://arxiv.org/abs/2608.07107)
+156. `[arXiv 2026.08]` **EnvACE**: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2608.06197)
+157. `[arXiv 2026.08]` **AppDeltaWorld**: Transition-Grounded Delta Code World Model for Mobile GUI Agents [[paper]](https://arxiv.org/abs/2608.05891)
+158. `[arXiv 2026.08]` **DreamGuard**: Efficient Runtime Guardrail for LLM Agents via Risk-Aware World Model [[paper]](https://arxiv.org/abs/2608.05695)
+159. `[arXiv 2026.08]` **PhysMind**: From Video to Executable Worlds for Training-Free Physical Reasoning [[paper]](https://arxiv.org/abs/2608.04575)
+160. `[arXiv 2026.08]` Structured LLM Reasoning for Zero-Shot Human--Robot Coordination Under Hidden Goals [[paper]](https://arxiv.org/abs/2608.04309)
+161. `[2026.08, ESORICS 2026]` Agentic Incident Response through Digital Twin-Enhanced Multiscale Planning [[paper]](https://arxiv.org/abs/2608.02422)
+162. `[arXiv 2026.08]` **FedWorld**: Scope-Aware Federation of Agent World Models [[paper]](https://arxiv.org/abs/2608.01561)
+163. `[arXiv 2026.07]` **NeSyFS**: A Neuro-symbolic Fast-Slow Thinking Framework for LLM Agent under Partial Observability [[paper]](https://arxiv.org/abs/2607.28942)
+164. `[arXiv 2026.07]` Learning Stateful Predictive Knowledge From Experience [[paper]](https://arxiv.org/abs/2607.28638)
+165. `[arXiv 2026.07]` **Tycho**: Active Abstraction with Programmatic World Models for ARC-AGI-3 [[paper]](https://arxiv.org/abs/2607.28287)
+166. `[arXiv 2026.07]` **TAPO**: Transition-Aware Policy Optimization for LLM Agents [[paper]](https://arxiv.org/abs/2607.27973)
+167. `[arXiv 2026.07]` Mental World Modeling [[paper]](https://arxiv.org/abs/2607.27201)
+168. `[arXiv 2026.07]` The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation [[paper]](https://arxiv.org/abs/2607.24720)
+169. `[arXiv 2026.07]` **STP**: Scaling GUI Agents with Visual State Transitions [[paper]](https://arxiv.org/abs/2607.24112)
+170. `[2026.07, CROS 2026]` **Embodied GPT-5.1**: Evidence of a World Model? [[paper]](https://arxiv.org/abs/2607.23899)
+171. `[2026.07, ACM AISec 2026]` **False Prophets**: On the Security of World Models in Agentic Systems [[paper]](https://arxiv.org/abs/2607.23147)
+172. `[arXiv 2026.07]` **Agentic Real2Sim**: Physics-based World Modeling with Vision-Language Agents [[paper]](https://arxiv.org/abs/2607.19190)
+173. `[2026.07, Findings EMNLP 2026]` **EvolvingWorld**: An Open-Schema Framework for Co-Evolving Role-Play Agents and World Model in Interactive Literary World [[paper]](https://arxiv.org/abs/2607.17250)
+174. `[arXiv 2026.07]` Reward-Driven LLM Agent Workflows: Synthesizing POMDP Routing and Self-Correction for Autonomous Decision-Making [[paper]](https://arxiv.org/abs/2607.17038)
+175. `[arXiv 2026.07]` **Simulate to Generalize**: Scaling Stateful Supervision for API-calling Agents using LLM World Models [[paper]](https://arxiv.org/abs/2607.16900)
+176. `[arXiv 2026.07]` Reflective Agentic Physics Control for Physically Plausible Video Generation [[paper]](https://arxiv.org/abs/2607.16355)
+177. `[2026.07, NeurIPS 2026]` Masked Diffusion Language Models are Strong and Steerable Text-Based World Models for Agentic RL [[paper]](https://arxiv.org/abs/2607.16204)
+178. `[arXiv 2026.07]` **DSWorld**: A Data Science World Model for Efficient Autonomous Agents [[paper]](https://arxiv.org/abs/2607.15901)
+179. `[arXiv 2026.07]` **ToolVerse**: Unlocking Massive Environments and Long-Horizon Tasks for Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2607.15660)
+180. `[2026.07, ACM MM 2026]` **SeerGuard**: A Safety Framework for Mobile GUI Agents via World Model Prediction [[paper]](https://arxiv.org/abs/2607.15550)
+181. `[arXiv 2026.07]` Do Coding Agents Need Executable World Models, Simplification, and Verification to Solve ARC-AGI-3? [[paper]](https://arxiv.org/abs/2607.15439)
+182. `[arXiv 2026.07]` **Play-Adequacy**: When a Verified World Model Still Loses: Play-Adequacy vs Prediction-Accuracy in LLM-Synthesized Code World Models [[paper]](https://arxiv.org/abs/2607.14169)
+183. `[arXiv 2026.07]` Measuring Harness-Induced Belief Divergence in Multi-Step LLM Agents [[paper]](https://arxiv.org/abs/2607.04528)
+184. `[arXiv 2026.07]` Object-Centric Environment Modeling for Agentic Tasks [[paper]](https://arxiv.org/abs/2607.02846)
+185. `[arXiv 2026.07]` Repair the Amplifier, Not the Symptom: Stable World-Model Correction for Agent Rollouts [[paper]](https://arxiv.org/abs/2607.01767)
+186. `[2026.07, IEEE IAECST 2025]` **PASE**: Safe and Adaptive Cloud Healing: Verifying LLM-Generated Recovery Plans with a Neural-Symbolic World Model [[paper]](https://arxiv.org/abs/2607.01595)
+187. `[arXiv 2026.07]` **OPINE-World**: Programmatic World Modeling with Ontology-error-Prioritized Interactive Exploration for ARC-AGI-3 [[paper]](https://arxiv.org/abs/2607.01531)
+188. `[arXiv 2026.06]` Ask the World Before Acting: Environment Probing for Calibrated Agent World Models [[paper]](https://arxiv.org/abs/2606.31422)
+189. `[2026.06, Findings EMNLP 2026]` **WorldEvolver**: Self-Evolving World Models for LLM Agent Planning [[paper]](https://arxiv.org/abs/2606.30639)
+190. `[arXiv 2026.06]` **FutureNav**: Unified World-Action Modeling for Vision-and-Language Navigation [[paper]](https://arxiv.org/abs/2606.30367)
+191. `[arXiv 2026.06]` **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving [[paper]](https://arxiv.org/abs/2606.29879)
+192. `[arXiv 2026.06]` Cognitive World Model for Progressive BDI/E Trajectory Evaluation of Conversational Agents [[paper]](https://arxiv.org/abs/2606.29495)
+193. `[arXiv 2026.06]` Agent vs. Parametric World Models: Hybrid Planning for Reliable Language Agents [[paper]](https://arxiv.org/abs/2606.27806)
+194. `[arXiv 2026.06]` Textual Belief States for World Models: Identifiable Representation Learning Under Strict Mediation [[paper]](https://arxiv.org/abs/2606.27681)
+195. `[2026.06, EMNLP 2026]` **Internalizing the Future**: A Unified Agentic Training Paradigm for World Model Planning [[paper]](https://arxiv.org/abs/2606.27483)
+196. `[arXiv 2026.06]` Towards Evaluation of Implicit Software World Models in Coding LLMs [[paper]](https://arxiv.org/abs/2606.27406)
+197. `[2026.06, EMNLP 2026]` **AAWM**: Beyond Next-Observation Prediction: Agent-Authored World Modeling for Sequential Decision Making [[paper]](https://arxiv.org/abs/2606.25421)
+198. `[arXiv 2026.06]` **Qwen-AgentWorld**: Language World Models for General Agents [[paper]](https://arxiv.org/abs/2606.24597)
+199. `[arXiv 2026.06]` Social World Model for Lifelong Social Intelligence [[paper]](https://arxiv.org/abs/2606.21315)
+200. `[arXiv 2026.06]` **EnvRL**: Learn from Environment Dynamics in Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2606.17680)
+201. `[arXiv 2026.06]` Model Validation of Agentic AI Systems: A POMDP-Based Framework for Belief-State, Forecast, and Policy Validation [[paper]](https://arxiv.org/abs/2606.17383)
+202. `[arXiv 2026.06]` Can Agents Infer Environment from Interaction? Evidence from Agentic Automata Learning [[paper]](https://arxiv.org/abs/2606.16576)
+203. `[arXiv 2026.06]` **Mind-Studio**: Executable World Models with Lookahead Evaluation for Partially Observable Games [[paper]](https://arxiv.org/abs/2606.16070)
+204. `[2026.06, COLM 2026]` **SIMMER**: Benchmarking Latent Failures in LLM Executable Planning with a World Model [[paper]](https://arxiv.org/abs/2606.14574)
+205. `[arXiv 2026.06]` **ProPlay**: Procedural World Models for Self-Evolving LLM Agents [[paper]](https://arxiv.org/abs/2606.12780)
+206. `[arXiv 2026.06]` **ReflectiChain**: Epistemic Grounding in LLM-Driven World Models for Supply Chain Resilience [[paper]](https://arxiv.org/abs/2606.10359)
+207. `[arXiv 2026.06]` **Sim2Schedule**: A Simulator-Guided LLM Framework for Autonomous Open-Pit Mine Scheduling [[paper]](https://arxiv.org/abs/2606.10286)
+208. `[arXiv 2026.06]` Learning Explicit Behavioral Models with Adaptive Questions and World-Model Probes [[paper]](https://arxiv.org/abs/2606.07127)
+209. `[2026.06, NeurIPS 2026]` **Astra-WM**: Thinking with Imagination: Agentic Visual Spatial Reasoning with World Simulators [[paper]](https://arxiv.org/abs/2606.06476)
+210. `[2026.06, NeurIPS 2026]` Autoregressive Diffusion World Models for Off-Policy Evaluation of LLM Agents [[paper]](https://arxiv.org/abs/2606.05558)
+211. `[arXiv 2026.06]` **MIRAGE**: Mobile Agents with Implicit Reasoning and Generative World Models [[paper]](https://arxiv.org/abs/2606.04627)
+212. `[arXiv 2026.06]` **Simulate, Reason, Decide**: Scientific Reasoning with LLMs for Simulation-Driven Decision Making [[paper]](https://arxiv.org/abs/2606.04505)
+213. `[arXiv 2026.06]` **WM-Recovery**: A Close Look At World Model Recovery In Supervised Fine-Tuned LLM Planners [[paper]](https://arxiv.org/abs/2606.03685)
+214. `[arXiv 2026.06]` **See, Foresee, Act**: Intent-Aware World Modeling for Proactive Retail Assistance [[paper]](https://arxiv.org/abs/2606.03371)
+215. `[2026.06, EMNLP 2026]` **PaW**: Policy and World Modeling Co-Training for Language Agents [[paper]](https://arxiv.org/abs/2606.02388)
+216. `[2026.06, EMNLP 2026]` **COMAP**: Co-Evolving World Models and Agent Policies for LLM Agents [[paper]](https://arxiv.org/abs/2606.02372)
+217. `[2026.06, ACM SIGKDD 2026]` Scaling Agentic Capabilities via Grounded Interaction Synthesis [[paper]](https://arxiv.org/abs/2606.02001)
+218. `[2026.06, ACL 2026]` **SafeMCP**: Proactive Power Regulation for LLM Agent Defense via Environment-Grounded Look-Ahead Reasoning [[paper]](https://arxiv.org/abs/2606.01991)
+219. `[2026.06, medRxiv 2026]` **MedGenesis**: Toward a World Model for Autonomous Clinical and Translational Research [[paper]](https://doi.org/10.64898/2026.06.14.26355612)
+220. `[arXiv 2026.05]` **PatchWorld**: Gradient-Free Optimization of Executable World Models for Agent Environments [[paper]](https://arxiv.org/abs/2605.30880)
+221. `[arXiv 2026.05]` From Static Context to Calibrated Interactive RL: Mitigating Distribution Shift in Multi-turn Dialogue with Aligned Simulator [[paper]](https://arxiv.org/abs/2605.26403)
+222. `[2026.05, Findings EMNLP 2026]` **VeriTrace**: Evolving Mental Models for Deep Research Agents [[paper]](https://arxiv.org/abs/2605.26081)
+223. `[arXiv 2026.05]` Know You Before You Speak: User-State Modeling for LLM Personalization in Multi-Turn Conversation [[paper]](https://arxiv.org/abs/2605.24647)
+224. `[2026.05, NeurIPS 2026]` **ECHO**: Terminal Agents Learn World Models for Free [[paper]](https://arxiv.org/abs/2605.24517)
+225. `[2026.05, IEEE ITSC 2026]` **Reason--Imagine--Act**: Closed-Loop LLM Decision Making with World Models for Autonomous Driving [[paper]](https://arxiv.org/abs/2605.24004)
+226. `[arXiv 2026.05]` Efficient Agentic Reasoning Through Self-Regulated Simulative Planning [[paper]](https://arxiv.org/abs/2605.22138)
+227. `[arXiv 2026.05]` **OSCToM**: RL-Guided Adversarial Generation for High-Order Theory of Mind [[paper]](https://arxiv.org/abs/2605.20423)
+228. `[arXiv 2026.05]` Rewarding Beliefs, Not Actions: Consistency-Guided Credit Assignment for Long-Horizon Agents [[paper]](https://arxiv.org/abs/2605.20061)
+229. `[2026.05, NeurIPS 2026]` **Baba in Wonderland**: Online Self-Supervised Dynamics Discovery for Executable World Models [[paper]](https://arxiv.org/abs/2605.16725)
+230. `[arXiv 2026.05]` Agentifying Patient Dynamics within LLMs through Interacting with Clinical World Model [[paper]](https://arxiv.org/abs/2605.14723)
+231. `[2026.05, NeurIPS 2026]` Learning POMDP World Models from Observations with Language-Model Priors [[paper]](https://arxiv.org/abs/2605.13740)
+232. `[2026.05, SIGDIAL 2026]` Embodied Multi-Agent Coordination by Aligning World Models Through Dialogue [[paper]](https://arxiv.org/abs/2605.12920)
+233. `[arXiv 2026.05]` How Mobile World Model Guides GUI Agents? [[paper]](https://arxiv.org/abs/2605.10347)
+234. `[arXiv 2026.05]` **MCP-Cosmos**: World Model-Augmented Agents for Complex Task Execution in MCP Environments [[paper]](https://arxiv.org/abs/2605.09131)
+235. `[arXiv 2026.05]` **EnvSimBench**: A Benchmark for Evaluating and Improving LLM-Based Environment Simulation [[paper]](https://arxiv.org/abs/2605.07247)
+236. `[arXiv 2026.05]` The Context Gathering Decision Process: A POMDP Framework for Agentic Search [[paper]](https://arxiv.org/abs/2605.07042)
+237. `[2026.05, Artificial General Intelligence 2026]` Executable World Models for ARC-AGI-3 in the Era of Coding Agents [[paper]](https://arxiv.org/abs/2605.05138)
+238. `[arXiv 2026.05]` Distilling Bayesian Belief States into Language Models for Auditable Negotiation [[paper]](https://arxiv.org/abs/2605.04507)
+239. `[2026.04, ACM MM 2026]` **WorldVLM**: Distilling World Model Imagination into VLMs for Dynamic Spatial Reasoning [[paper]](https://arxiv.org/abs/2604.26934)
+240. `[2026.04, Lecture Notes in Networks and Systems 2026]` **AGEL-Comp**: A Neuro-Symbolic Framework for Compositional Generalization in Interactive Agents [[paper]](https://arxiv.org/abs/2604.26522)
+241. `[2026.04, COLM 2026]` Learning Reasoning World Models for Parallel Code [[paper]](https://arxiv.org/abs/2604.20926)
+242. `[2026.04, ACL 2026]` **TriEx**: A Game-based Tri-View Framework for Explaining Internal Reasoning in Multi-Agent LLMs [[paper]](https://arxiv.org/abs/2604.20043)
+243. `[arXiv 2026.04]` **Agent-World**: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence [[paper]](https://arxiv.org/abs/2604.18292)
+244. `[arXiv 2026.04]` **Aether**: Network Validation Using Agentic AI and Digital Twin [[paper]](https://arxiv.org/abs/2604.18233)
+245. `[arXiv 2026.04]` Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration [[paper]](https://arxiv.org/abs/2604.18131)
+246. `[2026.04, Findings ACL 2026]` **Seeing Isn't Believing**: Mitigating Belief Inertia via Active Intervention in Embodied Agents [[paper]](https://arxiv.org/abs/2604.17252)
+247. `[2026.04, EMNLP 2026]` Beyond State Consistency: Behavior Consistency in Text-Based World Models [[paper]](https://arxiv.org/abs/2604.13824)
+248. `[arXiv 2026.04]` From Topology to Trajectory: LLM-Driven World Models for Supply Chain Resilience [[paper]](https://arxiv.org/abs/2604.11041)
+249. `[arXiv 2026.04]` Do LLMs Build Spatial World Models? Evidence from Grid-World Maze Tasks [[paper]](https://arxiv.org/abs/2604.10690)
+250. `[arXiv 2026.04]` **WorldMAP**: Bootstrapping Vision-Language Navigation Trajectory Prediction with Generative World Models [[paper]](https://arxiv.org/abs/2604.07957)
+251. `[arXiv 2026.04]` Coupling Macro Dynamics and Micro States for Long-Horizon Social Simulation [[paper]](https://arxiv.org/abs/2604.05516)
+252. `[arXiv 2026.04]` **Readable Minds**: Emergent Theory-of-Mind-Like Behavior in LLM Poker Agents [[paper]](https://arxiv.org/abs/2604.04157)
+253. `[arXiv 2026.04]` User Simulator-Guided Multi-Turn Preference Optimization for Reasoning LLM-based Conversational Recommendation [[paper]](https://arxiv.org/abs/2604.03671)
+254. `[2026.04, Findings EMNLP 2026]` **UI-Oceanus**: Scaling GUI Agents with Synthetic Environmental Dynamics [[paper]](https://arxiv.org/abs/2604.02345)
+255. `[2026.03, ECCV 2026]` **Describe-Then-Act**: Proactive Agent Steering via Distilled Language-Action World Models [[paper]](https://arxiv.org/abs/2603.23149)
+256. `[arXiv 2026.03]` **Mind over Space**: Can Multimodal Large Language Models Mentally Navigate? [[paper]](https://arxiv.org/abs/2603.21577)
+257. `[arXiv 2026.03]` **DreamPlan**: Efficient Reinforcement Fine-Tuning of Vision-Language Planners via Video World Models [[paper]](https://arxiv.org/abs/2603.16860)
+258. `[2026.03, AAAI 2026]` Adaptive Theory of Mind for LLM-based Multi-Agent Coordination [[paper]](https://arxiv.org/abs/2603.16264)
+259. `[arXiv 2026.03]` Dynamic Theory of Mind as a Temporal Memory Problem: Evidence from Large Language Models [[paper]](https://arxiv.org/abs/2603.14646)
+260. `[arXiv 2026.03]` **ICPRL**: Acquiring Physical Intuition from Interactive Control [[paper]](https://arxiv.org/abs/2603.13295)
+261. `[arXiv 2026.03]` Towards a Neural Debugger for Python [[paper]](https://arxiv.org/abs/2603.09951)
+262. `[arXiv 2026.03]` Reward Prediction with Factorized World States [[paper]](https://arxiv.org/abs/2603.09400)
+263. `[arXiv 2026.03]` Agentic LLM Planning via Step-Wise PDDL Simulation: An Empirical Characterisation [[paper]](https://arxiv.org/abs/2603.06064)
+264. `[arXiv 2026.03]` Specification-Driven Generation and Evaluation of Discrete-Event World Models via the DEVS Formalism [[paper]](https://arxiv.org/abs/2603.03784)
+265. `[arXiv 2026.02]` Code World Models for Parameter Control in Evolutionary Algorithms [[paper]](https://arxiv.org/abs/2602.22260)
+266. `[arXiv 2026.02]` **ActionEngine**: From Reactive to Programmatic Web Agents via State Machine Memory [[paper]](https://arxiv.org/abs/2602.20502)
+267. `[2026.02, ICML 2026]` Scaling Inference-Time Computation via Opponent Simulation: Enabling Online Strategic Adaptation in Repeated Negotiation [[paper]](https://arxiv.org/abs/2602.19309)
+268. `[arXiv 2026.02]` **K-Search**: LLM Kernel Generation via Co-Evolving Intrinsic World Model [[paper]](https://arxiv.org/abs/2602.19128)
+269. `[arXiv 2026.02]` Computer-using world model [[paper]](https://arxiv.org/abs/2602.17365)
+270. `[arXiv 2026.02]` **VLM-DEWM**: Dynamic External World Model for Verifiable and Resilient Vision-Language Planning in Manufacturing [[paper]](https://arxiv.org/abs/2602.15549)
+271. `[arXiv 2026.02]` World-Model Augmented Web Agents with Action Correction [[paper]](https://arxiv.org/abs/2602.15384)
+272. `[2026.02, EMNLP 2026]` World Models for Policy Refinement in StarCraft II [[paper]](https://arxiv.org/abs/2602.14857)
+273. `[2026.02, ICML 2026]` **WebWorld**: A Large-Scale World Model for Web Agent Training [[paper]](https://arxiv.org/abs/2602.14721)
+274. `[arXiv 2026.02]` Budget-Constrained Agentic Large Language Models: Intention-Based Planning for Costly Tool Use [[paper]](https://arxiv.org/abs/2602.11541)
+275. `[2026.02, COLM 2026]` Neuro-Symbolic Synergy for World Modeling [[paper]](https://arxiv.org/abs/2602.10480)
+276. `[arXiv 2026.02]` Affordances Enable Partial World Modeling with LLMs [[paper]](https://arxiv.org/abs/2602.10390)
+277. `[2026.02, ICML 2026]` **AWM (Infinity)**: Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning [[paper]](https://arxiv.org/abs/2602.10090)
+278. `[2026.02, NeurIPS 2026]` **Code2World**: A GUI World Model via Renderable Code Generation [[paper]](https://arxiv.org/abs/2602.09856)
+279. `[arXiv 2026.02]` Debugging code world models [[paper]](https://arxiv.org/abs/2602.07672)
+280. `[2026.02, ICLR 2026]` **Theory of Space**: Can Foundation Models Construct Spatial Beliefs through Active Exploration? [[paper]](https://arxiv.org/abs/2602.07055)
+281. `[2026.02, ICLR 2026]` Codified Finite-state Machines for Role-playing [[paper]](https://arxiv.org/abs/2602.05905)
+282. `[2026.02, NeurIPS 2026]` Reinforcement World Model Learning for LLM-based Agents [[paper]](https://arxiv.org/abs/2602.05842)
+283. `[2026.02, Findings EMNLP 2026]` **SWE-World**: Building Software Engineering Agents in Docker-Free Environments [[paper]](https://arxiv.org/abs/2602.03419)
+284. `[arXiv 2026.02]` **SafePred**: A Predictive Guardrail for Computer-Using Agents via World Models [[paper]](https://arxiv.org/abs/2602.01725)
+285. `[2026.02, NeurIPS 2026]` **ARTIS**: Agentic Risk-Aware Test-Time Scaling via Iterative Simulation [[paper]](https://arxiv.org/abs/2602.01709)
+286. `[2026.02, ICML 2026]` Generative Visual Code Mobile World Models [[paper]](https://arxiv.org/abs/2602.01576)
+287. `[arXiv 2026.02]` Learning Abstractions for Hierarchical Planning in Program-Synthesis Agents [[paper]](https://arxiv.org/abs/2602.00929)
+288. `[2026.01, ICLR 2026]` Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments [[paper]](https://arxiv.org/abs/2601.22647)
+289. `[2026.01, EMNLP 2026]` **DynaWeb**: Model-Based Reinforcement Learning of Web Agents [[paper]](https://arxiv.org/abs/2601.22149)
+290. `[arXiv 2026.01]` **World of Workflows**: A Benchmark for Bringing World Models to Enterprise Systems [[paper]](https://arxiv.org/abs/2601.22130)
+291. `[2026.01, ICML 2026]` **PathWise**: Planning through World Model for Automated Heuristic Design via Self-Evolving LLMs [[paper]](https://arxiv.org/abs/2601.20539)
+292. `[arXiv 2026.01]` **CASSANDRA**: Programmatic and Probabilistic Learning and Inference for Stochastic World Modeling [[paper]](https://arxiv.org/abs/2601.18620)
+293. `[2026.01, Findings EMNLP 2026]` Aligning Agentic World Models via Knowledgeable Experience Learning [[paper]](https://arxiv.org/abs/2601.13247)
+294. `[arXiv 2026.01]` What Do LLM Agents Know About Their World? Task2Quiz: A Paradigm for Studying Environment Understanding [[paper]](https://arxiv.org/abs/2601.09503)
+295. `[2026.01, Findings EMNLP 2026]` **MACRO-LLM**: LLM-Empowered Multi-Agent Collaborative Reasoning under Spatiotemporal Partial Observability [[paper]](https://arxiv.org/abs/2601.09295)
+296. `[2026.01, ACL 2026]` **FOREAGENT**: Can We Predict Before Executing Machine Learning Agents? [[paper]](https://arxiv.org/abs/2601.05930)
+297. `[2026.01, Findings EMNLP 2026]` **MobileDreamer**: Generative Sketch World Model for GUI Agent [[paper]](https://arxiv.org/abs/2601.04035)
+298. `[2026.01, ACL 2026]` **WM-Tool Audit**: Current Agents Fail to Leverage World Model as Tool for Foresight [[paper]](https://arxiv.org/abs/2601.03905)
+299. `[2026.01, ACL 2026]` **AlignUSER**: Human-Aligned LLM Agents via World Models for Recommender System Evaluation [[paper]](https://arxiv.org/abs/2601.00930)
+300. `[2026, ACL 2026]` **Word-to-World**: From Word to World: Can Large Language Models be Implicit Text-based World Models? [[paper]](https://arxiv.org/abs/2512.18832)
+301. `[2026, IEEE PRAI 2026]` **GridWorld-VLM**: A Lightweight World-Model Agent for Active Substation Inspection [[paper]](https://doi.org/10.1109/prai70962.2026.11809277)
+302. `[2026, AAMAS 2026]` **MENSA**: Leveraging Mental Simulation for In-Context Policy Improvement in LLM Agents [[paper]](https://doi.org/10.65109/bbrh3447)
+303. `[2026, MLNLPM 2026]` **NovaWM**: An Action-Conditioned World Model for State Simulation in StarCraft II [[paper]](https://doi.org/10.1145/3832928.3832995)
+304. `[2026, IEEE RO-MAN 2026]` **PRISM**: Planning with Belief under Incomplete World Models [[paper]](https://doi.org/10.1109/ro-man72286.2026.11714809)
+305. `[2026, Research Square 2026]` The World Is a Hypothesis: Epistemic Control for Executable World-Model Agents in Novel Interactive Environments [[paper]](https://doi.org/10.21203/rs.3.rs-10462949/v1)
+306. `[2026, AAMAS 2026]` Towards Foresighted AI Cooperators with LLM-driven Decision-Time Planning [[paper]](https://doi.org/10.65109/xalp4331)
 
 </details>
 
@@ -562,39 +573,40 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 | # | Substrate Family | Papers | Trained<sup>&#42;</sup> | Peer-Reviewed | Jump |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1.1 | **Natural Language & DOM Observations** | 59 | 43 (73%) | 31 | [Browse](#substrate-natural-language-dom) |
+| 1.1 | **Natural Language & DOM Observations** | 60 | 43 (73%) | 31 | [Browse](#substrate-natural-language-dom) |
 | 1.2 | **Structured Text & Schemas** | 83 | 39 (47%) | 34 | [Browse](#substrate-structured-text-schemas) |
-| 1.3 | **State Deltas** | 35 | 26 (74%) | 14 | [Browse](#substrate-state-deltas) |
-| 1.4 | **Symbolic Graphs** | 59 | 11 (19%) | 29 | [Browse](#substrate-symbolic-graphs) |
-| 1.5 | **Explicit Belief Carriers** | 53 | 19 (36%) | 23 | [Browse](#substrate-explicit-belief-carriers) |
-| 1.6 | **Executable Code & PDDL** | 65 | 16 (25%) | 21 | [Browse](#substrate-executable-code-pddl) |
-| 1.7 | **Pixel / Video Rollouts** | 27 | 16 (59%) | 10 | [Browse](#substrate-pixel-video-rollouts) |
-| 1.8 | **3D / Active-View / Physics** | 11 | 5 (45%) | 7 | [Browse](#substrate-3d-active-view-physics) |
-| 1.9 | **Latent & Visual Features** | 37 | 28 (76%) | 10 | [Browse](#substrate-latent-visual-features) |
-| 1.10 | **Prompt-Only Implicit Probes** | 4 | 0 (0%) | 2 | [Browse](#substrate-prompt-only-implicit-probes) |
+| 1.3 | **State Deltas** | 36 | 26 (74%) | 14 | [Browse](#substrate-state-deltas) |
+| 1.4 | **Symbolic Graphs** | 61 | 11 (19%) | 29 | [Browse](#substrate-symbolic-graphs) |
+| 1.5 | **Explicit Belief Carriers** | 54 | 19 (36%) | 24 | [Browse](#substrate-explicit-belief-carriers) |
+| 1.6 | **Executable Code & PDDL** | 66 | 16 (25%) | 21 | [Browse](#substrate-executable-code-pddl) |
+| 1.7 | **Pixel / Video Rollouts** | 28 | 16 (59%) | 10 | [Browse](#substrate-pixel-video-rollouts) |
+| 1.8 | **3D / Active-View / Physics** | 12 | 5 (45%) | 7 | [Browse](#substrate-3d-active-view-physics) |
+| 1.9 | **Latent & Visual Features** | 38 | 28 (76%) | 10 | [Browse](#substrate-latent-visual-features) |
+| 1.10 | **Prompt-Only Implicit Probes** | 5 | 0 (0%) | 2 | [Browse](#substrate-prompt-only-implicit-probes) |
 
-<sub><sup>&#42;</sup>Within-row share of papers training a world model (overall `203 / 433 = 46.9%`).</sub>
+<sub><sup>&#42;</sup>Within-row share of papers training a world model (overall `203 / 443 = 45.8%`).</sub>
 
 <a id="substrate-natural-language-dom"></a>
 
-### 1.1 Natural Language & DOM Observations (59)
+### 1.1 Natural Language & DOM Observations (60)
 
 *Open-ended next-state text and accessibility-tree rollouts leveraging pretrained LLM priors directly.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents | arXiv | 2026.12 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2612.13437) |
 | **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation | arXiv | 2026.12 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2612.03051) |
 | Anticipating Social Consequences with Distributional World Models | arXiv | 2026.10 | <kbd>External</kbd> Social / User | [arXiv](https://arxiv.org/abs/2610.30657) |
 | From Single-Actor Environments to Multi-Actor Event Worlds: Can LLMs Be Event World Models? | arXiv | 2026.10 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.30488) |
 | Self-Improving Agents with World Model Predictive Paths | arXiv | 2026.10 | <kbd>Shared Loop</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.28945) |
 | Beyond Next-Screen Prediction: The Decision Value of GUI World Models | arXiv | 2026.10 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2610.24372) |
-| **Model What Matters**: Decision-Guided Selective World Modeling for Language Agents | arXiv | 2026.10 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.19642) |
 
 <details>
-<summary><strong>View earlier 53 papers in Natural Language & DOM Observations</strong> (59 total)</summary>
+<summary><strong>View earlier 54 papers in Natural Language & DOM Observations</strong> (60 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **Model What Matters**: Decision-Guided Selective World Modeling for Language Agents | arXiv | 2026.10 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.19642) |
 | **ObsSpec**: Accelerating Agentic Reinforcement Learning with Observation Speculation | arXiv | 2026.10 | <kbd>Co-Evolution</kbd> Code / Tools | [arXiv](https://arxiv.org/abs/2610.15246) |
 | Environmental Feedback Modeling Matters: Rethinking Feedback Treatment in Agentic Hindsight Self-Distillation | arXiv | 2026.10 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.11384) |
 | **MemoWM**: How World Models Change What Agents Need to Remember | arXiv | 2026.10 | <kbd>External</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2610.10778) |
@@ -753,24 +765,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-state-deltas"></a>
 
-### 1.3 State Deltas (35)
+### 1.3 State Deltas (36)
 
 *Sparse action-induced state updates predicting only changed predicates or UI elements.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | 2026.12 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2612.13675) |
 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | 2026.11 | <kbd>Internalized</kbd> Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
 | Economic World Model | arXiv | 2026.11 | <kbd>External</kbd> Social / User | [arXiv](https://arxiv.org/abs/2611.32663) |
 | **RUBRICWORLD**: World Model-Guided Rubric Optimization for LLM Graders | arXiv | 2026.11 | <kbd>External</kbd> Social / User | [arXiv](https://arxiv.org/abs/2611.01986) |
 | **SCOUT**: Planning under Occlusion via Object-Centric World Model Rollouts | NeurIPS 2026 | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.01600) |
 | Language Models Learn to Improve Language Models | arXiv | 2026.10 | <kbd>Internalized</kbd> Sci. / Clinical | [arXiv](https://arxiv.org/abs/2610.23344) |
-| Look Before You Restore: Learning to Predict Before Acting for Agentic Image Restoration | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.20384) |
 
 <details>
-<summary><strong>View earlier 29 papers in State Deltas</strong> (35 total)</summary>
+<summary><strong>View earlier 30 papers in State Deltas</strong> (36 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| Look Before You Restore: Learning to Predict Before Acting for Agentic Image Restoration | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.20384) |
 | Language Models as AI Research World Models | arXiv | 2026.10 | <kbd>Shared Loop</kbd> Sci. / Clinical | [arXiv](https://arxiv.org/abs/2610.12235) |
 | **latent-SR**: Long-Horizon Textual World Modeling through Structured Reasoning | arXiv | 2026.10 | <kbd>Shared Loop</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2610.06637) |
 | **Software World Models**: From Consequence Prediction to Decision Value | arXiv | 2026.10 | <kbd>Internalized</kbd> Code / Tools | [arXiv](https://arxiv.org/abs/2610.04940) |
@@ -805,24 +818,26 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-symbolic-graphs"></a>
 
-### 1.4 Symbolic Graphs (59)
+### 1.4 Symbolic Graphs (61)
 
 *Entity-relation knowledge graphs, transition graphs, and discrete-time Markov models.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
+| **WebLinker**: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents | arXiv | 2026.12 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2612.13085) |
 | Beyond Future Views: Exploring Future-State World Models for Vision-Language Navigation | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.27418) |
 | Creating Hybrid Interactive Narrative Systems with LLM: From Formal Description to Evaluation | IEEE ICTAI 2026 | 2026.11 | <kbd>Shared Loop</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2611.02807) |
 | **WorldSketch**: Sketching World Models for Zero-Shot Mobile Manipulation | arXiv | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.00513) |
 | **TESS**: LLM-guided Translation, Exploration, Simulation, and Search for Embodied Task Planning | Findings EMNLP 2026 | 2026.10 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.25930) |
-| **OntoAct**: Hypothesis-Based Neuro-Symbolic Agents through Ontological Abstraction | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.21983) |
-| **RoleWorld**: Knowledge Transfer in World Modeling with Functional Role Abstractions | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.13172) |
 
 <details>
-<summary><strong>View earlier 53 papers in Symbolic Graphs</strong> (59 total)</summary>
+<summary><strong>View earlier 55 papers in Symbolic Graphs</strong> (61 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **OntoAct**: Hypothesis-Based Neuro-Symbolic Agents through Ontological Abstraction | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.21983) |
+| **RoleWorld**: Knowledge Transfer in World Modeling with Functional Role Abstractions | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.13172) |
 | **EvoBelief**: Falsifiable World Models for Self-Improving LLM Agents | arXiv | 2026.10 | <kbd>Shared Loop</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.12789) |
 | Safe, Persistent, and Evolving Agent Harness for Understanding Partially Observable Worlds | arXiv | 2026.10 | <kbd>External</kbd> Code / Tools | [arXiv](https://arxiv.org/abs/2610.11552) |
 | **LLM-IDEA**: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models | arXiv | 2026.10 | <kbd>External</kbd> Sci. / Clinical | [arXiv](https://arxiv.org/abs/2610.11253) |
@@ -881,7 +896,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-explicit-belief-carriers"></a>
 
-### 1.5 Explicit Belief Carriers (53)
+### 1.5 Explicit Belief Carriers (54)
 
 *Current latent-state posteriors (H = 0), probability tables, and Theory-of-Mind information sets.*
 
@@ -895,7 +910,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **JANUS**: Enhancing Long-Horizon Autonomous Research with Co-Evolving World Models | arXiv | 2026.10 | <kbd>Co-Evolution</kbd> Sci. / Clinical | [arXiv](https://arxiv.org/abs/2610.13194) |
 
 <details>
-<summary><strong>View earlier 47 papers in Explicit Belief Carriers</strong> (53 total)</summary>
+<summary><strong>View earlier 48 papers in Explicit Belief Carriers</strong> (54 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -927,6 +942,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | Dynamic Theory of Mind as a Temporal Memory Problem: Evidence from Large Language Models | arXiv | 2026.03 | <kbd>Shared Loop</kbd> Social / User | [arXiv](https://arxiv.org/abs/2603.14646) |
 | Scaling Inference-Time Computation via Opponent Simulation: Enabling Online Strategic Adaptation in Repeated Negotiation | ICML 2026 | 2026.02 | <kbd>Shared Loop</kbd> Social / User | [arXiv](https://arxiv.org/abs/2602.19309) |
 | **Theory of Space**: Can Foundation Models Construct Spatial Beliefs through Active Exploration? | ICLR 2026 | 2026.02 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2602.07055) |
+| **GridWorld-VLM**: A Lightweight World-Model Agent for Active Substation Inspection | IEEE PRAI 2026 | 2026 | <kbd>External</kbd> Sci. / Clinical | [DOI](https://doi.org/10.1109/prai70962.2026.11809277) |
 | **PRISM**: Planning with Belief under Incomplete World Models | IEEE RO-MAN 2026 | 2026 | <kbd>External</kbd> Embodied / VLN | [DOI](https://doi.org/10.1109/ro-man72286.2026.11714809) |
 | **Align While Search**: Belief-Guided Exploratory Inference for World-Grounded Embodied Agents | CVPR 2026 | 2025.12 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2512.24461) |
 | Active Intelligence in Video Avatars via Closed-loop World Modeling | CVPR 2026 | 2025.12 | <kbd>Shared Loop</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2512.20615) |
@@ -951,24 +967,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-executable-code-pddl"></a>
 
-### 1.6 Executable Code & PDDL (65)
+### 1.6 Executable Code & PDDL (66)
 
 *Synthesized Python simulators, SQL/MCP sandboxes, and PDDL planning domain definitions.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | 2026.12 | <kbd>External</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2612.08999) |
 | **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs | arXiv | 2026.12 | <kbd>External</kbd> Sci. / Clinical | [arXiv](https://arxiv.org/abs/2612.06157) |
 | **RoMA**: VLM as Universal Robot Policy via Environment Scaling | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41797) |
 | **PlaySmith**: From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model | arXiv | 2026.11 | <kbd>External</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2611.35702) |
 | Do We Still Need Reinforcement Learning When We Can Read the World Model? | arXiv | 2026.11 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2611.34656) |
 | Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness | arXiv | 2026.11 | <kbd>External</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2611.22432) |
-| **POSG-Eval**: Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning | arXiv | 2026.11 | <kbd>External</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2611.14419) |
 
 <details>
-<summary><strong>View earlier 59 papers in Executable Code & PDDL</strong> (65 total)</summary>
+<summary><strong>View earlier 60 papers in Executable Code & PDDL</strong> (66 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **POSG-Eval**: Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning | arXiv | 2026.11 | <kbd>External</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2611.14419) |
 | Agentic World Action Models | arXiv | 2026.10 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.30136) |
 | Axiomatic World Modeling for Physics Reasoning | NeurIPS 2026 | 2026.10 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.24519) |
 | Write Once, Plan Many: Building Reusable Visual Planning Systems from One Scene | arXiv | 2026.10 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.19234) |
@@ -1033,24 +1050,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-pixel-video-rollouts"></a>
 
-### 1.7 Pixel / Video Rollouts (27)
+### 1.7 Pixel / Video Rollouts (28)
 
 *Action-conditioned image/video predictors generating future visual frames or GUI screens.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **WASD**: Writing Agents Steer Dreams | arXiv | 2026.12 | <kbd>Co-Evolution</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.02446) |
 | **FaB-Fly**: Foresight and Backtracking for Aerial Vision-and-Language Navigation | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.01211) |
 | **PAN 2**: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.38268) |
 | **RAG-PJ**: Computer-Use Agents Gain Little Benefit from a World Model When Conditioned on Tutorials | arXiv | 2026.11 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2611.04073) |
 | **Agima**: Train An Imaginative Agent | arXiv | 2026.10 | <kbd>Co-Evolution</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.26845) |
 | **EmbodiedWorld-200K**: Toward Embodied World Agents via Embodied-Planning Dataset and Interactive World Models | NeurIPS 2026 | 2026.10 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.25959) |
-| **LAW**: Unifying Language, Action, and World Modeling for Agentic Physical Intelligence | arXiv | 2026.10 | <kbd>Co-Evolution</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.23334) |
 
 <details>
-<summary><strong>View earlier 21 papers in Pixel / Video Rollouts</strong> (27 total)</summary>
+<summary><strong>View earlier 22 papers in Pixel / Video Rollouts</strong> (28 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **LAW**: Unifying Language, Action, and World Modeling for Agentic Physical Intelligence | arXiv | 2026.10 | <kbd>Co-Evolution</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.23334) |
 | **CoWorld Reasoner**: Agentic Multimodal Reasoning with the Evolving Video World Model-Driven Harness | arXiv | 2026.10 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.21910) |
 | **Imagine to Act**: High-Fidelity Data Synthesis via Image Editing World Model for Scalable GUI Agent Training | arXiv | 2026.10 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2610.05861) |
 | **AutoGUIWorld**: Image Generators as Visual World Models for GUI Agent | arXiv | 2026.10 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2610.01215) |
@@ -1077,24 +1095,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-3d-active-view-physics"></a>
 
-### 1.8 3D / Active-View / Physics (11)
+### 1.8 3D / Active-View / Physics (12)
 
 *Controllable 3D scene renders, novel-viewpoint synthesis, BEV maps, and physics engines.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13006) |
 | From Views to Worlds: Active Exploration over 3D Worlds for Vision-Language Models | NeurIPS 2026 | 2026.10 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.24676) |
 | **ParallelWorld**: Test-Time Scaling for Agentic Embodied Reasoning | arXiv | 2026.08 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2608.22971) |
 | **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving | arXiv | 2026.06 | <kbd>Internalized</kbd> Driving | [arXiv](https://arxiv.org/abs/2606.29879) |
 | **Astra-WM**: Thinking with Imagination: Agentic Visual Spatial Reasoning with World Simulators | NeurIPS 2026 | 2026.06 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2606.06476) |
 | **WorldVLM**: Distilling World Model Imagination into VLMs for Dynamic Spatial Reasoning | ACM MM 2026 | 2026.04 | <kbd>Internalized</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2604.26934) |
-| **WorldMAP**: Bootstrapping Vision-Language Navigation Trajectory Prediction with Generative World Models | arXiv | 2026.04 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2604.07957) |
 
 <details>
-<summary><strong>View earlier 5 papers in 3D / Active-View / Physics</strong> (11 total)</summary>
+<summary><strong>View earlier 6 papers in 3D / Active-View / Physics</strong> (12 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **WorldMAP**: Bootstrapping Vision-Language Navigation Trajectory Prediction with Generative World Models | arXiv | 2026.04 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2604.07957) |
 | **VLM-DEWM**: Dynamic External World Model for Verifiable and Resilient Vision-Language Planning in Manufacturing | arXiv | 2026.02 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2602.15549) |
 | **SpatialDreamer**: Incentivizing Spatial Reasoning via Active Mental Imagery | Findings CVPR 2026 | 2025.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2512.07733) |
 | **SIMPACT**: Simulation-Enabled Action Planning using Vision-Language Models | CVPR 2026 | 2025.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2512.05955) |
@@ -1105,24 +1124,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-latent-visual-features"></a>
 
-### 1.9 Latent & Visual Features (37)
+### 1.9 Latent & Visual Features (38)
 
 *Continuous latent vectors, visual tokens, or compressed thought slots decoded into actions/values.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **HAWM**: Height-Aware World Modeling for Continuous Vision-and-Language Navigation | arXiv | 2026.12 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13264) |
 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.03548) |
 | **ForeSay**: Reading World-Model Predictions with Language | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
 | **AWAM-0**: Agentic World Action Model for Embodied Intelligence | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.39553) |
 | **ActField**: Learning Action Effects as Continuous-Time Latent Dynamics | arXiv | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.30659) |
 | Seeing Together, Acting Apart: Shared Environmental Understanding for Multi-Robot Navigation | NeurIPS 2026 | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.30310) |
-| **Verify2Act**: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.25243) |
 
 <details>
-<summary><strong>View earlier 31 papers in Latent & Visual Features</strong> (37 total)</summary>
+<summary><strong>View earlier 32 papers in Latent & Visual Features</strong> (38 total)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **Verify2Act**: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.25243) |
 | **WorldMind**: Test-Time Scaling for Visual Spatial Reasoning Through Latent World Simulation | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.10151) |
 | Toward the Era of Agentic Embodied Intelligence | arXiv | 2026.11 | <kbd>Internalized</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.09124) |
 | Vision-Language Agents Can Learn in Their Own Latent Worlds | arXiv | 2026.10 | <kbd>Internalized</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.36925) |
@@ -1159,12 +1179,13 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-prompt-only-implicit-probes"></a>
 
-### 1.10 Prompt-Only Implicit Probes (4)
+### 1.10 Prompt-Only Implicit Probes (5)
 
 *Diagnostic studies probing innate transition priors inside unmodified prompted LLMs.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | 2026.12 | <kbd>External</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2612.13258) |
 | **Embodied GPT-5.1**: Evidence of a World Model? | CROS 2026 | 2026.07 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2607.23899) |
 | What Do LLM Agents Know About Their World? Task2Quiz: A Paradigm for Studying Environment Understanding | arXiv | 2026.01 | <kbd>Shared Loop</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2601.09503) |
 | **CityBench**: Evaluating the Capabilities of Large Language Models for Urban Tasks | ACM SIGKDD 2024 | 2024.06 | <kbd>Shared Loop</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2406.13945) |
@@ -1176,36 +1197,36 @@ How world model `M_phi` and policy `pi_theta` bind during training and inference
 
 | Coupling Topology | Binding | Test-Time WM Cost | Papers | Full List |
 | :--- | :---: | :--- | :---: | :---: |
-| **Decoupled External Engine** | `φ ∩ θ = ∅` | External call / sim. latency | 268 | [View](docs/by_coupling.md#decoupled-external-engine) |
-| **Shared-Backbone Loop** | `φ = θ` | High (in-context tokens) | 101 | [View](docs/by_coupling.md#shared-backbone-loop) |
-| **Deployment-Free Internalized** | `φ → θ` | Zero extra WM calls | 48 | [View](docs/by_coupling.md#deployment-free-internalized) |
-| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Adaptive / gated | 16 | [View](docs/by_coupling.md#hybrid-co-evolution) |
+| **Decoupled External Engine** | `φ ∩ θ = ∅` | External call / sim. latency | 275 | [View](docs/by_coupling.md#decoupled-external-engine) |
+| **Shared-Backbone Loop** | `φ = θ` | High (in-context tokens) | 102 | [View](docs/by_coupling.md#shared-backbone-loop) |
+| **Deployment-Free Internalized** | `φ → θ` | Zero extra WM calls | 49 | [View](docs/by_coupling.md#deployment-free-internalized) |
+| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Adaptive / gated | 17 | [View](docs/by_coupling.md#hybrid-co-evolution) |
 
 ## 3. Agent Consumption Roles (Axis III)
 
-Multi-label classification of the **365 method systems** by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.
+Multi-label classification of the **373 method systems** by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.
 
 | Consumption Pathway | Active Systems | What Predictions Rewrite | Full List |
 | :--- | :---: | :--- | :---: |
-| **Epistemic Grounding & Retrieval** | 71 | Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval. | [View](docs/by_consumption.md#epistemic-grounding-and-retrieval) |
-| **Deliberative Foresight & Search** | 238 | Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating. | [View](docs/by_consumption.md#deliberative-foresight-and-search) |
-| **Safety Guardrails & Recovery** | 53 | Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery. | [View](docs/by_consumption.md#safety-guardrails-and-recovery) |
-| **Training, Surrogate RL & Co-Evolution** | 150 | Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights. | [View](docs/by_consumption.md#training-surrogate-rl-and-co-evolution) |
+| **Epistemic Grounding & Retrieval** | 74 | Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval. | [View](docs/by_consumption.md#epistemic-grounding-and-retrieval) |
+| **Deliberative Foresight & Search** | 243 | Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating. | [View](docs/by_consumption.md#deliberative-foresight-and-search) |
+| **Safety Guardrails & Recovery** | 55 | Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery. | [View](docs/by_consumption.md#safety-guardrails-and-recovery) |
+| **Training, Surrogate RL & Co-Evolution** | 152 | Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights. | [View](docs/by_consumption.md#training-surrogate-rl-and-co-evolution) |
 
 ## 4. Interactive World Domains
 
-Browse all **433 papers** grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.
+Browse all **443 papers** grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.
 
 | Macro Regime | Domain | Papers | Trained<sup>&#42;</sup> | `V / I / S` | Full List |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| Digital & Software-Mediated Worlds | **Web / GUI / OS** | 47 | 30 (64%) | ◐ / ◐ / ◐ | [View](docs/by_domain.md#web-gui-os) |
+| Digital & Software-Mediated Worlds | **Web / GUI / OS** | 49 | 30 (64%) | ◐ / ◐ / ◐ | [View](docs/by_domain.md#web-gui-os) |
 | Digital & Software-Mediated Worlds | **Code / SWE / Tools** | 46 | 20 (43%) | ● / ◐ / – | [View](docs/by_domain.md#code-swe-tools) |
-| Digital & Software-Mediated Worlds | **Games & Long-Horizon Planning** | 81 | 33 (41%) | ● / – / ◐ | [View](docs/by_domain.md#games-long-horizon-planning) |
-| Physical & Embodied Worlds | **Embodied Robotics & VLN** | 86 | 44 (51%) | – / ● / ● | [View](docs/by_domain.md#embodied-robotics-vln) |
+| Digital & Software-Mediated Worlds | **Games & Long-Horizon Planning** | 82 | 33 (41%) | ● / – / ◐ | [View](docs/by_domain.md#games-long-horizon-planning) |
+| Physical & Embodied Worlds | **Embodied Robotics & VLN** | 90 | 44 (51%) | – / ● / ● | [View](docs/by_domain.md#embodied-robotics-vln) |
 | Physical & Embodied Worlds | **Autonomous Driving** | 5 | 5 (100%) | – / ● / ● | [View](docs/by_domain.md#autonomous-driving) |
 | Social, Interactive-User & Scientific Worlds | **Social & User Simulation** | 53 | 23 (43%) | – / ◐ / ● | [View](docs/by_domain.md#social-user-simulation) |
-| Social, Interactive-User & Scientific Worlds | **Scientific & Clinical** | 22 | 7 (32%) | ◐ / ◐† / ● | [View](docs/by_domain.md#scientific-clinical) |
-| General Benchmarks & Cross-Domain | **General Benchmarks & Cross-Domain** | 93 | 41 (44%) | mixed | [View](docs/by_domain.md#general-benchmarks-cross-domain) |
+| Social, Interactive-User & Scientific Worlds | **Scientific & Clinical** | 23 | 7 (32%) | ◐ / ◐† / ● | [View](docs/by_domain.md#scientific-clinical) |
+| General Benchmarks & Cross-Domain | **General Benchmarks & Cross-Domain** | 95 | 41 (44%) | mixed | [View](docs/by_domain.md#general-benchmarks-cross-domain) |
 
 <sub><sup>&#42;</sup>Within-row trained-WM share. `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low; <sup>†</sup>clinical/wet-lab irreversible, offline ML routing reversible).</sub>
 
@@ -1213,10 +1234,12 @@ Browse all **433 papers** grouped by application domain in **[docs/by_domain.md]
 
 ## 5. Evaluation and Benchmarks
 
-Latest 10 of **68 dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.
+Latest 10 of **70 dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.
 
 | Benchmark / Audit | Venue | Date | Eval Role | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | 2026.12 | WM-as-Testbed | [arXiv](https://arxiv.org/abs/2612.13258) |
+| **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | 2026.12 | Safety / Failure Audit | [arXiv](https://arxiv.org/abs/2612.08999) |
 | **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation | arXiv | 2026.12 | Closed-Loop Utility | [arXiv](https://arxiv.org/abs/2612.03051) |
 | Macro Control and Capability Evaluation of Black-Box World Models: A Two-Regime Framework for LLM-Agent Markets | arXiv | 2026.11 | Intrinsic Probe | [arXiv](https://arxiv.org/abs/2611.19311) |
 | Large language models as oncology world models | arXiv | 2026.11 | Intrinsic Probe | [arXiv](https://arxiv.org/abs/2611.18994) |
@@ -1225,8 +1248,6 @@ Latest 10 of **68 dedicated evaluation & probing studies** (testing open-loop fi
 | Can You Predict the Next Mind in the Symphony? Toward Multi-Turn Multi-Party Mental World Modeling | arXiv | 2026.11 | Intrinsic Probe | [arXiv](https://arxiv.org/abs/2611.02988) |
 | **Predictive Guardrails Audit**: Predictive Safety Guardrails Do Not Always Make LLM Agents Safer | arXiv | 2026.11 | Safety / Failure Audit | [arXiv](https://arxiv.org/abs/2611.02815) |
 | How Humans Learn Unfamiliar Worlds: A Think-Aloud Dataset on ARC-AGI-3 | arXiv | 2026.10 | Intrinsic Probe | [arXiv](https://arxiv.org/abs/2610.34523) |
-| **Social-WM-EvalGap**: The Social World Model Evaluation Gap | NeurIPS 2026 | 2026.10 | Intrinsic Probe | [arXiv](https://arxiv.org/abs/2610.33014) |
-| Beyond Next-Screen Prediction: The Decision Value of GUI World Models | arXiv | 2026.10 | Closed-Loop Utility | [arXiv](https://arxiv.org/abs/2610.24372) |
 
 ## 6. Related Surveys
 
@@ -1237,7 +1258,7 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | Survey (Venue / Year) | LLM Host | Symb. | Vis./3D | Latent | Coupling | Consump. | Evidence Audit | Dig. | Emb. | Soc./Sci. |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | *Directly Overlapping Agent-WM Surveys* | | | | | | | | | | |
-| [Li et al.](https://arxiv.org/abs/2606.09032) (Prepr.'26) | ● | ● | –<sup>*</sup> | ◐ | ◐ | ◐ | ◐ | ● | ◐ | ◐ |
+| [Li et al.](https://doi.org/10.1109/tsmc.2026.3756266) (TSMC'26) | ● | ● | –<sup>*</sup> | ◐ | ◐ | ◐ | ◐ | ● | ◐ | ◐ |
 | [Chen et al.](https://doi.org/10.20944/preprints202611.0462.v1) (Prepr.'26) | ◐ | ● | ◐<sup>†</sup> | ● | ◐ | ◐ | ◐ | ● | – | – |
 | [Wasi et al.](https://doi.org/10.18653/2026.findings-aacl.80) (AACL Find.'26) | ◐ | ● | ● | ● | ◐ | ◐ | – | ● | ● | ◐ |
 | [Huang et al.](https://doi.org/10.20944/preprints202611.2760.v1) (Prepr.'26) | ● | ● | ◐ | ◐ | ◐ | –<sup>‡</sup> | ◐ | ● | ● | ● |
@@ -1262,14 +1283,14 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | Resource | Description |
 | :--- | :--- |
 | **[Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/)** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |
-| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable corpus of all 433 verified papers with 3-axis labels & summaries |
-| **[`data/transfer_audit_145.json`](data/transfer_audit_145.json)** | 145 deduplicated mechanism configurations (564 placements, 28 families) |
+| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of all 443 verified papers with 3-axis labels & summaries |
+| **[`data/transfer_audit_145.json`](data/transfer_audit_145.json)** | 145 deduplicated mechanism configurations (564 placements, 28 families; `N = 433` snapshot) |
 | **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |
 | **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |
 | **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |
-| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 433-paper tables with summaries grouped by application domain |
-| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 433-paper tables with summaries grouped by coupling topology |
-| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways + all 68 dedicated evaluation studies |
+| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 443-paper tables with summaries grouped by application domain |
+| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 443-paper tables with summaries grouped by coupling topology |
+| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways (373) + all 70 dedicated evaluation studies |
 
 <a id="contributing-and-auto-update"></a>
 

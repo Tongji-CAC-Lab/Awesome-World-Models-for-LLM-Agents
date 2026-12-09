@@ -2,23 +2,29 @@
 
 # Papers by Coupling Topology (Axis II)
 
-Complete **433-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-05`). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **443-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-09`). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 | Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |
 | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
-| **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 268 | [Browse](#decoupled-external-engine) |
-| **Shared-Backbone Loop** | `φ = θ` | Medium | High (in-context tokens) | Medium (shared priors) | 101 | [Browse](#shared-backbone-loop) |
-| **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 48 | [Browse](#deployment-free-internalized) |
-| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Medium | Adaptive / gated | Medium (coupled drift) | 16 | [Browse](#hybrid-co-evolution) |
+| **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 275 | [Browse](#decoupled-external-engine) |
+| **Shared-Backbone Loop** | `φ = θ` | Medium | High (in-context tokens) | Medium (shared priors) | 102 | [Browse](#shared-backbone-loop) |
+| **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 49 | [Browse](#deployment-free-internalized) |
+| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Medium | Adaptive / gated | Medium (coupled drift) | 17 | [Browse](#hybrid-co-evolution) |
 
 <a id="decoupled-external-engine"></a>
 
-## Decoupled External Engine (268 papers)
+## Decoupled External Engine (275 papers)
 
 > **Binding:** `φ ∩ θ = ∅` | External video, 3D/physics, code sandbox, belief tracker, or separate predictor queried via API/tool.
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents | arXiv | NL / DOM | Web / GUI | Converts failed agent runs into replay-verified counterfactual branches to train a Counterfactual Agent World Model that scores and ranks executable repairs on 2WikiMultiHopQA, DBBench, and OSBench. | [arXiv](https://arxiv.org/abs/2612.13437) |
+| 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | Implicit Probe | Benchmarks | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
+| 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | Embodied / VLN | Stores manipulation history as a versioned scene graph of typed agent-attributed commits, paired with a checkable world model that predicts grounded subgoal deltas for a VLA executor and verifies completion directly. | [arXiv](https://arxiv.org/abs/2612.13192) |
+| 2026.12 | **WebLinker**: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents | arXiv | Symbolic Graph | Web / GUI | Builds and densifies a website state-transition graph via exploration and trial-and-error, then deploys a semantic walker to synthesize executable long-horizon training trajectories for web agents on WebArena and Mind2Web. | [arXiv](https://arxiv.org/abs/2612.13085) |
+| 2026.12 | **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning | arXiv | 3D / Physics | Embodied / VLN | Test-time scaling for VLM spatial reasoning pairing hypothesis-guided camera search with counterfactual view refinement over a view-synthesis world model, introducing RefS-Bench. | [arXiv](https://arxiv.org/abs/2612.13006) |
+| 2026.12 | **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | Code / PDDL | Games / Plan. | Single-change failure-replay audit on ARC-AGI-3 showing offered world-model tools yield no gain over unchanged agents, whereas an exact engine simulator solves 9/22 idea-missing levels alone and 16/22 with the key idea. | [arXiv](https://arxiv.org/abs/2612.08999) |
 | 2026.12 | **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs | arXiv | Code / PDDL | Sci. / Clinical | Pairs clinical MLLMs with a Lean 4 and Z3 formal oncology safety world model (1,861 rules, 23 theorems), driving high-risk therapy releases to 0% at ~1 ms/case. | [arXiv](https://arxiv.org/abs/2612.06157) |
 | 2026.12 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | Latent | Embodied / VLN | To this end, we propose World Dynamics to Task Progress (W2P), a task-state-driven framework for reliable embodied decision-making. | [arXiv](https://arxiv.org/abs/2612.03548) |
 | 2026.12 | **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation | arXiv | NL / DOM | Benchmarks | Demonstrates that 2% contrastive poisoning of outsourced world-model training data achieves 43.6-70.0% targeted action hijacking while preserving benign utility. | [arXiv](https://arxiv.org/abs/2612.03051) |
@@ -203,6 +209,7 @@ Complete **433-paper catalog** grouped by how world model `M_phi` and host polic
 | 2026.01 | **CASSANDRA**: Programmatic and Probabilistic Learning and Inference for Stochastic World Modeling | arXiv | Code / PDDL | Social / User | We propose CASSANDRA, a neurosymbolic world modeling approach that leverages an LLM as a knowledge prior to construct lightweight transition models for planning. | [arXiv](https://arxiv.org/abs/2601.18620) |
 | 2026.01 | **WM-Tool Audit**: Current Agents Fail to Leverage World Model as Tool for Foresight | ACL 2026 | Pixel / Video | Benchmarks | Shows across 9 frontier models that even oracle world-model lookahead can lower success when host agents cannot integrate branching forecasts. | [arXiv](https://arxiv.org/abs/2601.03905) |
 | 2026.01 | **AlignUSER**: Human-Aligned LLM Agents via World Models for Recommender System Evaluation | ACL 2026 | Struct. Text | Social / User | Builds human-aligned LLM user-simulator world models to evaluate and train interactive recommender agents. | [arXiv](https://arxiv.org/abs/2601.00930) |
+| 2026 | **GridWorld-VLM**: A Lightweight World-Model Agent for Active Substation Inspection | IEEE PRAI 2026 | Belief (H=0) | Sci. / Clinical | Combines a LoRA-adapted 507M VLM, a masked-tile belief world model, and a semantic-novelty planner for budget-constrained active substation inspection without temporal dynamics assumptions. | [DOI](https://doi.org/10.1109/prai70962.2026.11809277) |
 | 2026 | **NovaWM**: An Action-Conditioned World Model for State Simulation in StarCraft II | MLNLPM 2026 | Struct. Text | Benchmarks | This paper proposes NovaWM, an action-conditioned world model for short-horizon state simulation in StarCraft II. | [DOI](https://doi.org/10.1145/3832928.3832995) |
 | 2026 | **PRISM**: Planning with Belief under Incomplete World Models | IEEE RO-MAN 2026 | Belief (H=0) | Embodied / VLN | Maintains a training-free external Bayesian object-location belief paired with low-confidence pick gating to cut illegal embodied actions. | [DOI](https://doi.org/10.1109/ro-man72286.2026.11714809) |
 | 2026 | The World Is a Hypothesis: Epistemic Control for Executable World-Model Agents in Novel Interactive Environments | Research Square 2026 | Code / PDDL | Benchmarks | We introduce THEA (Typed Hypothesis-driven Epistemic Agents), a prompt-defined revision policy that treats the executable world model as a falsifiable task theory. | [DOI](https://doi.org/10.21203/rs.3.rs-10462949/v1) |
@@ -290,12 +297,13 @@ Complete **433-paper catalog** grouped by how world model `M_phi` and host polic
 
 <a id="shared-backbone-loop"></a>
 
-## Shared-Backbone Loop (101 papers)
+## Shared-Backbone Loop (102 papers)
 
 > **Binding:** `φ = θ` | Single LLM/VLM prompted or structured to simulate transitions and select actions in one context loop.
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **HAWM**: Height-Aware World Modeling for Continuous Vision-and-Language Navigation | arXiv | Latent | Embodied / VLN | Models camera-height variation as a vertical embodied action with an action-conditioned latent dynamics model and observed-imagined state interface for continuous VLN across a seven-height R2R-CE protocol. | [arXiv](https://arxiv.org/abs/2612.13264) |
 | 2026.11 | Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models | arXiv | Struct. Text | Embodied / VLN | We study how a frozen vision-language model uses a small record of physical experience to control objects beyond those in the record. | [arXiv](https://arxiv.org/abs/2611.41017) |
 | 2026.11 | **ActField**: Learning Action Effects as Continuous-Time Latent Dynamics | arXiv | Latent | Embodied / VLN | We introduce ActField, a continuous-time JEPA world model that explicitly models latent state evolution through an action-conditioned vector field integrated over physical time. | [arXiv](https://arxiv.org/abs/2611.30659) |
 | 2026.11 | **ShopMind**: A Mental World Model for Personalized and Realistic E-Commerce User Simulation | arXiv | Belief (H=0) | Social / User | We propose ShopMind, a Mental World Model for e-commerce user simulation that captures how consumers interpret shopping information and how their mental states evolve, better reflecting... | [arXiv](https://arxiv.org/abs/2611.11897) |
@@ -400,12 +408,13 @@ Complete **433-paper catalog** grouped by how world model `M_phi` and host polic
 
 <a id="deployment-free-internalized"></a>
 
-## Deployment-Free Internalized (48 papers)
+## Deployment-Free Internalized (49 papers)
 
 > **Binding:** `φ → θ` | World dynamics distilled into policy weights during training for zero runtime simulator calls.
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | State Delta | Benchmarks | Jointly optimizes GRPO with auxiliary prediction of ordered multi-step task-relevant state changes from successful rollouts, adding zero inference-time world-model calls across ALFWorld, WebShop, and ScienceWorld. | [arXiv](https://arxiv.org/abs/2612.13675) |
 | 2026.12 | **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents | arXiv | Struct. Text | Code / Tools | Internalizes product-level outcome forecasting into coding agents, lifting SWE-MM by +10.4 pp with fewer tokens while external WMs collapse performance at 5.6x cost. | [arXiv](https://arxiv.org/abs/2612.04946) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Social / User | We introduce WMem, a framework that learns memory-update policies through world modeling and step-level predictive feedback. | [arXiv](https://arxiv.org/abs/2611.41270) |
 | 2026.11 | Toward the Era of Agentic Embodied Intelligence | arXiv | Latent | Embodied / VLN | We introduce A2-MEAS, an embodied multi-agent framework built around code as a scaling interface. | [arXiv](https://arxiv.org/abs/2611.09124) |
@@ -457,12 +466,13 @@ Complete **433-paper catalog** grouped by how world model `M_phi` and host polic
 
 <a id="hybrid-co-evolution"></a>
 
-## Hybrid / Co-Evolution (16 papers)
+## Hybrid / Co-Evolution (17 papers)
 
 > **Binding:** `φ ↔ θ (iter./hyb.)` | Symbiotic Co-Evolution: alternating real–simulated updates or joint-training hybrids (*Agima*).
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **WASD**: Writing Agents Steer Dreams | arXiv | Pixel / Video | Embodied / VLN | Uses a general-purpose runtime writing agent to selectively steer imagined rollouts of a real-time World Action Model across robotic simulation and out-of-distribution control tasks. | [arXiv](https://arxiv.org/abs/2612.02446) |
 | 2026.10 | **Agima**: Train An Imaginative Agent | arXiv | Pixel / Video | Benchmarks | Jointly trains multimodal visual imagination and agentic decision making in a co-evolving closed loop. | [arXiv](https://arxiv.org/abs/2610.26845) |
 | 2026.10 | **LAW**: Unifying Language, Action, and World Modeling for Agentic Physical Intelligence | arXiv | Pixel / Video | Embodied / VLN | We present LAW, a closed-loop VLM--WAM framework that unifies language reasoning, action generation, and world modeling through semantic subtask progress. | [arXiv](https://arxiv.org/abs/2610.23334) |
 | 2026.10 | **ObsSpec**: Accelerating Agentic Reinforcement Learning with Observation Speculation | arXiv | NL / DOM | Code / Tools | We introduce ObsSpec, an observation speculation pipeline for agentic RL that uses a small world model to predict tool outputs while the environment executes, allowing the policy to begin its... | [arXiv](https://arxiv.org/abs/2610.15246) |

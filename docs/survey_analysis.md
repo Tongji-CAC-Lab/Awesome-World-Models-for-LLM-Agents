@@ -2,7 +2,7 @@
 
 # Quantitative Corpus Audit, Failure Regimes & Transferability
 
-Detailed figures and empirical findings accompanying our **433-paper corpus** (`365` method systems + `68` evaluation studies, cutoff `2026-12-05`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).
+Detailed figures and empirical findings accompanying our **443-paper corpus** (`373` method systems + `70` evaluation studies, cutoff `2026-12-09`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).
 
 ---
 
@@ -13,8 +13,8 @@ Detailed figures and empirical findings accompanying our **433-paper corpus** (`
 </p>
 <p align="center"><em>Three orthogonal mechanism axes (left), cross-axis routing of WebDreamer, MENSA, VLMPC, WorldVLA, and PaW/AAWM (right), and separated evaluation and world-regime audits (bottom).</em></p>
 
-- **Non-Text Substrates vs. Conservative Method Tag:** Table 3 counts **`75`** studies whose primary substrate is non-text (`27` Pixel/Video + `11` 3D/Physics + `37` Latent). Within those, **`48`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).
-- **Trained World Models:** **`203 / 433` (`46.9%`)** train a dedicated world model or auxiliary dynamics objective.
+- **Non-Text Substrates vs. Conservative Method Tag:** Table 3 counts **`78`** studies whose primary substrate is non-text (`27` Pixel/Video + `11` 3D/Physics + `37` Latent). Within those, **`48`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).
+- **Trained World Models:** **`203 / 443` (`45.8%`)** train a dedicated world model or auxiliary dynamics objective.
 
 ---
 
@@ -77,7 +77,7 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | Survey (Venue / Year) | LLM Host | Symb. | Vis./3D | Latent | Coupling | Consump. | Evidence Audit | Dig. | Emb. | Soc./Sci. |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | *Directly Overlapping Agent-WM Surveys* | | | | | | | | | | |
-| [Li et al.](https://arxiv.org/abs/2606.09032) (Prepr.'26) | ● | ● | –<sup>*</sup> | ◐ | ◐ | ◐ | ◐ | ● | ◐ | ◐ |
+| [Li et al.](https://doi.org/10.1109/tsmc.2026.3756266) (TSMC'26) | ● | ● | –<sup>*</sup> | ◐ | ◐ | ◐ | ◐ | ● | ◐ | ◐ |
 | [Chen et al.](https://doi.org/10.20944/preprints202611.0462.v1) (Prepr.'26) | ◐ | ● | ◐<sup>†</sup> | ● | ◐ | ◐ | ◐ | ● | – | – |
 | [Wasi et al.](https://doi.org/10.18653/2026.findings-aacl.80) (AACL Find.'26) | ◐ | ● | ● | ● | ◐ | ◐ | – | ● | ● | ◐ |
 | [Huang et al.](https://doi.org/10.20944/preprints202611.2760.v1) (Prepr.'26) | ● | ● | ◐ | ◐ | ◐ | –<sup>‡</sup> | ◐ | ● | ● | ● |

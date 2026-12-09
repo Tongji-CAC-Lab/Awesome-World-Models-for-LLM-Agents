@@ -2,24 +2,26 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of all **365 method systems** plus the **68 dedicated evaluation & probing studies** (cutoff `2026-12-05`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of all **373 method systems** plus the **70 dedicated evaluation & probing studies** (cutoff `2026-12-09`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (71 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (238 active papers)
-- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (53 active papers)
-- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (150 active papers)
-- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (68 dedicated studies)
+- [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (74 active papers)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (243 active papers)
+- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (55 active papers)
+- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (152 active papers)
+- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (70 dedicated studies)
 
 <a id="epistemic-grounding-and-retrieval"></a>
 
-## Epistemic Grounding & Retrieval (71 papers)
+## Epistemic Grounding & Retrieval (74 papers)
 
 > Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **HAWM**: Height-Aware World Modeling for Continuous Vision-and-Language Navigation | arXiv | Latent | Shared Loop | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13264) |
+| 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
 | 2026.12 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.03548) |
 | 2026.12 | **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents | arXiv | Struct. Text | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.00802) |
 | 2026.11 | Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models | arXiv | Struct. Text | Shared Loop | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41017) |
@@ -61,6 +63,7 @@ Multi-label view of all **365 method systems** plus the **68 dedicated evaluatio
 | 2026.03 | Adaptive Theory of Mind for LLM-based Multi-Agent Coordination | AAAI 2026 | Belief (H=0) | Shared Loop | Social / User | [arXiv](https://arxiv.org/abs/2603.16264) |
 | 2026.02 | **ActionEngine**: From Reactive to Programmatic Web Agents via State Machine Memory | arXiv | Symbolic Graph | External | Web / GUI | [arXiv](https://arxiv.org/abs/2602.20502) |
 | 2026.02 | Codified Finite-state Machines for Role-playing | ICLR 2026 | Code / PDDL | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2602.05905) |
+| 2026 | **GridWorld-VLM**: A Lightweight World-Model Agent for Active Substation Inspection | IEEE PRAI 2026 | Belief (H=0) | External | Sci. / Clinical | [DOI](https://doi.org/10.1109/prai70962.2026.11809277) |
 | 2026 | **MENSA**: Leveraging Mental Simulation for In-Context Policy Improvement in LLM Agents | AAMAS 2026 | Struct. Text | Shared Loop | Games / Plan. | [DOI](https://doi.org/10.65109/bbrh3447) |
 | 2026 | **PRISM**: Planning with Belief under Incomplete World Models | IEEE RO-MAN 2026 | Belief (H=0) | External | Embodied / VLN | [DOI](https://doi.org/10.1109/ro-man72286.2026.11714809) |
 | 2025.12 | **Align While Search**: Belief-Guided Exploratory Inference for World-Grounded Embodied Agents | CVPR 2026 | Belief (H=0) | Shared Loop | Embodied / VLN | [arXiv](https://arxiv.org/abs/2512.24461) |
@@ -94,14 +97,18 @@ Multi-label view of all **365 method systems** plus the **68 dedicated evaluatio
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (238 papers)
+## Deliberative Foresight & Search (243 papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **HAWM**: Height-Aware World Modeling for Continuous Vision-and-Language Navigation | arXiv | Latent | Shared Loop | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13264) |
+| 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
+| 2026.12 | **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning | arXiv | 3D / Physics | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13006) |
 | 2026.12 | **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents | arXiv | Struct. Text | Internalized | Code / Tools | [arXiv](https://arxiv.org/abs/2612.04946) |
 | 2026.12 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.03548) |
+| 2026.12 | **WASD**: Writing Agents Steer Dreams | arXiv | Pixel / Video | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.02446) |
 | 2026.12 | **FaB-Fly**: Foresight and Backtracking for Aerial Vision-and-Language Navigation | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.01211) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Internalized | Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
 | 2026.11 | **ForeSay**: Reading World-Model Predictions with Language | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
@@ -245,6 +252,7 @@ Multi-label view of all **365 method systems** plus the **68 dedicated evaluatio
 | 2026.01 | **FOREAGENT**: Can We Predict Before Executing Machine Learning Agents? | ACL 2026 | Struct. Text | Shared Loop | Sci. / Clinical | [arXiv](https://arxiv.org/abs/2601.05930) |
 | 2026.01 | **MobileDreamer**: Generative Sketch World Model for GUI Agent | Findings EMNLP 2026 | Struct. Text | Shared Loop | Web / GUI | [arXiv](https://arxiv.org/abs/2601.04035) |
 | 2026.01 | **AlignUSER**: Human-Aligned LLM Agents via World Models for Recommender System Evaluation | ACL 2026 | Struct. Text | External | Social / User | [arXiv](https://arxiv.org/abs/2601.00930) |
+| 2026 | **GridWorld-VLM**: A Lightweight World-Model Agent for Active Substation Inspection | IEEE PRAI 2026 | Belief (H=0) | External | Sci. / Clinical | [DOI](https://doi.org/10.1109/prai70962.2026.11809277) |
 | 2026 | **MENSA**: Leveraging Mental Simulation for In-Context Policy Improvement in LLM Agents | AAMAS 2026 | Struct. Text | Shared Loop | Games / Plan. | [DOI](https://doi.org/10.65109/bbrh3447) |
 | 2026 | **NovaWM**: An Action-Conditioned World Model for State Simulation in StarCraft II | MLNLPM 2026 | Struct. Text | External | Benchmarks | [DOI](https://doi.org/10.1145/3832928.3832995) |
 | 2026 | The World Is a Hypothesis: Epistemic Control for Executable World-Model Agents in Novel Interactive Environments | Research Square 2026 | Code / PDDL | External | Benchmarks | [DOI](https://doi.org/10.21203/rs.3.rs-10462949/v1) |
@@ -341,12 +349,14 @@ Multi-label view of all **365 method systems** plus the **68 dedicated evaluatio
 
 <a id="safety-guardrails-and-recovery"></a>
 
-## Safety Guardrails & Recovery (53 papers)
+## Safety Guardrails & Recovery (55 papers)
 
 > Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents | arXiv | NL / DOM | External | Web / GUI | [arXiv](https://arxiv.org/abs/2612.13437) |
+| 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
 | 2026.12 | **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs | arXiv | Code / PDDL | External | Sci. / Clinical | [arXiv](https://arxiv.org/abs/2612.06157) |
 | 2026.12 | **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents | arXiv | Struct. Text | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.00802) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Internalized | Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
@@ -403,12 +413,14 @@ Multi-label view of all **365 method systems** plus the **68 dedicated evaluatio
 
 <a id="training-surrogate-rl-and-co-evolution"></a>
 
-## Training, Surrogate RL & Co-Evolution (150 papers)
+## Training, Surrogate RL & Co-Evolution (152 papers)
 
 > Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | State Delta | Internalized | Benchmarks | [arXiv](https://arxiv.org/abs/2612.13675) |
+| 2026.12 | **WebLinker**: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents | arXiv | Symbolic Graph | External | Web / GUI | [arXiv](https://arxiv.org/abs/2612.13085) |
 | 2026.12 | **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents | arXiv | Struct. Text | Internalized | Code / Tools | [arXiv](https://arxiv.org/abs/2612.04946) |
 | 2026.11 | **RoMA**: VLM as Universal Robot Policy via Environment Scaling | arXiv | Code / PDDL | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41797) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Internalized | Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
@@ -562,12 +574,14 @@ Multi-label view of all **365 method systems** plus the **68 dedicated evaluatio
 
 <a id="evaluation-benchmarks-and-probes"></a>
 
-## Evaluation, Benchmarks & Probes (68 dedicated studies)
+## Evaluation, Benchmarks & Probes (70 dedicated studies)
 
 > Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.
 
 | Date | Paper | Venue | Eval Role | Key Finding | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | WM-as-Testbed | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
+| 2026.12 | **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | Safety / Failure Audit | Single-change failure-replay audit on ARC-AGI-3 showing offered world-model tools yield no gain over unchanged agents, whereas an exact engine simulator solves 9/22 idea-missing levels alone and 16/22 with the key idea. | [arXiv](https://arxiv.org/abs/2612.08999) |
 | 2026.12 | **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation | arXiv | Closed-Loop Utility | Demonstrates that 2% contrastive poisoning of outsourced world-model training data achieves 43.6-70.0% targeted action hijacking while preserving benign utility. | [arXiv](https://arxiv.org/abs/2612.03051) |
 | 2026.11 | Macro Control and Capability Evaluation of Black-Box World Models: A Two-Regime Framework for LLM-Agent Markets | arXiv | Intrinsic Probe | We introduce a soft macro-control method that announces a public reference path day by day without touching individual decisions, orders, or matching, and a two-regime evaluation framework... | [arXiv](https://arxiv.org/abs/2611.19311) |
 | 2026.11 | Large language models as oncology world models | arXiv | Intrinsic Probe | By only specifying tumor type, we show that LLMs tend to generate similar patients per cancer, with on average 81.0% to 93.2% of a cancer's patients sharing the most frequent value of each... | [arXiv](https://arxiv.org/abs/2611.18994) |
