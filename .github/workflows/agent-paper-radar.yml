@@ -60,7 +60,7 @@ jobs:
       - name: Check for staged corpus updates
         id: diff_check
         run: |
-          if git diff --quiet data/papers.json README.md docs/by_domain.md; then
+          if git diff --quiet data/papers.json README.md docs/; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"

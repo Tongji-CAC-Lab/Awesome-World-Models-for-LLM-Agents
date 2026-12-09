@@ -309,17 +309,22 @@ def main() -> int:
     all_errors.extend(validate_semantics(data))
     all_errors.extend(validate_surveys_and_transfer(surveys, transfer))
 
-    # Check README & docs/by_domain.md sync
-    expected_readme = build_readme.generate_readme(data, surveys, transfer)
-    expected_domain = build_readme.generate_by_domain(data)
-
-    if not README_PATH.exists() or README_PATH.read_text(encoding="utf-8") != expected_readme:
-        all_errors.append("README.md is out of sync with data/papers.json (run `python scripts/build_readme.py`).")
-    if not BY_DOMAIN_PATH.exists() or BY_DOMAIN_PATH.read_text(encoding="utf-8") != expected_domain:
-        all_errors.append("docs/by_domain.md is out of sync with data/papers.json (run `python scripts/build_readme.py`).")
+    # Check all generated Markdown views are strictly in sync
+    expected_outputs = build_readme.generate_all(data, surveys, transfer)
+    for out_path, expected_text in expected_outputs.items():
+        if not out_path.exists() or out_path.read_text(encoding="utf-8") != expected_text:
+            rel = out_path.relative_to(REPO_ROOT)
+            all_errors.append(
+                f"{rel} is out of sync with data/papers.json (run `python -X utf8 scripts/build_readme.py`)."
+            )
 
     # Validate local links & anchors in generated and hand-written markdown docs
-    for md_file in [README_PATH, BY_DOMAIN_PATH, REPO_ROOT / "CONTRIBUTING.md", REPO_ROOT / "docs" / "taxonomy.md", REPO_ROOT / "docs" / "auto_update_architecture.md"]:
+    md_files = list(expected_outputs.keys()) + [
+        REPO_ROOT / "CONTRIBUTING.md",
+        REPO_ROOT / "docs" / "taxonomy.md",
+        REPO_ROOT / "docs" / "auto_update_architecture.md",
+    ]
+    for md_file in md_files:
         if md_file.exists():
             all_errors.extend(validate_markdown_links(md_file))
 
@@ -338,7 +343,7 @@ def main() -> int:
         f"{m.get('trained_world_models', '?')} trained, "
         f"{m['cited_in_survey_core']} cited in survey) | "
         f"10 Table 1 rows | 145 transfer configs (28 families) | "
-        f"0 schema errors | 0 duplicates | 0 broken links | README & by_domain.md in sync."
+        f"0 schema errors | 0 duplicates | 0 broken links | {len(expected_outputs)} Markdown views in sync."
     )
     return 0
 

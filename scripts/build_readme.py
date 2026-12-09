@@ -4,12 +4,16 @@
 Reads:
   - data/papers.json
   - data/surveys.json
+  - data/transfer_audit_145.json
 
 Generates:
-  - README.md          (Taxonomy-first primary companion portal)
-  - docs/by_domain.md  (Complete deduplicated secondary view grouped by interactive world)
+  - README.md                (Clean primary portal: Latest Papers by date + Papers by Category)
+  - docs/by_domain.md        (Full 433-paper catalog grouped by Interactive World Domain)
+  - docs/by_coupling.md      (Full 433-paper catalog grouped by Axis II Coupling Topology)
+  - docs/by_consumption.md   (Multi-label Axis III Consumption pathways + 68 Evaluation Studies)
+  - docs/survey_analysis.md  (Full quantitative audits, figures, rigor checks & 145-config transfer)
 
-Run with `--check` in CI to verify generated Markdown files are strictly in sync
+Run with `--check` in CI to verify all generated Markdown files are strictly in sync
 with the JSON database.
 """
 
@@ -27,14 +31,94 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PAPERS_PATH = REPO_ROOT / "data" / "papers.json"
 SURVEYS_PATH = REPO_ROOT / "data" / "surveys.json"
 TRANSFER_PATH = REPO_ROOT / "data" / "transfer_audit_145.json"
+
 README_PATH = REPO_ROOT / "README.md"
 BY_DOMAIN_PATH = REPO_ROOT / "docs" / "by_domain.md"
+BY_COUPLING_PATH = REPO_ROOT / "docs" / "by_coupling.md"
+BY_CONSUMPTION_PATH = REPO_ROOT / "docs" / "by_consumption.md"
+SURVEY_ANALYSIS_PATH = REPO_ROOT / "docs" / "survey_analysis.md"
+
+REPO_SLUG = "liyifo/Awesome-World-Models-for-LLM-Agents"
+PAGES_URL = f"https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/"
 
 NON_TEXT_SUBSTRATES = {
     "Pixel / Video Rollouts",
     "3D / Active-View / Physics",
     "Latent & Visual Features",
 }
+
+SUBSTRATE_ORDER = [
+    (
+        "1.1",
+        "Natural Language & DOM Observations",
+        "substrate-natural-language-dom",
+        "Open-ended next-state text and accessibility-tree rollouts leveraging pretrained LLM priors directly.",
+        "High semantic flexibility; high token latency and verbal hallucination under deep lookahead.",
+    ),
+    (
+        "1.2",
+        "Structured Text & Schemas",
+        "substrate-structured-text-schemas",
+        "Typed JSON records, key-value world states, and structured templates anchoring multi-turn memory.",
+        "Cleaner parsing and state persistence; omits hidden backend state unless explicitly grounded.",
+    ),
+    (
+        "1.3",
+        "State Deltas",
+        "substrate-state-deltas",
+        "Sparse action-induced state updates predicting only changed predicates or UI elements.",
+        "Avoids rewriting static background context; vulnerable to recursive rollout drift.",
+    ),
+    (
+        "1.4",
+        "Symbolic Graphs",
+        "substrate-symbolic-graphs",
+        "Entity-relation knowledge graphs, transition graphs, and discrete-time Markov models.",
+        "Strong structural composability and formal queries; requires extraction and graph maintenance.",
+    ),
+    (
+        "1.5",
+        "Explicit Belief Carriers",
+        "substrate-explicit-belief-carriers",
+        "Current latent-state posteriors (H = 0), probability tables, and Theory-of-Mind information sets.",
+        "Directly addresses partial observability; depends on prior specification and calibration.",
+    ),
+    (
+        "1.6",
+        "Executable Code & PDDL",
+        "substrate-executable-code-pddl",
+        "Synthesized Python simulators, SQL/MCP sandboxes, and PDDL planning domain definitions.",
+        "Exact formal verification and deterministic replay; can omit rare edge-case rules.",
+    ),
+    (
+        "1.7",
+        "Pixel / Video Rollouts",
+        "substrate-pixel-video-rollouts",
+        "Action-conditioned image/video predictors generating future visual frames or GUI screens.",
+        "Strong perceptual grounding for robotics and visual GUIs; steep latency and open-loop decoupling.",
+    ),
+    (
+        "1.8",
+        "3D / Active-View / Physics",
+        "substrate-3d-active-view-physics",
+        "Controllable 3D scene renders, novel-viewpoint synthesis, BEV maps, and physics engines.",
+        "Captures 3D occlusion and contact dynamics; rigid geometry backend coupling.",
+    ),
+    (
+        "1.9",
+        "Latent & Visual Features",
+        "substrate-latent-visual-features",
+        "Continuous latent vectors, visual tokens, or compressed thought slots decoded into actions/values.",
+        "Compact rollout compression and low test-time latency; opaque for error attribution.",
+    ),
+    (
+        "1.10",
+        "Prompt-Only Implicit Probes",
+        "substrate-prompt-only-implicit-probes",
+        "Diagnostic studies probing innate transition priors inside unmodified prompted LLMs.",
+        "Evaluation-only cohort isolating implicit knowledge without explicit wrappers.",
+    ),
+]
 
 # Verified Table 3 trained-world-model counts (total = 203 / 433 = 46.9%)
 SUBSTRATE_TRAINED: dict[str, tuple[int, str]] = {
@@ -50,92 +134,19 @@ SUBSTRATE_TRAINED: dict[str, tuple[int, str]] = {
     "Prompt-Only Implicit Probes": (0, "0%"),
 }
 
-# Verified Table 8 trained-world-model counts & structural profiles (V=Verif., I=Irrev., S=Stoch.)
-DOMAIN_TRAINED_AND_VIS: dict[str, tuple[int, str, str]] = {
-    "Web / GUI / OS": (30, "64%", "◐ / ◐ / ◐"),
-    "Code / SWE / Tools": (20, "43%", "● / ◐ / –"),
-    "Games & Long-Horizon Planning": (33, "41%", "● / – / ◐"),
-    "Embodied Robotics & VLN": (44, "51%", "– / ● / ●"),
-    "Autonomous Driving": (5, "100%", "– / ● / ●"),
-    "Social & User Simulation": (23, "43%", "– / ◐ / ●"),
-    "Scientific & Clinical": (7, "32%", "◐ / ◐† / ●"),
-    "General Benchmarks & Cross-Domain": (41, "44%", "mixed"),
-}
-
-SUBSTRATE_ORDER = [
-    (
-        "Natural Language & DOM Observations",
-        "substrate-natural-language-dom",
-        "Open-ended next-state text and accessibility-tree rollouts leveraging pretrained LLM priors directly.",
-        "High semantic flexibility; high token latency and verbal hallucination under deep lookahead.",
-    ),
-    (
-        "Structured Text & Schemas",
-        "substrate-structured-text-schemas",
-        "Typed JSON records, key-value world states, and structured templates anchoring multi-turn memory.",
-        "Cleaner parsing and state persistence; still relies on LLM fidelity for constraint tracking.",
-    ),
-    (
-        "State Deltas",
-        "substrate-state-deltas",
-        "Sparse action-induced state updates predicting only changed predicates or UI elements.",
-        "Avoids rewriting static background context; vulnerable to recursive rollout drift.",
-    ),
-    (
-        "Symbolic Graphs",
-        "substrate-symbolic-graphs",
-        "Entity-relation knowledge graphs, transition graphs, and discrete-time Markov models.",
-        "Strong structural composability and formal queries; requires schema/graph maintenance.",
-    ),
-    (
-        "Explicit Belief Carriers",
-        "substrate-explicit-belief-carriers",
-        "Current latent-state posteriors (H=0), probability tables, and Theory-of-Mind information sets.",
-        "Directly addresses partial observability; depends on prior specification and update calibration.",
-    ),
-    (
-        "Executable Code & PDDL",
-        "substrate-executable-code-pddl",
-        "Synthesized Python simulators, SQL/MCP sandboxes, and PDDL planning domain definitions.",
-        "Exact formal verification and deterministic search; brittle on open-ended perceptual worlds.",
-    ),
-    (
-        "Pixel / Video Rollouts",
-        "substrate-pixel-video-rollouts",
-        "Action-conditioned image/video predictors generating future visual frames or GUI screens.",
-        "Strong perceptual grounding for robotics and visual GUIs; heavy latency and open-loop decoupling.",
-    ),
-    (
-        "3D / Active-View / Physics",
-        "substrate-3d-active-view-physics",
-        "Controllable 3D scene renders, novel-viewpoint synthesis, BEV maps, and physics engines.",
-        "Captures 3D occlusion and contact dynamics; constrained by geometry backends and sim-to-real gaps.",
-    ),
-    (
-        "Latent & Visual Features",
-        "substrate-latent-visual-features",
-        "Continuous latent vectors, visual tokens, or compressed thought slots decoded into actions/values.",
-        "Fastest rollout compression and low test-time tokens; opaque for auditing and error attribution.",
-    ),
-    (
-        "Prompt-Only Implicit Probes",
-        "substrate-prompt-only-implicit-probes",
-        "Diagnostic studies probing implicit world knowledge inside unmodified prompted LLMs.",
-        "Isolates latent pretrained dynamics; all entries belong to the dedicated evaluation cohort.",
-    ),
-]
-
 COUPLING_SPECS = [
     (
         "Decoupled External Engine",
+        "decoupled-external-engine",
         "`φ ∩ θ = ∅`",
         "High",
-        "Medium–High (external call)",
+        "External call / sim. latency",
         "High (clean ablation)",
         "External video, 3D/physics, code sandbox, belief tracker, or separate predictor queried via API/tool.",
     ),
     (
         "Shared-Backbone Loop",
+        "shared-backbone-loop",
         "`φ = θ`",
         "Medium",
         "High (in-context tokens)",
@@ -144,42 +155,44 @@ COUPLING_SPECS = [
     ),
     (
         "Deployment-Free Internalized",
+        "deployment-free-internalized",
         "`φ → θ`",
         "Low",
         "Zero extra WM calls",
         "Low (weight entangled)",
-        "World dynamics distilled into policy weights via auxiliary prediction, SFT, or latent refinement.",
+        "World dynamics distilled into policy weights during training for zero runtime simulator calls.",
     ),
     (
         "Hybrid / Co-Evolution",
+        "hybrid-co-evolution",
         "`φ ↔ θ (iter./hyb.)`",
         "Medium",
-        "Adaptive / Gated",
-        "Medium (closed-loop drift)",
-        "Symbiotic Co-Evolution (Table 4): alternating real–simulated updates or joint-training hybrids (*Agima*).",
+        "Adaptive / gated",
+        "Medium (coupled drift)",
+        "Symbiotic Co-Evolution: alternating real–simulated updates or joint-training hybrids (*Agima*).",
     ),
 ]
 
 CONSUMPTION_SPECS = [
     (
         "Epistemic Grounding & Retrieval",
-        "Sec. 5.1",
-        "Tracks hidden state beliefs (`H=0`), Theory-of-Mind user intent, or generates forecast keys for memory retrieval.",
+        "epistemic-grounding-and-retrieval",
+        "Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval.",
     ),
     (
         "Deliberative Foresight & Search",
-        "Sec. 5.2",
-        "Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or active viewpoint selection.",
+        "deliberative-foresight-and-search",
+        "Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.",
     ),
     (
         "Safety Guardrails & Recovery",
-        "Sec. 5.3",
-        "Pre-commit risk prediction, policy-violation vetoes, probabilistic runtime monitors, and execution-error repair.",
+        "safety-guardrails-and-recovery",
+        "Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery.",
     ),
     (
         "Training, Surrogate RL & Co-Evolution",
-        "Sec. 5.4",
-        "Synthesizes trajectories, serves as a resettable RL sandbox, provides dense reward signals, or internalizes dynamics into weights.",
+        "training-surrogate-rl-and-co-evolution",
+        "Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights.",
     ),
 ]
 
@@ -204,7 +217,7 @@ DOMAIN_META = {
     "Games & Long-Horizon Planning": (
         "Digital & Software-Mediated Worlds",
         "Code/PDDL, graphs, structured text",
-        "Sparse credit assignment, play-adequacy gaps",
+        "Sparse credit assignment, rare-rule adequacy",
     ),
     "Embodied Robotics & VLN": (
         "Physical & Embodied Worlds",
@@ -233,19 +246,56 @@ DOMAIN_META = {
     ),
 }
 
+DOMAIN_TRAINED_AND_VIS: dict[str, tuple[int, str, str]] = {
+    "Web / GUI / OS": (30, "64%", "◐ / ◐ / ◐"),
+    "Code / SWE / Tools": (20, "43%", "● / ◐ / –"),
+    "Games & Long-Horizon Planning": (33, "41%", "● / – / ◐"),
+    "Embodied Robotics & VLN": (44, "51%", "– / ● / ●"),
+    "Autonomous Driving": (5, "100%", "– / ● / ●"),
+    "Social & User Simulation": (23, "43%", "– / ◐ / ●"),
+    "Scientific & Clinical": (7, "32%", "◐ / ◐† / ●"),
+    "General Benchmarks & Cross-Domain": (41, "44%", "mixed"),
+}
+
 TABLE1_SYMBOL = {
     "full": "●",
     "partial": "◐",
     "none": "–",
 }
 
+STARTER_KIT_SPECS = [
+    ("arxiv:2305.14992", "Classic LLM-as-WM + MCTS planning"),
+    ("arxiv:2411.06559", "Online web lookahead ranking"),
+    ("doi:10.65109/bbrh3447", "Forecasts as memory retrieval keys"),
+    ("arxiv:2402.12275", "Synthesized Python world models"),
+    ("arxiv:2407.09829", "External video predictor + MPC"),
+    ("arxiv:2507.12508", "Active 3D novel-view exploration"),
+    ("arxiv:2602.01725", "Pre-commit predictive safety guardrail"),
+    ("arxiv:2606.02388", "Zero-call weight internalization (RL)"),
+    ("arxiv:2606.04627", "Compact visual latent GUI slots"),
+    ("arxiv:2510.18135", "Closed-loop fidelity vs. utility audit"),
+]
 
-def fmt_table1_cell(raw: str) -> str:
-    for note in ("*", "†", "‡", "◇"):
-        if raw.endswith(note):
-            base = raw[: -len(note)]
-            return f"{TABLE1_SYMBOL[base]}<sup>{note}</sup>"
-    return TABLE1_SYMBOL[raw]
+EVAL_HIGHLIGHT_IDS = [
+    "arxiv:2510.18135",  # World-in-World
+    "arxiv:2601.03905",  # WM-Tool Audit
+    "arxiv:2607.14169",  # Play-Adequacy
+    "doi:10.1145/3847352.3848097",  # False Prophets
+    "arxiv:2606.03685",  # WM-Recovery
+    "arxiv:2608.30067",  # WM-Policy SVD
+    "arxiv:2609.00048",  # GUI-CC
+    "arxiv:2601.00930",  # AlignUSER
+    "arxiv:2602.07055",  # Theory of Space
+    "arxiv:2610.06637",  # latent-SR
+]
+
+ROLE_LABELS = {
+    "intrinsic_probe": "Intrinsic Probe",
+    "closed_loop_utility": "Closed-Loop Utility",
+    "wm_as_testbed": "WM-as-Testbed",
+    "security_failure_audit": "Safety / Failure Audit",
+    "none": "Empirical Audit",
+}
 
 
 def md_escape(text: str) -> str:
@@ -259,36 +309,43 @@ def slugify_anchor(text: str) -> str:
     return s
 
 
-def fmt_paper_cell(p: dict[str, Any]) -> str:
-    title = md_escape(p["title"])
-    short = md_escape(p.get("short_name") or "")
-    if short and not title.lower().startswith(short.lower()):
-        label = f"**{short}**: {title}"
-    elif short:
-        # Bold the acronym prefix cleanly
-        if ":" in title:
-            left, right = title.split(":", 1)
-            label = f"**{left.strip()}**:{right}"
-        else:
-            label = f"**{title}**"
-    else:
-        label = title
-    tags = []
-    if p.get("cited_in_survey"):
-        tags.append("`Cited`")
-    if p.get("non_text_verified"):
-        tags.append("`Non-Text`")
-    suffix = (" " + " ".join(tags)) if tags else ""
-    return f"{label}{suffix}"
+def fmt_table1_cell(raw: str) -> str:
+    for note in ("*", "†", "‡", "◇"):
+        if raw.endswith(note):
+            base = raw[: -len(note)]
+            return f"{TABLE1_SYMBOL[base]}<sup>{note}</sup>"
+    return TABLE1_SYMBOL[raw]
 
 
-def fmt_link(p: dict[str, Any]) -> str:
-    url = p["url"]
-    if p.get("arxiv_id"):
-        return f"[arXiv:{p['arxiv_id']}]({url})"
-    if p.get("doi"):
-        return f"[DOI]({url})"
-    return f"[Paper]({url})"
+def extract_date_key(p: dict[str, Any]) -> tuple[int, int, int]:
+    """Return sortable (year, month, seq_num) staying strictly inside p['year']."""
+    year = int(p["year"])
+    arx = (p.get("arxiv_id") or "").strip()
+    m = re.match(r"^(\d{2})(\d{2})\.(\d+)", arx)
+    if m:
+        ay = 2000 + int(m.group(1))
+        am = int(m.group(2))
+        num = int(m.group(3))
+        if ay == year and 1 <= am <= 12:
+            return (year, am, num)
+    doi = (p.get("doi") or "").strip()
+    dm = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", doi)
+    if dm and int(dm.group(1)) == year and 1 <= int(dm.group(2)) <= 12:
+        return (year, int(dm.group(2)), int(dm.group(3)))
+    return (year, 0, 0)
+
+
+def fmt_date(p: dict[str, Any]) -> str:
+    y, m, _ = extract_date_key(p)
+    return f"{y}.{m:02d}" if m > 0 else f"{y}"
+
+
+def fmt_venue_short(venue: str) -> str:
+    v = md_escape(venue)
+    v = re.sub(r"^arXiv\s+\d{4}$", "arXiv", v)
+    v = re.sub(r"^Proc\.\s+", "", v)
+    v = re.sub(r"^Findings of\s+", "Findings ", v)
+    return v
 
 
 def fmt_coupling_short(coupling: str) -> str:
@@ -315,531 +372,154 @@ def fmt_substrate_short(sub: str) -> str:
     }.get(sub, sub)
 
 
-def sort_papers(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def fmt_domain_short(domain: str) -> str:
+    return {
+        "Web / GUI / OS": "Web / GUI",
+        "Code / SWE / Tools": "Code / Tools",
+        "Games & Long-Horizon Planning": "Games / Plan.",
+        "Embodied Robotics & VLN": "Embodied / VLN",
+        "Autonomous Driving": "Driving",
+        "Social & User Simulation": "Social / User",
+        "Scientific & Clinical": "Sci. / Clinical",
+        "General Benchmarks & Cross-Domain": "Benchmarks",
+    }.get(domain, domain)
+
+
+def fmt_title_bold(p: dict[str, Any], include_star: bool = True) -> str:
+    title = md_escape(p["title"])
+    short = md_escape(p.get("short_name") or "")
+    if short and not title.lower().startswith(short.lower()):
+        label = f"**{short}**: {title}"
+    elif short and ":" in title:
+        left, right = title.split(":", 1)
+        label = f"**{left.strip()}**:{right}"
+    elif short:
+        label = f"**{title}**"
+    else:
+        label = f"**{title}**" if p.get("flagship") else title
+    if include_star and p.get("flagship"):
+        label += " ⭐"
+    return label
+
+
+def fmt_link_short(p: dict[str, Any]) -> str:
+    url = p["url"]
+    if p.get("arxiv_id"):
+        return f"[arXiv]({url})"
+    if p.get("doi"):
+        return f"[DOI]({url})"
+    return f"[Paper]({url})"
+
+
+def sort_chrono(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(
         papers,
         key=lambda p: (
+            -extract_date_key(p)[0],
+            -extract_date_key(p)[1],
+            -extract_date_key(p)[2],
             0 if p.get("flagship") else 1,
-            -int(p["year"]),
-            0 if p.get("cited_in_survey") else 1,
-            0 if p.get("pub_track") == "peer_reviewed" else 1,
             p["title"].lower(),
         ),
     )
 
 
-def render_master_table(papers: list[dict[str, Any]]) -> list[str]:
-    lines = [
-        "| Year | Paper | Venue | Coupling | Domain | Key Contribution | Link |",
-        "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
-    ]
-    for p in papers:
+def sort_category(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(
+        papers,
+        key=lambda p: (
+            0 if p.get("flagship") else 1,
+            -extract_date_key(p)[0],
+            -extract_date_key(p)[1],
+            -extract_date_key(p)[2],
+            p["title"].lower(),
+        ),
+    )
+
+
+def render_chrono_lines(papers: list[dict[str, Any]], start_idx: int = 1) -> list[str]:
+    lines = []
+    for idx, p in enumerate(papers, start_idx):
+        d_str = fmt_date(p)
+        v_str = fmt_venue_short(p["venue"])
+        prefix = f"[{d_str}, {v_str}]" if v_str != "arXiv" else f"[arXiv {d_str}]"
         lines.append(
-            f"| {p['year']} | {fmt_paper_cell(p)} | {md_escape(p['venue'])} | "
-            f"{fmt_coupling_short(p['axis2_coupling'])} | {md_escape(p['domain'])} | "
-            f"{md_escape(p['summary'])} | {fmt_link(p)} |"
+            f"{idx}. `{prefix}` {fmt_title_bold(p)} [[paper]]({p['url']})"
         )
     return lines
 
 
-def render_compact_table(papers: list[dict[str, Any]], include_substrate: bool = True) -> list[str]:
-    if include_substrate:
-        lines = [
-            "| Year | Paper | Venue | Substrate | Domain | Link |",
-            "| :---: | :--- | :--- | :--- | :--- | :---: |",
-        ]
-        for p in papers:
-            lines.append(
-                f"| {p['year']} | {fmt_paper_cell(p)} | {md_escape(p['venue'])} | "
-                f"{fmt_substrate_short(p['axis1_substrate'])} | {md_escape(p['domain'])} | {fmt_link(p)} |"
-            )
-    else:
-        lines = [
-            "| Year | Paper | Venue | Coupling | Key Contribution | Link |",
-            "| :---: | :--- | :--- | :--- | :--- | :---: |",
-        ]
-        for p in papers:
-            lines.append(
-                f"| {p['year']} | {fmt_paper_cell(p)} | {md_escape(p['venue'])} | "
-                f"{fmt_coupling_short(p['axis2_coupling'])} | {md_escape(p['summary'])} | {fmt_link(p)} |"
-            )
-    return lines
-
-
-def generate_readme(
-    data: dict[str, Any],
-    surveys_data: dict[str, Any],
-    transfer_data: dict[str, Any] | None = None,
-) -> str:
-    if transfer_data is None and TRANSFER_PATH.exists():
-        transfer_data = json.loads(TRANSFER_PATH.read_text(encoding="utf-8"))
-
-    papers: list[dict[str, Any]] = data["papers"]
-    meta = data["metadata"]
-
-    total = len(papers)
-    n_method = sum(1 for p in papers if p["scope_group"] == "method_system")
-    n_eval = sum(1 for p in papers if p["scope_group"] == "evaluation_study")
-    n_peer = sum(1 for p in papers if p["pub_track"] == "peer_reviewed")
-    n_pre = sum(1 for p in papers if p["pub_track"] == "preprint")
-    n_nontext_method = sum(1 for p in papers if p.get("non_text_verified"))
-    n_nontext_sub = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
-    n_trained = int(meta.get("trained_world_models", 203))
-    n_cited = sum(1 for p in papers if p.get("cited_in_survey"))
-    year_counts = Counter(p["year"] for p in papers)
-    year_summary = ", ".join(f"{y}: {year_counts[y]}" for y in sorted(year_counts))
-    n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 145
-
-    by_substrate: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_coupling: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_consumption: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_domain: dict[str, list[dict[str, Any]]] = defaultdict(list)
-
+def render_category_table(papers: list[dict[str, Any]]) -> list[str]:
+    lines = [
+        "| Paper | Venue | Date | Coupling / Domain | Link |",
+        "| :--- | :--- | :---: | :--- | :---: |",
+    ]
     for p in papers:
-        by_substrate[p["axis1_substrate"]].append(p)
-        by_coupling[p["axis2_coupling"]].append(p)
-        by_domain[p["domain"]].append(p)
-        for c in p["axis3_consumption"]:
-            by_consumption[c].append(p)
-
-    n_pix = len(by_substrate["Pixel / Video Rollouts"])
-    n_3d = len(by_substrate["3D / Active-View / Physics"])
-    n_lat = len(by_substrate["Latent & Visual Features"])
-    n_symb = total - n_nontext_sub - len(by_substrate["Prompt-Only Implicit Probes"])
-    pre_pct = (100.0 * n_pre / total) if total else 0.0
-    trained_pct = (100.0 * n_trained / total) if total else 0.0
-
-    out: list[str] = []
-
-    # --- Header Banner ---
-    out.extend(
-        [
-            "<!-- AUTO-GENERATED FILE: Do not edit README.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
-            "",
-            '<div align="center">',
-            "",
-            "# Awesome World Models for LLM-Based Agents",
-            "",
-            "**Companion Repository for *\"World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence\"***",
-            "",
-            "Yishuo Li<sup>1</sup>, Qi Zhang<sup>1,2,&#42;</sup>, Cong Wang<sup>3</sup><br/>",
-            "<sub><sup>1</sup>Tongji University &nbsp;|&nbsp; <sup>2</sup>WorldMind &nbsp;|&nbsp; <sup>3</sup>Qilu University of Technology (Shandong Academy of Sciences)</sub>",
-            "",
-            "*A structured, continuously updated empirical knowledge base unifying text, code, belief, video, 3D, and latent world models for LLM/VLM agents across substrates, coupling topologies, functional consumption, causal failure audits, and transferability.*",
-            "",
-            f"[![Survey](https://img.shields.io/badge/Survey-ACM_CSUR_(Under_Review)-1d4f6d?style=flat-square)](#citation) "
-            f"[![Core Papers](https://img.shields.io/badge/Core_Corpus-{total}_Audited_Papers-1d6f72?style=flat-square)](#overview) "
-            f"[![Non-Text](https://img.shields.io/badge/Non--Text_Substrates-{n_nontext_sub}_Studies-b5533c?style=flat-square)](#substrates) "
-            f"[![Trained WMs](https://img.shields.io/badge/Trained_WMs-{n_trained}_({trained_pct:.1f}%25)-2d6a4f?style=flat-square)](#substrates) "
-            f"[![Transfer Audit](https://img.shields.io/badge/Transfer_Audit-{n_configs}_Configs-6b4c9a?style=flat-square)](#domains-and-transfer) "
-            f"[![Auto-Update](https://img.shields.io/badge/Updates-LLM_Radar_to_Draft_PR-4a5568?style=flat-square)](#auto-update-agent) "
-            f"[![License](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE)",
-            "",
-            "[Overview](#overview) | "
-            "[News](#news) | "
-            "[Taxonomy](#taxonomy) | "
-            "[Substrates](#substrates) | "
-            "[Coupling](#coupling) | "
-            "[Consumption](#consumption) | "
-            "[Evaluation & Benchmarks](#evaluation-and-benchmarks) | "
-            "[Domains & Transfer](#domains-and-transfer) | "
-            "[Related Surveys](#related-surveys) | "
-            "[Auto-Update Agent](#auto-update-agent) | "
-            "[Contribute](#contribute) | "
-            "[Citation](#citation)",
-            "",
-            "</div>",
-            "",
-            '<p align="center">',
-            '  <img src="assets/overview.png" alt="Conceptual overview and three-axis analytical framework for world models in LLM-based agents" width="96%"/>',
-            "</p>",
-            '<p align="center"><em>Figure 1: Analytical framework transitioning reactive LLM/VLM loops to world-model-augmented agents along three orthogonal, mutually constraining axes — Substrates (Axis I), Coupling (Axis II), and Consumption (Axis III) — audited via a four-stage causal evidence chain across interactive worlds.</em></p>',
-            "",
-            "---",
-            "",
-        ]
-    )
-
-    # --- News ---
-    out.extend(
-        [
-            "## News",
-            "",
-            f"- **[{meta['corpus_cutoff']}] Companion Release ({total} Verified Studies):** Published the complete machine-readable corpus (`data/papers.json`) and 145-configuration transferability audit (`data/transfer_audit_145.json`) matching our screening audit adapted from PRISMA 2020 (`18,263` initial records -> `477` full texts -> `{total}` included: `{n_method}` method systems + `{n_eval}` evaluation/probing studies; `{n_cited}` directly cited core studies across `{meta['total_bib_references']}` survey references).",
-            "- **[Automation] LLM Paper Radar Active:** Deployed GitHub Actions (`agent-paper-radar.yml`) and `scripts/llm_paper_triage.py` to screen new arXiv and HuggingFace Daily Papers against our two operational inclusion criteria and open reviewable **Draft Pull Requests**.",
-            "- **[Views] Multi-Axis Navigation Ready:** Browse the complete deduplicated catalog by **Substrate** below, cross-indexed by **Coupling**, **Consumption**, and **Evaluation**, or switch to the domain-organized view in [docs/by_domain.md](docs/by_domain.md).",
-            "",
-        ]
-    )
-
-    # --- Overview & Corpus Snapshot ---
-    out.extend(
-        [
-            "## Overview",
-            "",
-            "Systems labeled *\"world models\"* in LLM agent research embody starkly different architectural commitments — from external video predictors, 3D renderers, and synthesized Python sandboxes to shared-backbone text rollouts and deployment-free weight internalization. This repository maintains the continuously updated empirical database behind our ACM Computing Surveys manuscript, enforcing **two joint operational inclusion criteria** (detailed in [docs/taxonomy.md](docs/taxonomy.md)):",
-            "",
-            "1. **Substantive LLM/VLM Agent Host (`pi_theta`):** An LLM or VLM handles state interpretation, planning, action selection, or policy learning (excluding classical non-LLM RL controllers and host-less video generators).",
-            "2. **Actionable World Modeling (`M_phi`):** A runtime module or predictive training objective maintains an actionable representation of latent state (`H = 0`), action-conditioned transitions (`H >= 1`), adaptive actors, or executable laws (excluding static RAG/episodic memory unless augmented with transition graphs or forecast retrieval).",
-            "",
-            "### Corpus Snapshot",
-            "",
-            "| Dimension | Verified Count / Coverage | Details |",
-            "| :--- | :--- | :--- |",
-            f"| **Audited Core Corpus** | **{total} empirical studies** | {n_method} Method Systems (Axis III) + {n_eval} Dedicated Evaluation & Probing Studies (Sec. 6) |",
-            f"| **Publication Profile** | **{n_peer} Peer-Reviewed / {n_pre} Preprints ({pre_pct:.1f}%)** | Initial-release trajectory: {year_summary} (cutoff `{meta['corpus_cutoff']}`) |",
-            f"| **Trained World Models** | **{n_trained} / {total} ({trained_pct:.1f}%)** | Studies training a dedicated world model or auxiliary dynamics objective (Tables 3 & 8) |",
-            f"| **Non-Text Substrates** | **{n_nontext_sub} primary-substrate studies** | {n_pix} Pixel/Video + {n_3d} 3D/Physics + {n_lat} Latent (plus {n_symb} symbolic/programmatic + {len(by_substrate['Prompt-Only Implicit Probes'])} implicit probes) |",
-            f"| **Conservative `Non-Text` Tag** | **{n_nontext_method} verified method studies** | Subset tagged `Non-Text` in row badges below (excludes diagnostic video benchmarks & non-visual text latents) |",
-            "| **Axis I: Substrates** | **9 explicit substrates** (+4 implicit probes) | NL/DOM, Structured Schemas, State Deltas, Symbolic Graphs, Explicit Beliefs, Code/PDDL, Pixel/Video, 3D/Physics, Latent |",
-            f"| **Axis II: Coupling** | **4 binding topologies** | Decoupled External Engine (`{len(by_coupling['Decoupled External Engine'])}`), Shared-Backbone Loop (`{len(by_coupling['Shared-Backbone Loop'])}`), Deployment-Free Internalized (`{len(by_coupling['Deployment-Free Internalized'])}`), Hybrid / Co-Evolution (`{len(by_coupling['Hybrid / Co-Evolution'])}`) |",
-            "| **Axis III: Consumption** | **4 method pathways** (multi-label) | Epistemic Grounding, Deliberative Foresight, Safety & Recovery, Training / Surrogate RL |",
-            f"| **Transferability Audit** | **{n_configs} deduplicated configs** | `564` role placements (`491` method + `73` eval) across `28` mechanism families ([`data/transfer_audit_145.json`](data/transfer_audit_145.json)) |",
-            "| **Interactive Worlds** | **4 macro-regimes / 8 domains** | Digital (Web/GUI, SWE/Tools, Games/Planning), Embodied (Robotics/VLN, Driving), Social & Scientific, Benchmarks |",
-            "",
-            f"> **Tag Legend:** `Cited` marks core studies directly cited in the survey manuscript (`{n_cited}` core papers out of `{meta['total_bib_references']}` total references). `Non-Text` marks the `{n_nontext_method}` conservative full-text verified non-text visual, 3D, or visual-latent method studies (a strict subset of the `{n_nontext_sub}` non-text primary-substrate studies in Table 3).",
-            "",
-            '<p align="center">',
-            '  <img src="assets/corpus_stats.png" alt="Screening funnel, initial release trajectory, and paradigm evolution timeline for the 433-paper corpus" width="96%"/>',
-            "</p>",
-            '<p align="center"><em>Figure 3: Screening funnel (adapted from PRISMA 2020: 18,263 records -> 477 full texts -> 433 core papers), initial-release growth (2023–2026), and paradigm evolution timeline.</em></p>',
-            "",
-        ]
-    )
-
-    # --- Taxonomy ---
-    out.extend(
-        [
-            "## Taxonomy",
-            "",
-            "Modality-based and text-lifecycle schemes leave orthogonal design distinctions entangled (for example, *WebDreamer* and *MENSA* both prompt natural-language rollouts yet feed opposite consumers; *WebDreamer* and *AAWM/PaW/STP* pursue planning with opposite test-time coupling; *VLMPC* and *WorldVLA* both model visual dynamics yet bind parameters differently). We decompose every system along **three orthogonal mechanism axes**, audited separately via causal evaluation and domain transfer. See [docs/taxonomy.md](docs/taxonomy.md) for formal POMDP definitions, multi-label coding rules, `Eqs. (4)–(5)`, the four-stage attribution chain, and six open research frontiers.",
-            "",
-            "| Axis | Core Question | Categories | Section / View |",
-            "| :--- | :--- | :--- | :--- |",
-            "| **Axis I: Substrates** | *What representation `y_t` does `M_phi` expose?* | 9 explicit symbolic, programmatic, visual, 3D, and latent substrates (+4 implicit probes) | [Substrates](#substrates) |",
-            "| **Axis II: Coupling** | *How are `M_phi` and `pi_theta` bound at train/test time?* | External Engine (`φ ∩ θ = ∅`), Shared Loop (`φ = θ`), Internalized (`φ → θ`), Symbiotic Co-Evolution (`φ ↔ θ`) | [Coupling](#coupling) |",
-            "| **Axis III: Consumption** | *Which agent computation does `y_t` rewrite?* | Epistemic Grounding, Deliberative Foresight, Safety & Recovery, Training & Surrogate RL | [Consumption](#consumption) |",
-            "| **Causal Evidence Audit** | *Does predictive fidelity translate into matched utility?* | 4-Stage Attribution Chain (`Fidelity → Utilization → Matched Utility → Transfer`), 5 Failure Regimes, 4-Check Rigor | [Evaluation & Benchmarks](#evaluation-and-benchmarks) |",
-            "| **Domain Regimes & Transfer** | *Where do mechanisms transfer or break down?* | Digital, Physical/Embodied, Social/User & Scientific, General Benchmarks + 145-Config Transfer Audit | [Domains & Transfer](#domains-and-transfer) / [by_domain.md](docs/by_domain.md) |",
-            "",
-            '<p align="center">',
-            '  <img src="assets/taxonomy.png" alt="Multi-label three-axis taxonomy and cross-axis routing architecture" width="90%"/>',
-            "</p>",
-            '<p align="center"><em>Figure 4: Multi-label three-axis mechanism taxonomy (left), cross-axis routing traces of WebDreamer, MENSA, VLMPC, WorldVLA, and PaW/AAWM (right), and separated evaluation and world-regime audits (bottom).</em></p>',
-            "",
-        ]
-    )
-
-    # --- Axis I: Substrates (Complete deduplicated master directory) ---
-    out.extend(
-        [
-            "## Substrates",
-            "",
-            f"The complete, deduplicated **{total}-paper corpus** organized by **Axis I Representational Substrate** (each paper appears exactly once below: `{n_symb}` symbolic/programmatic + `{n_nontext_sub}` non-text/perceptual = `{n_symb + n_nontext_sub}` explicit, plus `{len(by_substrate['Prompt-Only Implicit Probes'])}` prompt-only implicit probes). Flagship landmark systems are displayed immediately in each subsection; expand the collapsible catalog to browse every verified study in that substrate family.",
-            "",
-            "| Substrate Family | Papers (`n`) | Trained<sup>&#42;</sup> | Peer-Reviewed | Core Mechanism & Trade-Off | Jump |",
-            "| :--- | :---: | :---: | :---: | :--- | :---: |",
-        ]
-    )
-    for sub_name, sub_anchor, desc, tradeoff in SUBSTRATE_ORDER:
-        grp = by_substrate[sub_name]
-        pr = sum(1 for p in grp if p["pub_track"] == "peer_reviewed")
-        tr_cnt, tr_pct = SUBSTRATE_TRAINED[sub_name]
-        out.append(
-            f"| **{sub_name}** | {len(grp)} | {tr_cnt} ({tr_pct}) | {pr} | {desc} *{tradeoff}* | [Browse](#{sub_anchor}) |"
+        tag = f"<kbd>{fmt_coupling_short(p['axis2_coupling'])}</kbd> {fmt_domain_short(p['domain'])}"
+        lines.append(
+            f"| {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | {fmt_date(p)} | {tag} | {fmt_link_short(p)} |"
         )
-    out.append("")
-    out.append(
-        f"<sub><sup>&#42;</sup>Within-row share of papers with a trained world model from paper Table 3 (row denominator `n`; overall `{n_trained} / {total} = {trained_pct:.1f}%`).</sub>"
-    )
-    out.append("")
+    return lines
 
-    for sub_name, sub_anchor, desc, tradeoff in SUBSTRATE_ORDER:
-        grp = sort_papers(by_substrate[sub_name])
-        flagships = [p for p in grp if p.get("flagship")]
-        # If a substrate has fewer than 3 flagships (e.g. implicit probes), surface top cited/recent up to 4
-        if len(flagships) < min(4, len(grp)):
-            seen_ids = {p["id"] for p in flagships}
-            for p in grp:
-                if p["id"] not in seen_ids:
-                    flagships.append(p)
-                    seen_ids.add(p["id"])
-                if len(flagships) >= min(4, len(grp)):
-                    break
-        flagship_ids = {p["id"] for p in flagships}
-        remaining = [p for p in grp if p["id"] not in flagship_ids]
 
-        out.append(f'<a id="{sub_anchor}"></a>')
-        out.append("")
-        out.append(f"### {sub_name} ({len(grp)} papers)")
-        out.append("")
-        out.append(f"> {desc} **Trade-off:** {tradeoff}")
-        out.append("")
-        out.extend(render_master_table(flagships))
-        out.append("")
-        if remaining:
-            out.append("<details>")
-            out.append(
-                f"<summary><strong>View remaining {len(remaining)} papers in {sub_name}</strong> ({len(grp)} total)</summary>"
+def render_detailed_table(
+    papers: list[dict[str, Any]], mode: str = "domain"
+) -> list[str]:
+    if mode == "domain":
+        lines = [
+            "| Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |",
+            "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
+        ]
+        for p in papers:
+            lines.append(
+                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
+                f"{md_escape(p['summary'])} | {fmt_link_short(p)} |"
             )
-            out.append("")
-            out.extend(render_master_table(remaining))
-            out.append("")
-            out.append("</details>")
-            out.append("")
-
-    # --- Axis II: Coupling Topologies ---
-    out.extend(
-        [
-            "## Coupling",
-            "",
-            "Axis II elevates the parameter and execution binding between world model `M_phi` and host policy `pi_theta` to a first-class design axis—contrasting online external simulators against zero-call deployment-free internalization and iterative co-evolution.",
-            "",
-            "| Coupling Topology | Parameter Binding | Modularity | Test-Time Latency | Causal Attribution | Papers | Architectural Role |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
+    elif mode == "coupling":
+        lines = [
+            "| Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |",
+            "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
         ]
-    )
-    for cname, binding, mod, lat, attr, desc in COUPLING_SPECS:
-        grp = by_coupling[cname]
-        out.append(
-            f"| **{cname}** | {binding} | {mod} | {lat} | {attr} | {len(grp)} | {desc} |"
-        )
-    out.append("")
-
-    for cname, binding, _, _, _, _ in COUPLING_SPECS:
-        grp = sort_papers(by_coupling[cname])
-        flagships = [p for p in grp if p.get("flagship")][:8]
-        out.append("<details>")
-        out.append(
-            f"<summary><strong>{cname} ({len(grp)} papers)</strong> — {binding} | Flagships: "
-            + ", ".join((p.get("short_name") or p["title"].split(":")[0][:22]) for p in flagships[:5])
-            + "</summary>"
-        )
-        out.append("")
-        out.extend(render_compact_table(grp, include_substrate=True))
-        out.append("")
-        out.append("</details>")
-        out.append("")
-
-    # --- Axis III: Functional Consumption Pathways ---
-    out.extend(
-        [
-            "## Consumption",
-            "",
-            f"Following our **multi-label two-tier coding rule**, the **{n_method} method systems** are mapped to every functional computation rewritten by world-model artifacts `y_t` (systems such as *PRISM*, *WorldEvolver*, and *Agima* activate multiple pathways; the {n_eval} dedicated evaluation studies are cataloged in [Evaluation & Benchmarks](#evaluation-and-benchmarks)).",
-            "",
-            "| Functional Consumption Pathway | Paper Section | Active Systems | What `y_t` Rewrites in Host `pi_theta` |",
-            "| :--- | :---: | :---: | :--- |",
+        for p in papers:
+            lines.append(
+                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_domain_short(p['domain'])} | "
+                f"{md_escape(p['summary'])} | {fmt_link_short(p)} |"
+            )
+    else:  # consumption / eval
+        lines = [
+            "| Date | Paper | Venue | Substrate | Coupling | Domain | Link |",
+            "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
         ]
-    )
-    for pname, sec, desc in CONSUMPTION_SPECS:
-        grp = by_consumption[pname]
-        out.append(f"| **{pname}** | {sec} | {len(grp)} | {desc} |")
-    out.append("")
+        for p in papers:
+            lines.append(
+                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
+                f"{fmt_domain_short(p['domain'])} | {fmt_link_short(p)} |"
+            )
+    return lines
 
-    # Flagship cross-pathway showcase immediately visible
-    showcase_ids = [
-        "arxiv:2609.00455",  # BB-WM
-        "doi:10.65109/bbrh3447",  # MENSA
-        "doi:10.1109/ro-man72286.2026.11714809",  # PRISM
-        "arxiv:2411.06559",  # WebDreamer
-        "arxiv:2407.09829",  # VLMPC
-        "arxiv:2507.12508",  # MindJourney
-        "arxiv:2602.01725",  # SafePred
-        "arxiv:2508.00500",  # ProbGuard
-        "arxiv:2606.30639",  # WorldEvolver
-        "arxiv:2602.10090",  # AWM (Infinity)
-        "arxiv:2606.02388",  # PaW
-        "arxiv:2606.04627",  # MIRAGE
-        "arxiv:2504.21024",  # WebEvolver
+
+def render_table1_matrix(surveys_data: dict[str, Any]) -> list[str]:
+    out = [
+        "Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.",
+        "",
+        "| Survey (Venue / Year) | LLM Host | Symb. | Vis./3D | Latent | Coupling | Consump. | Evidence Audit | Dig. | Emb. | Soc./Sci. |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
-    by_id = {p["id"]: p for p in papers}
-    showcase = [by_id[i] for i in showcase_ids if i in by_id]
-    out.append("### Flagship Cross-Pathway Comparison")
-    out.append("")
-    out.append("| Pathway(s) | System | Substrate | Coupling | Key Contribution | Link |")
-    out.append("| :--- | :--- | :--- | :--- | :--- | :---: |")
-    for p in showcase:
-        pws = ", ".join(
-            x.replace(" & Retrieval", "")
-            .replace(" & Search", "")
-            .replace(" & Recovery", "")
-            .replace("Training, Surrogate RL & Co-Evolution", "Training / Surrogate RL")
-            for x in p["axis3_consumption"]
-            if x != "Evaluation, Benchmarks & Probes"
-        )
-        out.append(
-            f"| {pws} | **{p.get('short_name') or p['title'][:28]}** ({p['year']}) | "
-            f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
-            f"{md_escape(p['summary'])} | {fmt_link(p)} |"
-        )
-    out.append("")
-
-    for pname, sec, _ in CONSUMPTION_SPECS:
-        grp = sort_papers(by_consumption[pname])
-        out.append("<details>")
-        out.append(
-            f"<summary><strong>Browse all {len(grp)} papers in {pname}</strong> ({sec})</summary>"
-        )
-        out.append("")
-        out.extend(render_compact_table(grp, include_substrate=True))
-        out.append("")
-        out.append("</details>")
-        out.append("")
-
-    # --- Evaluation and Benchmarks ---
-    eval_only_papers = sort_papers([p for p in papers if p["scope_group"] == "evaluation_study"])
-    all_eval_tagged = sort_papers(by_consumption["Evaluation, Benchmarks & Probes"])
-    eval_flagships_ids = [
-        "arxiv:2510.18135",  # World-in-World
-        "arxiv:2601.03905",  # WM-Tool Audit
-        "arxiv:2607.14169",  # Play-Adequacy
-        "doi:10.1145/3847352.3848097",  # False Prophets
-        "arxiv:2606.03685",  # WM-Recovery
-        "arxiv:2608.30067",  # WM-Policy SVD
-        "arxiv:2609.00048",  # GUI-CC
-        "arxiv:2601.00930",  # AlignUSER
-        "arxiv:2602.07055",  # Theory of Space
-        "arxiv:2511.14780",  # Ask WhAI
-        "arxiv:2610.06637",  # latent-SR
-        "arxiv:2609.02885",  # Discriminative WM
+    t1_keys = [
+        "llm_host",
+        "symb",
+        "vis_3d",
+        "latent",
+        "coupling",
+        "consump",
+        "evidence",
+        "digital",
+        "embodied",
+        "social_sci",
     ]
-    eval_flagships = [by_id[i] for i in eval_flagships_ids if i in by_id]
-
-    out.extend(
-        [
-            "## Evaluation and Benchmarks",
-            "",
-            "Our empirical audit exposes the **Fidelity–Utility Paradox**: higher open-loop predictive accuracy does not automatically improve closed-loop agent control. We evaluate evidence along a **Four-Stage Causal Attribution Chain**:",
-            "",
-            "`Stage 1: Intrinsic Predictive Fidelity (61.2%)` → `Stage 2: Consumer Utilization (Report–Action Gap)` → `Stage 3: Compute-Matched Downstream Utility (89.6%)` → `Stage 4: Cross-Dynamics Transfer (65.6% OOD splits)`",
-            "",
-            '<p align="center">',
-            '  <img src="assets/attribution_failures.png" alt="Four-stage causal attribution chain, rigor score distribution, and recurring empirical failure modes" width="96%"/>',
-            "</p>",
-            '<p align="center"><em>Figure 8: (a) Four-stage causal attribution chain and 0–4 methodological rigor check coverage across the corpus. (b) Multi-label frequencies of recurring empirical failure modes across 433 studies (409 empirical negative results + 23 qualitative caveats = 432).</em></p>',
-            "",
-            "### Methodological Rigor & Five Degradation Regimes (Sec. 6.3–6.4)",
-            "",
-            "| Rigor Check (`0–4` Score) | Method Systems (`n = 365`) | Full Corpus (`N = 433`) |",
-            "| :--- | :---: | :---: |",
-            "| Paired intrinsic fidelity + downstream utility (`both_layers`) | 201 (55.1%) | 225 (52.0%) |",
-            "| Oracle upper-bound control (`oracle_upper_bound`) | 85 (23.3%) | 107 (24.7%) |",
-            "| Compute / cost accounting mention (`cost_accounting`) | 233 (63.8%) | 268 (61.9%) |",
-            "| Multi-seed variance or significance test (`stats_rigor`) | 159 (43.6%) | 197 (45.5%) |",
-            "| **Passes all 4 checks (`4 / 4`)** | **29 (7.9%)** | **36 (8.3%)** |",
-            "",
-            "<sub>Peer-reviewed (`n = 103`, mean `1.71/4`) vs. preprints (`n = 330`, mean `1.88/4`): Mann–Whitney `U = 15,707.0, p = 0.232` (within 2026: `1.91` vs. `1.99`, `p = 0.683`; all yearly `p >= 0.48`).</sub>",
-            "",
-            "| Degradation Regime (Sec. 6.3) | Multi-Label Counts (`N = 433`) | Core Failure Mechanism |",
-            "| :--- | :--- | :--- |",
-            "| **Compute, Latency, and Context Overhead** | `89` (20.6%) | Branching lookahead & verbose rollouts saturate budgets; top empirical failure |",
-            "| **Hallucination, Illegal Transitions, and Coverage Gaps** | Halluc.: `81` (18.7%); Low cov.: `35` (8.1%) | Fabricated UI widgets, error-path optimism bias, omitted rare rules |",
-            "| **Rollout Drift, Decay, OOD Shift, and Staleness** | Drift: `85` (19.6%); Decay: `68` (15.7%); OOD: `68` (15.7%); Staleness: `9` (2.1%) | Recursive rollout compounding, belief inertia, non-stationary shift |",
-            "| **Counter-Intuitive Degradation and Training Collapse** | Perf. drop: `74` (17.1%); Collapse: `71` (16.4%) | Reward hacking, under-budgeted latent refinement, host forecast misuse |",
-            "| **Judge Bias and Oracle Reliance** | Judge bias: `50` (11.5%); Oracle: `48` (11.1%) | Fragile LLM-as-Judge compliance bias, privileged resets, ground-truth state leaks |",
-            "",
-            "### Flagship Diagnostic Audits & Benchmarks",
-            "",
-            "| Year | Benchmark / Audit | Venue | Eval Role | Diagnostic Finding | Link |",
-            "| :---: | :--- | :--- | :--- | :--- | :---: |",
-        ]
-    )
-    role_labels = {
-        "intrinsic_probe": "Intrinsic Probe",
-        "closed_loop_utility": "Closed-Loop Utility",
-        "wm_as_testbed": "WM-as-Testbed",
-        "security_failure_audit": "Security / Failure Audit",
-        "none": "Empirical Audit",
-    }
-    for p in eval_flagships:
-        out.append(
-            f"| {p['year']} | {fmt_paper_cell(p)} | {md_escape(p['venue'])} | "
-            f"{role_labels.get(p['eval_role'], p['eval_role'])} | {md_escape(p['summary'])} | {fmt_link(p)} |"
-        )
-    out.append("")
-
-    out.append("<details>")
-    out.append(
-        f"<summary><strong>View all {len(eval_only_papers)} dedicated Evaluation & Probing Studies</strong> (plus {len(all_eval_tagged) - len(eval_only_papers)} method papers with evaluation roles = {len(all_eval_tagged)} total)</summary>"
-    )
-    out.append("")
-    out.extend(render_master_table(eval_only_papers))
-    out.append("")
-    out.append("</details>")
-    out.append("")
-
-    # --- Domains and Transfer ---
-    out.extend(
-        [
-            '<a id="domains"></a>',
-            "",
-            "## Domains and Transfer",
-            "",
-            f"World-model efficacy depends critically on domain verifiability (`V`), action irreversibility (`I`), and stochasticity (`S`). Browse the complete **{total}-paper corpus grouped by Interactive World** in **[docs/by_domain.md](docs/by_domain.md)**.",
-            "",
-            "| World Regime | Domain | Papers (`n`) | Trained<sup>&#42;</sup> | `V / I / S` | Peer-Reviewed | Dominant Substrates | Structural Bottleneck |",
-            "| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |",
-        ]
-    )
-    for dom_name, (dgroup, dom_subs, bottleneck) in DOMAIN_META.items():
-        grp = by_domain[dom_name]
-        pr = sum(1 for p in grp if p["pub_track"] == "peer_reviewed")
-        tr_cnt, tr_pct, vis = DOMAIN_TRAINED_AND_VIS[dom_name]
-        anchor = slugify_anchor(dom_name)
-        out.append(
-            f"| {dgroup} | [**{dom_name}**](docs/by_domain.md#{anchor}) | {len(grp)} | {tr_cnt} ({tr_pct}) | {vis} | {pr} | {dom_subs} | {bottleneck} |"
-        )
-    out.extend(
-        [
-            "",
-            f"<sub><sup>&#42;</sup>Within-row trained-WM share from paper Table 8 (`{n_trained} / {total} = {trained_pct:.1f}%` overall). `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low). <sup>†</sup>Clinical and wet-lab acts are irreversible, whereas offline ML routing is reversible.</sub>",
-            "",
-            '<p align="center">',
-            '  <img src="assets/domains_transfer.png" alt="Cross-domain structural profile and 145-configuration transferability audit" width="96%"/>',
-            "</p>",
-            '<p align="center"><em>Figure 9: (a) Domain structural profile across verifiability, irreversibility, and stochasticity. (b) Mechanism transferability across 145 deduplicated configurations (564 role placements, 28 recurring mechanism families).</em></p>',
-            "",
-        ]
-    )
-
-    if transfer_data:
-        gc = transfer_data["generality_counts"]
-        bc = transfer_data["implementation_binding_counts"]
-        n_cfg = transfer_data["deduplicated_configurations"]
-        n_gen = gc["general"]
-        n_cond = gc["conditional"]
-        n_lock = bc["domain_bound"]
-        n_untest = bc["not_assessed"]
-        out.extend(
-            [
-                "### Transferability Audit (`data/transfer_audit_145.json`)",
-                "",
-                f"To distinguish **interface transferability** from **genuine dynamics generalization** (Sec. 7.5), [`data/transfer_audit_145.json`](data/transfer_audit_145.json) releases all **`{n_cfg}` deduplicated mechanism configurations** aggregated from **`{transfer_data['total_role_placements']}` role placements** (`{transfer_data['method_system_placements']}` method + `{transfer_data['evaluation_study_placements']}` evaluation) across **`{transfer_data['unique_mechanism_families']}` recurring mechanism families**:",
-                "",
-                "| Audit Dimension | Category | Count | Share | Interpretation |",
-                "| :--- | :--- | :---: | :---: | :--- |",
-                f"| **Interface Generality** | General (`G`) | **{n_gen}** | {100.0 * n_gen / n_cfg:.1f}% | Reusable role schema (e.g., ranking, VoC gating, risk vetting) |",
-                f"| **Interface Generality** | Conditional (`C`) | **{n_cond}** | {100.0 * n_cond / n_cfg:.1f}% | Depends on domain-specific substrate/physics structure |",
-                f"| **Cross-Backend Binding** | Single-Backend Locked | **{n_lock}** | {100.0 * n_lock / n_cfg:.1f}% | Explicitly bound to one simulator or domain engine |",
-                f"| **Cross-Backend Binding** | Cross-Backend Untested | **{n_untest}** | {100.0 * n_untest / n_cfg:.1f}% | No certified evaluation under altered transition dynamics/engines |",
-                "| **Cross-Backend Binding** | Certified Cross-Engine | **0** | 0.0% | Interface reuse remains conflated with dynamics generalization |",
-                "",
-            ]
-        )
-
-    # --- Related Surveys (Exact v3.18 Paper Table 1 — 10 columns, positive polarity) ---
-    out.extend(
-        [
-            "## Related Surveys",
-            "",
-            "Exact 10-column coverage matrix from **Table 1** of our survey (generated from [`data/surveys.json`](data/surveys.json)). Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.",
-            "",
-            "| Survey (Venue / Year) | LLM Host | Symb. | Vis./3D | Latent | Coupling | Consump. | Evidence Audit | Dig. | Emb. | Soc./Sci. |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-        ]
-    )
-    t1_keys = ["llm_host", "symb", "vis_3d", "latent", "coupling", "consump", "evidence", "digital", "embodied", "social_sci"]
     t1_rows = [s for s in surveys_data["surveys"] if s.get("in_table1", True) and "table1" in s]
     ext_rows = [s for s in surveys_data["surveys"] if not s.get("in_table1", True)]
 
@@ -860,78 +540,421 @@ def generate_readme(
     out.extend(
         [
             "",
-            "<sub><sup>&#42;</sup>Li et al. (2026) allow visual/code inputs internally, but restrict exposed transition interfaces to text. <sup>†</sup>Chen et al. (2026) cover 2D GUIs rather than 3D physical scenes. <sup>‡</sup>Huang et al. (2026) take a builder-centric rather than consumer-centric lens. <sup>◇</sup>Coupling rating reflects non-LLM robotic and VLA controllers.</sub>",
+            "<sub><sup>&#42;</sup>Li et al. (2026) restrict exposed transition interfaces to text. <sup>†</sup>Chen et al. (2026) cover 2D GUIs rather than 3D physical scenes. <sup>‡</sup>Huang et al. (2026) adopt a builder-centric rather than consumer-centric lens. <sup>◇</sup>Coupling rating reflects non-LLM robotic/VLA controllers.</sub>",
             "",
         ]
     )
     if ext_rows:
         ext_links = "; ".join(
-            f"[{s['citation']} ({s['title']}, {s['venue']} {s['year']})]({s['url']})" for s in ext_rows
+            f"[{s['citation']} (*{s['title']}*, {s['venue']} {s['year']})]({s['url']})" for s in ext_rows
         )
         out.append(
-            f"> **Extended inline entry in `data/surveys.json` (cited inline in Sec. 1 & Sec. 3, not a separate row in paper Table 1):** {ext_links}."
+            f"> *Extended inline entry in `data/surveys.json`:* {ext_links}."
         )
         out.append("")
+    return out
 
-    # --- Auto-Update Agent ---
+
+def generate_readme(
+    data: dict[str, Any],
+    surveys_data: dict[str, Any],
+    transfer_data: dict[str, Any] | None = None,
+) -> str:
+    if transfer_data is None and TRANSFER_PATH.exists():
+        transfer_data = json.loads(TRANSFER_PATH.read_text(encoding="utf-8"))
+
+    papers: list[dict[str, Any]] = data["papers"]
+    meta = data["metadata"]
+    by_id = {p["id"]: p for p in papers}
+
+    total = len(papers)
+    n_method = sum(1 for p in papers if p["scope_group"] == "method_system")
+    n_eval = sum(1 for p in papers if p["scope_group"] == "evaluation_study")
+    n_peer = sum(1 for p in papers if p["pub_track"] == "peer_reviewed")
+    n_pre = sum(1 for p in papers if p["pub_track"] == "preprint")
+    n_nontext_sub = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
+    n_trained = int(meta.get("trained_world_models", 203))
+    trained_pct = (100.0 * n_trained / total) if total else 0.0
+    n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 145
+
+    by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    by_substrate: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_coupling: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_consumption: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_domain: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for p in papers:
+        by_year[int(p["year"])].append(p)
+        by_substrate[p["axis1_substrate"]].append(p)
+        by_coupling[p["axis2_coupling"]].append(p)
+        by_domain[p["domain"]].append(p)
+        for c in p["axis3_consumption"]:
+            by_consumption[c].append(p)
+
+    n_pix = len(by_substrate["Pixel / Video Rollouts"])
+    n_3d = len(by_substrate["3D / Active-View / Physics"])
+    n_lat = len(by_substrate["Latent & Visual Features"])
+    n_symb = total - n_nontext_sub - len(by_substrate["Prompt-Only Implicit Probes"])
+    years_desc = sorted(by_year.keys(), reverse=True)
+
+    out: list[str] = [
+        "<!-- AUTO-GENERATED FILE: Do not edit README.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
+        "",
+        '<div align="center">',
+        f'<a href="{PAGES_URL}">',
+        "  <picture>",
+        '    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">',
+        '    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">',
+        '    <img alt="Awesome World Models for LLM-Based Agents" src="assets/banner-light.svg" width="100%">',
+        "  </picture>",
+        "</a>",
+        "",
+        "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) "
+        f"[![Papers](https://img.shields.io/badge/Papers-{total}-1d6f72?style=flat-square)](#latest-papers) "
+        f"[![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)]({PAGES_URL}) "
+        f"[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) "
+        "[![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) "
+        f"[![GitHub Stars](https://img.shields.io/github/stars/{REPO_SLUG}?style=social)](https://github.com/{REPO_SLUG}/stargazers)",
+        "",
+        f"**{total} audited papers** (`{n_method}` method systems + `{n_eval}` evaluation studies) | "
+        f"**{n_peer}** peer-reviewed, **{n_pre}** preprints | "
+        f"**Last updated:** `{meta['corpus_cutoff']}`",
+        "",
+        "</div>",
+        "",
+        "A continuously updated reading list of empirical research on **world models for LLM- and VLM-based agents** — spanning text, schemas, state deltas, graphs, beliefs, executable code/PDDL, video rollouts, 3D/physics engines, and latent features. Every included paper pairs a **substantive LLM/VLM agent host** with an **actionable world-modeling mechanism** (excluding host-less video generators, non-LLM RL controllers, and static RAG memory).",
+        "",
+        f"> 🌐 **Prefer interactive search & filtering?** Open the **[Web Paper Explorer]({PAGES_URL})** to search full summaries, filter across all three taxonomy axes + domain + year + venue, and copy BibTeX in one click.",
+        "",
+        "1. **Conceptual Framework:** We organize systems along three orthogonal choices — **Substrates** (what representation is predicted), **Coupling** (how the world model binds to the policy), and **Consumption** (how the agent uses predictions) — audited separately for causal utility across domains.",
+        "",
+        '<p align="center">',
+        '  <img src="assets/overview.png" alt="Three-axis conceptual overview of world models in LLM-based agents" width="96%"/>',
+        "</p>",
+        "",
+        "2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and 145-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:",
+        "",
+        f"- **Substrates (`N = {total}`):** `{n_symb}` symbolic/programmatic, `{n_nontext_sub}` non-text (`{n_pix}` pixel/video, `{n_3d}` 3D/physics, `{n_lat}` latent), and `{len(by_substrate['Prompt-Only Implicit Probes'])}` prompt-only implicit probes.",
+        f"- **Training & Coupling:** `{n_trained}` / `{total}` (`{trained_pct:.1f}%`) train a world model; `{len(by_coupling['Decoupled External Engine'])}` use external engines, `{len(by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
+        "- **Evaluation Reality:** `409` papers (`94.5%`) report empirical negative results (top failure: compute/latency overhead at `20.6%`), and only `36 / 433` (`8.3%`) satisfy all four methodological rigor checks.",
+        "",
+        '<p align="center">',
+        '  <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>',
+        "</p>",
+        "",
+        "## News",
+        "",
+        f"- **`[{meta['corpus_cutoff']}]`** Released the structured **{total}-paper corpus** ([`data/papers.json`](data/papers.json)) and **{n_configs}-configuration transfer audit** ([`data/transfer_audit_145.json`](data/transfer_audit_145.json)), organized both **chronologically** and **by taxonomy**.",
+        "- **`[Automation]`** Enabled a weekly GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs.",
+        "- **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).",
+        "",
+        "## Citation",
+        "",
+        "*Our companion survey preprint is forthcoming — BibTeX will be updated here once released on arXiv.*",
+        "",
+        "---",
+        "",
+        "## Table of Contents",
+        "",
+        "- [**Starter Kit (10 Must-Read Papers)**](#starter-kit-10-must-read-papers)",
+        "- [**Latest Papers** *(Chronological, newest first)*](#latest-papers)",
+    ]
+
+    for y in years_desc:
+        out.append(f"  - [**Year {y}** ({len(by_year[y])})](#year-{y})")
+
     out.extend(
         [
-            "## Auto-Update Agent",
-            "",
-            "Pure keyword scrapers fail badly on *\"world model\"* literature because >70% of matches are host-less video generators, classical MuJoCo/Atari MBRL papers, or static RAG frameworks. Instead, this repository ships a **human-in-the-loop LLM Paper Radar** (`scripts/llm_paper_triage.py` + `.github/workflows/agent-paper-radar.yml`):",
-            "",
-            "1. **Multi-Source Ingestion:** Fetches recent arXiv (`cs.AI`, `cs.CL`, `cs.CV`, `cs.RO`, `cs.LG`) and HuggingFace Daily Papers.",
-            "2. **Deterministic Deduplication:** Filters against canonical arXiv IDs, DOIs, and normalized titles in `data/papers.json`.",
-            "3. **Criteria-Grounded LLM Triage:** Calls an OpenAI-compatible, Gemini, or Anthropic LLM strictly prompted with our **2 operational inclusion criteria** and **3-axis JSON schema**.",
-            "4. **Anti-Hallucination Verification:** Re-verifies every accepted paper's title, authors, year, and URL directly from the arXiv Atom API response—never trusting LLM-paraphrased metadata.",
-            "5. **Draft PR Governance:** Appends validated entries, regenerates `README.md` & `docs/by_domain.md`, runs `scripts/validate_data.py`, and opens a **Draft Pull Request** for maintainer sign-off (never direct-pushes to `main`).",
-            "",
-            "Full design, prompt architecture, and cost analysis: **[docs/auto_update_architecture.md](docs/auto_update_architecture.md)**.",
-            "",
+            "- [**Papers by Category** *(Three-Axis Taxonomy)*](#papers-by-category)",
+            "  - [**1. Representational Substrates (Axis I)**](#1-representational-substrates-axis-i)",
         ]
     )
+    for num, sub_name, sub_anchor, _, _ in SUBSTRATE_ORDER:
+        out.append(f"    - [{num} {sub_name} ({len(by_substrate[sub_name])})](#{sub_anchor})")
 
-    # --- Contribute ---
     out.extend(
         [
-            "## Contribute",
-            "",
-            "Contributions of new empirical LLM-agent world-model systems, diagnostic audits, and peer-reviewed venue updates are warmly welcome:",
-            "",
-            "- **Option 1 (No Code — 1 minute):** Submit a paper via our structured [Paper Submission Issue Form](.github/ISSUE_TEMPLATE/submit-paper.yml).",
-            "- **Option 2 (Pull Request — 2 minutes):** Add one entry to `data/papers.json` following `data/schema.json`, then run:",
-            "  ```bash",
-            "  python scripts/build_readme.py",
-            "  python scripts/validate_data.py",
-            "  ```",
-            "- **Option 3 (Local Agent Triage):** Run `python scripts/llm_paper_triage.py --dry-run` (or with an API key) to screen fresh arXiv batches locally.",
-            "",
-            "See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full instructions and inclusion guidelines.",
-            "",
-        ]
-    )
-
-    # --- Citation ---
-    out.extend(
-        [
-            "## Citation",
-            "",
-            f"If you find this survey or structured {total}-paper corpus useful in your research, please consider citing:",
-            "",
-            "```bibtex",
-            "@article{li2026worldmodels,",
-            "  title   = {World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence},",
-            "  author  = {Li, Yishuo and Zhang, Qi and Wang, Cong},",
-            "  journal = {ACM Computing Surveys (Under Review) / arXiv preprint},",
-            "  year    = {2026},",
-            "  note    = {Companion repository: https://github.com/liyifo/Awesome-World-Models-for-LLM-Agents}",
-            "}",
-            "```",
+            "  - [**2. Coupling Topologies (Axis II)**](#2-coupling-topologies-axis-ii) *(full view: [by_coupling.md](docs/by_coupling.md))*",
+            "  - [**3. Agent Consumption Roles (Axis III)**](#3-agent-consumption-roles-axis-iii) *(full view: [by_consumption.md](docs/by_consumption.md))*",
+            "  - [**4. Interactive World Domains**](#4-interactive-world-domains) *(full view: [by_domain.md](docs/by_domain.md))*",
+            f"  - [**5. Evaluation & Benchmarks** ({n_eval})](#5-evaluation-and-benchmarks)",
+            "  - [**6. Related Surveys**](#6-related-surveys)",
+            "- [**Data, Analysis & Multi-Axis Views**](#data-analysis-and-multi-axis-views)",
+            "- [**Contributing & Auto-Update**](#contributing-and-auto-update)",
+            "- [**Star History**](#star-history)",
             "",
             "---",
             "",
-            "<div align=\"center\">",
-            "Maintained by Yishuo Li, Qi Zhang, and Cong Wang (Tongji University; WorldMind; Qilu University of Technology (Shandong Academy of Sciences)) | Released under the <a href=\"LICENSE\">MIT License</a>",
+            "## Starter Kit: 10 Must-Read Papers",
+            "",
+            "New to world models for LLM agents? Start with these 10 representative papers spanning the core design space (`⭐` marks flagship highlights throughout the list):",
+            "",
+            "| Paper | Date / Venue | Axis I Substrate | Coupling | Why Read | Link |",
+            "| :--- | :--- | :--- | :---: | :--- | :---: |",
+        ]
+    )
+    for pid, why in STARTER_KIT_SPECS:
+        if pid in by_id:
+            p = by_id[pid]
+            name = p.get("short_name") or p["title"].split(":")[0][:28]
+            out.append(
+                f"| **{md_escape(name)}** | {fmt_date(p)} ({fmt_venue_short(p['venue'])}) | "
+                f"{fmt_substrate_short(p['axis1_substrate'])} | <kbd>{fmt_coupling_short(p['axis2_coupling'])}</kbd> | "
+                f"{why} | {fmt_link_short(p)} |"
+            )
+
+    # ============================================================
+    # PART 1: LATEST PAPERS (CHRONOLOGICAL — AgenticHealthAI style)
+    # ============================================================
+    out.extend(
+        [
+            "",
+            "---",
+            "",
+            "# Latest Papers",
+            "",
+            f"All **{total} papers** sorted chronologically (newest first by `YYYY.MM`). Recent papers are expanded by default; click any collapsible bar to view earlier entries from that year.",
+            "",
+        ]
+    )
+
+    for y in years_desc:
+        grp = sort_chrono(by_year[y])
+        out.append(f'<a id="year-{y}"></a>')
+        out.append("")
+        out.append(f"## Year {y} ({len(grp)} papers)")
+        out.append("")
+        if y == 2026:
+            # Show newest 2 months (2026.11 - 2026.12) directly visible
+            visible = [p for p in grp if extract_date_key(p)[1] >= 11]
+            if len(visible) < 15:
+                visible = grp[:30]
+            rest = grp[len(visible) :]
+        elif len(grp) <= 20:
+            visible = grp
+            rest = []
+        else:
+            visible = grp[:10]
+            rest = grp[10:]
+
+        out.extend(render_chrono_lines(visible, start_idx=1))
+        out.append("")
+        if rest:
+            d_max = fmt_date(rest[0])
+            d_min = fmt_date(rest[-1])
+            rng = f" ({d_min}–{d_max})" if d_min != d_max else ""
+            out.append("<details>")
+            out.append(
+                f"<summary><strong>View earlier {len(rest)} papers from {y}{rng}</strong></summary>"
+            )
+            out.append("")
+            out.extend(render_chrono_lines(rest, start_idx=len(visible) + 1))
+            out.append("")
+            out.append("</details>")
+            out.append("")
+
+    # ============================================================
+    # PART 2: PAPERS BY CATEGORY (THREE-AXIS TAXONOMY)
+    # ============================================================
+    out.extend(
+        [
+            "---",
+            "",
+            "# Papers by Category",
+            "",
+            "Complete deduplicated taxonomy view (`⭐` = flagship highlight). For one-sentence paper summaries inside tables, use the dedicated sub-pages under `docs/` or the [Interactive Web Explorer](" + PAGES_URL + ").",
+            "",
+            "## 1. Representational Substrates (Axis I)",
+            "",
+            "| # | Substrate Family | Papers | Trained<sup>&#42;</sup> | Peer-Reviewed | Jump |",
+            "| :---: | :--- | :---: | :---: | :---: | :---: |",
+        ]
+    )
+    for num, sub_name, sub_anchor, _, _ in SUBSTRATE_ORDER:
+        grp = by_substrate[sub_name]
+        pr = sum(1 for p in grp if p["pub_track"] == "peer_reviewed")
+        tr_cnt, tr_pct = SUBSTRATE_TRAINED[sub_name]
+        out.append(
+            f"| {num} | **{sub_name}** | {len(grp)} | {tr_cnt} ({tr_pct}) | {pr} | [Browse](#{sub_anchor}) |"
+        )
+    out.extend(
+        [
+            "",
+            f"<sub><sup>&#42;</sup>Within-row share of papers training a world model (overall `{n_trained} / {total} = {trained_pct:.1f}%`).</sub>",
+            "",
+        ]
+    )
+
+    for num, sub_name, sub_anchor, desc, _ in SUBSTRATE_ORDER:
+        grp = sort_category(by_substrate[sub_name])
+        flagships = [p for p in grp if p.get("flagship")]
+        if len(flagships) < min(4, len(grp)):
+            seen_ids = {p["id"] for p in flagships}
+            for p in grp:
+                if p["id"] not in seen_ids:
+                    flagships.append(p)
+                    seen_ids.add(p["id"])
+                if len(flagships) >= min(4, len(grp)):
+                    break
+        flag_ids = {p["id"] for p in flagships}
+        remaining = [p for p in grp if p["id"] not in flag_ids]
+
+        out.append(f'<a id="{sub_anchor}"></a>')
+        out.append("")
+        out.append(f"### {num} {sub_name} ({len(grp)})")
+        out.append("")
+        out.append(f"*{desc}*")
+        out.append("")
+        out.extend(render_category_table(flagships))
+        out.append("")
+        if remaining:
+            out.append("<details>")
+            out.append(
+                f"<summary><strong>View remaining {len(remaining)} papers in {sub_name}</strong> ({len(grp)} total)</summary>"
+            )
+            out.append("")
+            out.extend(render_category_table(remaining))
+            out.append("")
+            out.append("</details>")
+            out.append("")
+
+    # --- 2. Coupling Topologies (Axis II) ---
+    out.extend(
+        [
+            "## 2. Coupling Topologies (Axis II)",
+            "",
+            "How world model `M_phi` and policy `pi_theta` bind during training and inference. Browse all paper listings with summaries in **[docs/by_coupling.md](docs/by_coupling.md)**.",
+            "",
+            "| Coupling Topology | Binding | Test-Time WM Cost | Papers | Full List |",
+            "| :--- | :---: | :--- | :---: | :---: |",
+        ]
+    )
+    for cname, canchor, binding, _, lat, _, _ in COUPLING_SPECS:
+        out.append(
+            f"| **{cname}** | {binding} | {lat} | {len(by_coupling[cname])} | [View](docs/by_coupling.md#{canchor}) |"
+        )
+    out.append("")
+
+    # --- 3. Agent Consumption Roles (Axis III) ---
+    out.extend(
+        [
+            "## 3. Agent Consumption Roles (Axis III)",
+            "",
+            f"Multi-label classification of the **{n_method} method systems** by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.",
+            "",
+            "| Consumption Pathway | Active Systems | What Predictions Rewrite | Full List |",
+            "| :--- | :---: | :--- | :---: |",
+        ]
+    )
+    for pname, panchor, pdesc in CONSUMPTION_SPECS:
+        out.append(
+            f"| **{pname}** | {len(by_consumption[pname])} | {pdesc} | [View](docs/by_consumption.md#{panchor}) |"
+        )
+    out.append("")
+
+    # --- 4. Interactive World Domains ---
+    out.extend(
+        [
+            "## 4. Interactive World Domains",
+            "",
+            f"Browse all **{total} papers** grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.",
+            "",
+            "| Macro Regime | Domain | Papers | Trained<sup>&#42;</sup> | `V / I / S` | Full List |",
+            "| :--- | :--- | :---: | :---: | :---: | :---: |",
+        ]
+    )
+    for dom_name, (dgroup, _, _) in DOMAIN_META.items():
+        grp = by_domain[dom_name]
+        tr_cnt, tr_pct, vis = DOMAIN_TRAINED_AND_VIS[dom_name]
+        out.append(
+            f"| {dgroup} | **{dom_name}** | {len(grp)} | {tr_cnt} ({tr_pct}) | {vis} | [View](docs/by_domain.md#{slugify_anchor(dom_name)}) |"
+        )
+    out.extend(
+        [
+            "",
+            "<sub><sup>&#42;</sup>Within-row trained-WM share. `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low; <sup>†</sup>clinical/wet-lab irreversible, offline ML routing reversible).</sub>",
+            "",
+        ]
+    )
+
+    # --- 5. Evaluation & Benchmarks ---
+    out.extend(
+        [
+            '<a id="5-evaluation-and-benchmarks"></a>',
+            "",
+            "## 5. Evaluation and Benchmarks",
+            "",
+            f"Highlights from our **{n_eval} dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.",
+            "",
+            "| Benchmark / Audit | Venue | Date | Eval Role | Link |",
+            "| :--- | :--- | :---: | :--- | :---: |",
+        ]
+    )
+    for pid in EVAL_HIGHLIGHT_IDS:
+        if pid in by_id:
+            p = by_id[pid]
+            out.append(
+                f"| {fmt_title_bold(p, include_star=False)} | {fmt_venue_short(p['venue'])} | "
+                f"{fmt_date(p)} | {ROLE_LABELS.get(p['eval_role'], p['eval_role'])} | {fmt_link_short(p)} |"
+            )
+    out.append("")
+
+    # --- 6. Related Surveys ---
+    out.extend(
+        [
+            "## 6. Related Surveys",
+            "",
+            "Structured 10-column coverage comparison (generated from [`data/surveys.json`](data/surveys.json)).",
+            "",
+        ]
+    )
+    out.extend(render_table1_matrix(surveys_data))
+
+    # --- Data, Analysis & Multi-Axis Views ---
+    out.extend(
+        [
+            "---",
+            "",
+            '<a id="data-analysis-and-multi-axis-views"></a>',
+            "",
+            "## Data, Analysis & Multi-Axis Views",
+            "",
+            "| Resource | Description |",
+            "| :--- | :--- |",
+            f"| **[Interactive Web Explorer]({PAGES_URL})** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |",
+            "| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable corpus of all 433 verified papers with 3-axis labels & summaries |",
+            f"| **[`data/transfer_audit_145.json`](data/transfer_audit_145.json)** | {n_configs} deduplicated mechanism configurations (564 placements, 28 families) |",
+            "| **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |",
+            "| **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |",
+            "| **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |",
+            "| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 433-paper tables with summaries grouped by application domain |",
+            "| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 433-paper tables with summaries grouped by coupling topology |",
+            "| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways + all 68 dedicated evaluation studies |",
+            "",
+            '<a id="contributing-and-auto-update"></a>',
+            "",
+            "## Contributing & Auto-Update",
+            "",
+            "Contributions of new empirical papers, missing links, or peer-reviewed venue updates are warmly welcome:",
+            "",
+            "- **No-Code Submission:** Open a [Paper Submission Issue](.github/ISSUE_TEMPLATE/submit-paper.yml).",
+            "- **Pull Request:** Add one entry to [`data/papers.json`](data/papers.json), then run `python -X utf8 scripts/build_readme.py` and `python -X utf8 scripts/validate_data.py`. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.",
+            "- **Weekly LLM Paper Radar:** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), opening reviewable **Draft PRs** automatically (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).",
+            "",
+            "## Star History",
+            "",
+            f'<a href="https://www.star-history.com/#{REPO_SLUG}&Date">',
+            " <picture>",
+            f'   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos={REPO_SLUG}&type=Date&theme=dark" />',
+            f'   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos={REPO_SLUG}&type=Date" />',
+            f'   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos={REPO_SLUG}&type=Date" width="85%" />',
+            " </picture>",
+            "</a>",
+            "",
+            "---",
+            "",
+            '<div align="center">',
+            'Released under the <a href="LICENSE">MIT License</a> | Generated deterministically from <code>data/papers.json</code>',
             "</div>",
             "",
         ]
@@ -950,9 +973,9 @@ def generate_by_domain(data: dict[str, Any]) -> str:
     out: list[str] = [
         "<!-- AUTO-GENERATED FILE: Do not edit docs/by_domain.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
         "",
-        "# Corpus by Interactive World Domain",
+        "# Papers by Interactive World Domain",
         "",
-        f"Secondary domain-indexed view of all **{len(papers)} audited empirical papers** (cutoff `{meta['corpus_cutoff']}`), complementing the three-axis mechanism catalog in [README.md](../README.md).",
+        f"Complete **{len(papers)}-paper catalog** grouped by application domain (cutoff `{meta['corpus_cutoff']}`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer]({PAGES_URL}).",
         "",
         "## Quick Navigation",
         "",
@@ -971,68 +994,290 @@ def generate_by_domain(data: dict[str, Any]) -> str:
         out.append("")
         for d in doms:
             _, dom_subs, bottleneck = DOMAIN_META[d]
-            grp = sort_papers(by_domain[d])
-            out.append(f"### {d}")
-            out.append("")
+            grp = sort_category(by_domain[d])
             tr_cnt, tr_pct, vis = DOMAIN_TRAINED_AND_VIS[d]
+            out.append(f'<a id="{slugify_anchor(d)}"></a>')
+            out.append("")
+            out.append(f"### {d} ({len(grp)} papers)")
+            out.append("")
             out.append(
-                f"> **Count:** {len(grp)} papers | **Trained WMs:** {tr_cnt} ({tr_pct}) | **V / I / S:** {vis} | **Dominant Substrates:** {dom_subs} | **Structural Bottleneck:** {bottleneck}"
+                f"> **Trained WMs:** {tr_cnt} ({tr_pct}) | **V / I / S:** {vis} | **Dominant Substrates:** {dom_subs} | **Bottleneck:** {bottleneck}"
             )
             out.append("")
-            out.append("| Year | Paper | Venue | Substrate | Coupling | Key Contribution | Link |")
-            out.append("| :---: | :--- | :--- | :--- | :--- | :--- | :---: |")
-            for p in grp:
-                out.append(
-                    f"| {p['year']} | {fmt_paper_cell(p)} | {md_escape(p['venue'])} | "
-                    f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
-                    f"{md_escape(p['summary'])} | {fmt_link(p)} |"
-                )
+            out.extend(render_detailed_table(grp, mode="domain"))
             out.append("")
 
     return "\n".join(out)
 
 
+def generate_by_coupling(data: dict[str, Any]) -> str:
+    papers: list[dict[str, Any]] = data["papers"]
+    meta = data["metadata"]
+    by_coupling: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for p in papers:
+        by_coupling[p["axis2_coupling"]].append(p)
+
+    out: list[str] = [
+        "<!-- AUTO-GENERATED FILE: Do not edit docs/by_coupling.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
+        "",
+        "# Papers by Coupling Topology (Axis II)",
+        "",
+        f"Complete **{len(papers)}-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `{meta['corpus_cutoff']}`). Return to [README.md](../README.md) or open the [Interactive Web Explorer]({PAGES_URL}).",
+        "",
+        "| Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |",
+        "| :--- | :---: | :---: | :--- | :--- | :---: | :---: |",
+    ]
+    for cname, canchor, binding, mod, lat, attr, _ in COUPLING_SPECS:
+        out.append(
+            f"| **{cname}** | {binding} | {mod} | {lat} | {attr} | {len(by_coupling[cname])} | [Browse](#{canchor}) |"
+        )
+    out.append("")
+
+    for cname, canchor, binding, _, _, _, desc in COUPLING_SPECS:
+        grp = sort_category(by_coupling[cname])
+        out.append(f'<a id="{canchor}"></a>')
+        out.append("")
+        out.append(f"## {cname} ({len(grp)} papers)")
+        out.append("")
+        out.append(f"> **Binding:** {binding} | {desc}")
+        out.append("")
+        out.extend(render_detailed_table(grp, mode="coupling"))
+        out.append("")
+
+    return "\n".join(out)
+
+
+def generate_by_consumption(data: dict[str, Any]) -> str:
+    papers: list[dict[str, Any]] = data["papers"]
+    meta = data["metadata"]
+    by_consumption: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for p in papers:
+        for c in p["axis3_consumption"]:
+            by_consumption[c].append(p)
+    eval_only = sort_category([p for p in papers if p["scope_group"] == "evaluation_study"])
+
+    out: list[str] = [
+        "<!-- AUTO-GENERATED FILE: Do not edit docs/by_consumption.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
+        "",
+        "# Papers by Agent Consumption Role (Axis III) & Evaluation",
+        "",
+        f"Multi-label view of all **{meta['method_systems']} method systems** plus the **{len(eval_only)} dedicated evaluation & probing studies** (cutoff `{meta['corpus_cutoff']}`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer]({PAGES_URL}).",
+        "",
+        "## Quick Navigation",
+        "",
+    ]
+    for pname, panchor, _ in CONSUMPTION_SPECS:
+        out.append(f"- [**{pname}**](#{panchor}) ({len(by_consumption[pname])} active papers)")
+    out.append(f"- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) ({len(eval_only)} dedicated studies)")
+    out.append("")
+
+    for pname, panchor, pdesc in CONSUMPTION_SPECS:
+        grp = sort_category(by_consumption[pname])
+        out.append(f'<a id="{panchor}"></a>')
+        out.append("")
+        out.append(f"## {pname} ({len(grp)} papers)")
+        out.append("")
+        out.append(f"> {pdesc}")
+        out.append("")
+        out.extend(render_detailed_table(grp, mode="consumption"))
+        out.append("")
+
+    out.extend(
+        [
+            '<a id="evaluation-benchmarks-and-probes"></a>',
+            "",
+            f"## Evaluation, Benchmarks & Probes ({len(eval_only)} dedicated studies)",
+            "",
+            "> Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.",
+            "",
+            "| Date | Paper | Venue | Eval Role | Key Finding | Link |",
+            "| :---: | :--- | :--- | :--- | :--- | :---: |",
+        ]
+    )
+    for p in eval_only:
+        out.append(
+            f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+            f"{ROLE_LABELS.get(p['eval_role'], p['eval_role'])} | {md_escape(p['summary'])} | {fmt_link_short(p)} |"
+        )
+    out.append("")
+
+    return "\n".join(out)
+
+
+def generate_survey_analysis(
+    data: dict[str, Any],
+    surveys_data: dict[str, Any],
+    transfer_data: dict[str, Any] | None = None,
+) -> str:
+    if transfer_data is None and TRANSFER_PATH.exists():
+        transfer_data = json.loads(TRANSFER_PATH.read_text(encoding="utf-8"))
+
+    papers = data["papers"]
+    meta = data["metadata"]
+    total = len(papers)
+    n_method = meta["method_systems"]
+    n_eval = meta["evaluation_studies"]
+    n_trained = int(meta.get("trained_world_models", 203))
+    n_nontext = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
+
+    out: list[str] = [
+        "<!-- AUTO-GENERATED FILE: Do not edit docs/survey_analysis.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
+        "",
+        "# Quantitative Corpus Audit, Failure Regimes & Transferability",
+        "",
+        f"Detailed figures and empirical findings accompanying our **{total}-paper corpus** (`{n_method}` method systems + `{n_eval}` evaluation studies, cutoff `{meta['corpus_cutoff']}`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).",
+        "",
+        "---",
+        "",
+        "## 1. Multi-Label Three-Axis Taxonomy Architecture",
+        "",
+        '<p align="center">',
+        '  <img src="../assets/taxonomy.png" alt="Three-axis taxonomy and routing architecture" width="90%"/>',
+        "</p>",
+        '<p align="center"><em>Three orthogonal mechanism axes (left), cross-axis routing of WebDreamer, MENSA, VLMPC, WorldVLA, and PaW/AAWM (right), and separated evaluation and world-regime audits (bottom).</em></p>',
+        "",
+        f"- **Non-Text Substrates vs. Conservative Method Tag:** Table 3 counts **`{n_nontext}`** studies whose primary substrate is non-text (`27` Pixel/Video + `11` 3D/Physics + `37` Latent). Within those, **`{meta['verified_non_text_studies']}`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).",
+        f"- **Trained World Models:** **`{n_trained} / {total}` (`{100.0 * n_trained / total:.1f}%`)** train a dedicated world model or auxiliary dynamics objective.",
+        "",
+        "---",
+        "",
+        "## 2. Four-Stage Attribution Chain & Failure Regimes",
+        "",
+        "`Stage 1: Intrinsic Fidelity (61.2%)` → `Stage 2: Consumer Utilization (Report–Action Gap)` → `Stage 3: Compute-Matched Utility (89.6%)` → `Stage 4: Cross-Dynamics Transfer (65.6% OOD splits)`",
+        "",
+        '<p align="center">',
+        '  <img src="../assets/attribution_failures.png" alt="Attribution chain, rigor score distribution, and empirical failure modes" width="96%"/>',
+        "</p>",
+        "",
+        "### Four-Check Methodological Rigor Audit",
+        "",
+        "| Rigor Check (`0–4` Score) | Method Systems (`n = 365`) | Full Corpus (`N = 433`) |",
+        "| :--- | :---: | :---: |",
+        "| Paired intrinsic fidelity + downstream utility (`both_layers`) | 201 (55.1%) | 225 (52.0%) |",
+        "| Oracle upper-bound control (`oracle_upper_bound`) | 85 (23.3%) | 107 (24.7%) |",
+        "| Compute / cost accounting mention (`cost_accounting`) | 233 (63.8%) | 268 (61.9%) |",
+        "| Multi-seed variance or significance test (`stats_rigor`) | 159 (43.6%) | 197 (45.5%) |",
+        "| **Passes all 4 checks (`4 / 4`)** | **29 (7.9%)** | **36 (8.3%)** |",
+        "",
+        "Peer-reviewed (`n = 103`, mean `1.71/4`) vs. preprints (`n = 330`, mean `1.88/4`): Mann–Whitney `U = 15,707.0, p = 0.232` (within 2026: `1.91` vs. `1.99`, `p = 0.683`; all yearly `p >= 0.48`).",
+        "",
+        "### Five Recurring Degradation Regimes (Multi-Label, `N = 433`)",
+        "",
+        "Across the corpus, **409 papers (`94.5%`)** report empirical negative results and **23** note qualitative caveats (**432** overall):",
+        "",
+        "| Degradation Regime | Multi-Label Counts | Core Failure Mechanism |",
+        "| :--- | :--- | :--- |",
+        "| **Compute, Latency, and Context Overhead** | `89` (20.6%) | Branching lookahead & verbose rollouts saturate budgets; single most frequent failure |",
+        "| **Hallucination, Illegal Transitions, and Coverage Gaps** | Halluc.: `81` (18.7%); Low cov.: `35` (8.1%) | Fabricated UI widgets, error-path optimism bias, omitted rare rules |",
+        "| **Rollout Drift, Decay, OOD Shift, and Staleness** | Drift: `85` (19.6%); Decay: `68` (15.7%); OOD: `68` (15.7%); Staleness: `9` (2.1%) | Recursive rollout compounding, belief inertia, non-stationary shift |",
+        "| **Counter-Intuitive Degradation and Training Collapse** | Perf. drop: `74` (17.1%); Collapse: `71` (16.4%) | Reward hacking, under-budgeted latent refinement, host forecast misuse |",
+        "| **Judge Bias and Oracle Reliance** | Judge bias: `50` (11.5%); Oracle: `48` (11.1%) | Fragile LLM-as-Judge compliance bias, privileged resets, ground-truth state leaks |",
+        "",
+        "---",
+        "",
+        "## 3. Domain Profiles & 145-Configuration Transferability Audit",
+        "",
+        '<p align="center">',
+        '  <img src="../assets/domains_transfer.png" alt="Domain structural profile and 145-configuration transferability audit" width="96%"/>',
+        "</p>",
+        "",
+    ]
+
+    if transfer_data:
+        gc = transfer_data["generality_counts"]
+        bc = transfer_data["implementation_binding_counts"]
+        n_cfg = transfer_data["deduplicated_configurations"]
+        n_gen = gc["general"]
+        n_cond = gc["conditional"]
+        n_lock = bc["domain_bound"]
+        n_untest = bc["not_assessed"]
+        out.extend(
+            [
+                f"Released in [`data/transfer_audit_145.json`](../data/transfer_audit_145.json), aggregating **`{transfer_data['total_role_placements']}` role placements** (`{transfer_data['method_system_placements']}` method + `{transfer_data['evaluation_study_placements']}` eval) across **`{transfer_data['unique_mechanism_families']}` mechanism families** into **`{n_cfg}` deduplicated configurations**:",
+                "",
+                "| Audit Dimension | Category | Count | Share | Interpretation |",
+                "| :--- | :--- | :---: | :---: | :--- |",
+                f"| **Interface Generality** | General (`G`) | **{n_gen}** | {100.0 * n_gen / n_cfg:.1f}% | Reusable role schema (ranking, VoC gating, risk vetting) |",
+                f"| **Interface Generality** | Conditional (`C`) | **{n_cond}** | {100.0 * n_cond / n_cfg:.1f}% | Depends on domain-specific substrate/physics structure |",
+                f"| **Cross-Backend Binding** | Single-Backend Locked | **{n_lock}** | {100.0 * n_lock / n_cfg:.1f}% | Explicitly bound to one simulator or domain engine |",
+                f"| **Cross-Backend Binding** | Cross-Backend Untested | **{n_untest}** | {100.0 * n_untest / n_cfg:.1f}% | No certified evaluation under altered transition dynamics/engines |",
+                "| **Cross-Backend Binding** | Certified Cross-Engine | **0** | 0.0% | Interface reuse remains conflated with dynamics generalization |",
+                "",
+            ]
+        )
+
+    out.extend(
+        [
+            "---",
+            "",
+            "## 4. Related Surveys Coverage Matrix",
+            "",
+        ]
+    )
+    out.extend(render_table1_matrix(surveys_data))
+
+    return "\n".join(out)
+
+
+def generate_all(
+    data: dict[str, Any],
+    surveys_data: dict[str, Any],
+    transfer_data: dict[str, Any] | None = None,
+) -> dict[Path, str]:
+    if transfer_data is None and TRANSFER_PATH.exists():
+        transfer_data = json.loads(TRANSFER_PATH.read_text(encoding="utf-8"))
+    return {
+        README_PATH: generate_readme(data, surveys_data, transfer_data),
+        BY_DOMAIN_PATH: generate_by_domain(data),
+        BY_COUPLING_PATH: generate_by_coupling(data),
+        BY_CONSUMPTION_PATH: generate_by_consumption(data),
+        SURVEY_ANALYSIS_PATH: generate_survey_analysis(data, surveys_data, transfer_data),
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build README.md and docs/by_domain.md from data/papers.json.")
+    parser = argparse.ArgumentParser(
+        description="Build README.md and docs/*.md views from data/papers.json."
+    )
     parser.add_argument("--papers", type=Path, default=PAPERS_PATH)
     parser.add_argument("--surveys", type=Path, default=SURVEYS_PATH)
-    parser.add_argument("--readme", type=Path, default=README_PATH)
-    parser.add_argument("--by-domain", type=Path, default=BY_DOMAIN_PATH)
+    parser.add_argument("--transfer", type=Path, default=TRANSFER_PATH)
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Check whether README.md and docs/by_domain.md are in sync without writing.",
+        help="Check whether all generated Markdown files are in sync without writing.",
     )
     args = parser.parse_args()
 
     data = json.loads(args.papers.read_text(encoding="utf-8"))
     surveys_data = json.loads(args.surveys.read_text(encoding="utf-8"))
+    transfer_data = (
+        json.loads(args.transfer.read_text(encoding="utf-8"))
+        if args.transfer.exists()
+        else None
+    )
 
-    readme_text = generate_readme(data, surveys_data)
-    by_domain_text = generate_by_domain(data)
+    outputs = generate_all(data, surveys_data, transfer_data)
 
     if args.check:
         stale = []
-        if not args.readme.exists() or args.readme.read_text(encoding="utf-8") != readme_text:
-            stale.append(str(args.readme))
-        if not args.by_domain.exists() or args.by_domain.read_text(encoding="utf-8") != by_domain_text:
-            stale.append(str(args.by_domain))
+        for path, expected in outputs.items():
+            if not path.exists() or path.read_text(encoding="utf-8") != expected:
+                stale.append(str(path.relative_to(REPO_ROOT)))
         if stale:
             print(f"ERROR: Generated files out of sync: {', '.join(stale)}", file=sys.stderr)
-            print("Run `python scripts/build_readme.py` to regenerate.", file=sys.stderr)
+            print("Run `python -X utf8 scripts/build_readme.py` to regenerate.", file=sys.stderr)
             return 1
-        print("OK: README.md and docs/by_domain.md are strictly in sync with data/papers.json.")
+        print(f"OK: All {len(outputs)} generated Markdown files are strictly in sync.")
         return 0
 
-    args.readme.write_text(readme_text, encoding="utf-8", newline="\n")
-    args.by_domain.parent.mkdir(parents=True, exist_ok=True)
-    args.by_domain.write_text(by_domain_text, encoding="utf-8", newline="\n")
+    parts = []
+    for path, content in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8", newline="\n")
+        parts.append(f"{path.relative_to(REPO_ROOT)} ({len(content.encode('utf-8')) / 1024:.1f} KB)")
 
-    print(
-        f"Generated {args.readme.name} ({len(readme_text.encode('utf-8')) / 1024:.1f} KB) "
-        f"and {args.by_domain.relative_to(REPO_ROOT)} ({len(by_domain_text.encode('utf-8')) / 1024:.1f} KB) "
-        f"from {len(data['papers'])} verified papers."
-    )
+    print(f"Generated {len(outputs)} files from {len(data['papers'])} papers: " + ", ".join(parts))
     return 0
 
 

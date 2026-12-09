@@ -2,7 +2,7 @@
 
 Thank you for helping keep the empirical knowledge base behind **"World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence"** accurate and up to date.
 
-Because `README.md` and `docs/by_domain.md` are **100% auto-generated from `data/papers.json`**, adding a paper takes less than two minutes and never creates messy Markdown merge conflicts.
+Because `README.md` and `docs/{by_domain,by_coupling,by_consumption,survey_analysis}.md` are **100% auto-generated from `data/papers.json`**, adding a paper takes less than two minutes and never creates messy Markdown merge conflicts.
 
 ---
 
@@ -62,7 +62,7 @@ Open a new issue using the **[Submit a Paper](.github/ISSUE_TEMPLATE/submit-pape
    ```
 5. **Open a Pull Request** targeting `main`. CI (`.github/workflows/ci-validate.yml`) will automatically verify schema compliance, zero duplicates, valid URLs, companion table/audit integrity (`data/surveys.json` and `data/transfer_audit_145.json`), and README sync.
 
-> **Do not edit `README.md` or `docs/by_domain.md` manually** — CI fails if generated Markdown diverges from `data/papers.json`.
+> **Do not edit `README.md` or auto-generated `docs/*.md` views manually** — CI fails if generated Markdown diverges from `data/papers.json`.
 
 ---
 
