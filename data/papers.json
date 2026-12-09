@@ -4,9 +4,13 @@
     "authors": [
       "Yishuo Li",
       "Qi Zhang",
-      "Cong Wang"
+      "Cong Wang",
+      "Liang Hu",
+      "Yunfan Ren",
+      "Lei Zhu",
+      "Heng Tao Shen"
     ],
-    "affiliation": "Tongji University; WorldMind; Qilu University of Technology (Shandong Academy of Sciences)",
+    "affiliation": "Tongji University; WorldMind",
     "corpus_cutoff": "2026-12-09",
     "schema_version": "1.0.0",
     "total_papers": 443,

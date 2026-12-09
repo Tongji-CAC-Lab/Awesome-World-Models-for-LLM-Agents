@@ -140,13 +140,22 @@
     .icon-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       height: 34px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px;
-      background: transparent; color: var(--ink-2); font-size: 12.5px; cursor: pointer;
+      background: transparent; color: var(--ink-2); font-size: 12.5px; line-height: 1; cursor: pointer;
       transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .icon-btn > span {
+      line-height: 1;
+      text-box-trim: trim-both;
+      text-box-edge: cap alphabetic;
+      transform: translateY(0.5px);
+    }
+    @supports not (text-box-trim: trim-both) {
+      .icon-btn > span { transform: translateY(0.14em); }
     }
     .icon-btn:hover { background: var(--surface-hover); color: var(--ink); text-decoration: none; }
     .icon-btn.bordered { border-color: var(--rule); background: var(--surface); }
     .icon-btn.bordered:hover { border-color: var(--rule-strong); }
-    .icon-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .icon-btn svg { width: 15px; height: 15px; flex-shrink: 0; display: block; transform: translateY(-0.35px); }
 
     /* Container */
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 80px; }
