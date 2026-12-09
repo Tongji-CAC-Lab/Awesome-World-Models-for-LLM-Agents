@@ -263,32 +263,6 @@ TABLE1_SYMBOL = {
     "none": "–",
 }
 
-STARTER_KIT_SPECS = [
-    ("arxiv:2305.14992", "Classic LLM-as-WM + MCTS planning"),
-    ("arxiv:2411.06559", "Online web lookahead ranking"),
-    ("doi:10.65109/bbrh3447", "Forecasts as memory retrieval keys"),
-    ("arxiv:2402.12275", "Synthesized Python world models"),
-    ("arxiv:2407.09829", "External video predictor + MPC"),
-    ("arxiv:2507.12508", "Active 3D novel-view exploration"),
-    ("arxiv:2602.01725", "Pre-commit predictive safety guardrail"),
-    ("arxiv:2606.02388", "Zero-call weight internalization (RL)"),
-    ("arxiv:2606.04627", "Compact visual latent GUI slots"),
-    ("arxiv:2510.18135", "Closed-loop fidelity vs. utility audit"),
-]
-
-EVAL_HIGHLIGHT_IDS = [
-    "arxiv:2510.18135",  # World-in-World
-    "arxiv:2601.03905",  # WM-Tool Audit
-    "arxiv:2607.14169",  # Play-Adequacy
-    "doi:10.1145/3847352.3848097",  # False Prophets
-    "arxiv:2606.03685",  # WM-Recovery
-    "arxiv:2608.30067",  # WM-Policy SVD
-    "arxiv:2609.00048",  # GUI-CC
-    "arxiv:2601.00930",  # AlignUSER
-    "arxiv:2602.07055",  # Theory of Space
-    "arxiv:2610.06637",  # latent-SR
-]
-
 ROLE_LABELS = {
     "intrinsic_probe": "Intrinsic Probe",
     "closed_loop_utility": "Closed-Loop Utility",
@@ -385,21 +359,17 @@ def fmt_domain_short(domain: str) -> str:
     }.get(domain, domain)
 
 
-def fmt_title_bold(p: dict[str, Any], include_star: bool = True) -> str:
+def fmt_title_bold(p: dict[str, Any]) -> str:
     title = md_escape(p["title"])
     short = md_escape(p.get("short_name") or "")
     if short and not title.lower().startswith(short.lower()):
-        label = f"**{short}**: {title}"
-    elif short and ":" in title:
+        return f"**{short}**: {title}"
+    if short and ":" in title:
         left, right = title.split(":", 1)
-        label = f"**{left.strip()}**:{right}"
-    elif short:
-        label = f"**{title}**"
-    else:
-        label = f"**{title}**" if p.get("flagship") else title
-    if include_star and p.get("flagship"):
-        label += " ⭐"
-    return label
+        return f"**{left.strip()}**:{right}"
+    if short:
+        return f"**{title}**"
+    return title
 
 
 def fmt_link_short(p: dict[str, Any]) -> str:
@@ -418,23 +388,14 @@ def sort_chrono(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
             -extract_date_key(p)[0],
             -extract_date_key(p)[1],
             -extract_date_key(p)[2],
-            0 if p.get("flagship") else 1,
             p["title"].lower(),
         ),
     )
 
 
 def sort_category(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return sorted(
-        papers,
-        key=lambda p: (
-            0 if p.get("flagship") else 1,
-            -extract_date_key(p)[0],
-            -extract_date_key(p)[1],
-            -extract_date_key(p)[2],
-            p["title"].lower(),
-        ),
-    )
+    """Strictly objective reverse-chronological sort (newest YYYY.MM first)."""
+    return sort_chrono(papers)
 
 
 def render_chrono_lines(papers: list[dict[str, Any]], start_idx: int = 1) -> list[str]:
@@ -565,7 +526,6 @@ def generate_readme(
 
     papers: list[dict[str, Any]] = data["papers"]
     meta = data["metadata"]
-    by_id = {p["id"]: p for p in papers}
 
     total = len(papers)
     n_method = sum(1 for p in papers if p["scope_group"] == "method_system")
@@ -650,13 +610,12 @@ def generate_readme(
         "",
         "## Citation",
         "",
-        "*Our companion survey preprint is forthcoming — BibTeX will be updated here once released on arXiv.*",
+        "*Our companion survey preprint is forthcoming — BibTeX will be updated here once the preprint is available.*",
         "",
         "---",
         "",
         "## Table of Contents",
         "",
-        "- [**Starter Kit (10 Must-Read Papers)**](#starter-kit-10-must-read-papers)",
         "- [**Latest Papers** *(Chronological, newest first)*](#latest-papers)",
     ]
 
@@ -682,26 +641,8 @@ def generate_readme(
             "- [**Data, Analysis & Multi-Axis Views**](#data-analysis-and-multi-axis-views)",
             "- [**Contributing & Auto-Update**](#contributing-and-auto-update)",
             "- [**Star History**](#star-history)",
-            "",
-            "---",
-            "",
-            "## Starter Kit: 10 Must-Read Papers",
-            "",
-            "New to world models for LLM agents? Start with these 10 representative papers spanning the core design space (`⭐` marks flagship highlights throughout the list):",
-            "",
-            "| Paper | Date / Venue | Axis I Substrate | Coupling | Why Read | Link |",
-            "| :--- | :--- | :--- | :---: | :--- | :---: |",
         ]
     )
-    for pid, why in STARTER_KIT_SPECS:
-        if pid in by_id:
-            p = by_id[pid]
-            name = p.get("short_name") or p["title"].split(":")[0][:28]
-            out.append(
-                f"| **{md_escape(name)}** | {fmt_date(p)} ({fmt_venue_short(p['venue'])}) | "
-                f"{fmt_substrate_short(p['axis1_substrate'])} | <kbd>{fmt_coupling_short(p['axis2_coupling'])}</kbd> | "
-                f"{why} | {fmt_link_short(p)} |"
-            )
 
     # ============================================================
     # PART 1: LATEST PAPERS (CHRONOLOGICAL — AgenticHealthAI style)
@@ -762,7 +703,7 @@ def generate_readme(
             "",
             "# Papers by Category",
             "",
-            "Complete deduplicated taxonomy view (`⭐` = flagship highlight). For one-sentence paper summaries inside tables, use the dedicated sub-pages under `docs/` or the [Interactive Web Explorer](" + PAGES_URL + ").",
+            f"Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` first within each category). For one-sentence paper summaries inside tables, use the dedicated sub-pages under `docs/` or the [Interactive Web Explorer]({PAGES_URL}).",
             "",
             "## 1. Representational Substrates (Axis I)",
             "",
@@ -787,17 +728,9 @@ def generate_readme(
 
     for num, sub_name, sub_anchor, desc, _ in SUBSTRATE_ORDER:
         grp = sort_category(by_substrate[sub_name])
-        flagships = [p for p in grp if p.get("flagship")]
-        if len(flagships) < min(4, len(grp)):
-            seen_ids = {p["id"] for p in flagships}
-            for p in grp:
-                if p["id"] not in seen_ids:
-                    flagships.append(p)
-                    seen_ids.add(p["id"])
-                if len(flagships) >= min(4, len(grp)):
-                    break
-        flag_ids = {p["id"] for p in flagships}
-        remaining = [p for p in grp if p["id"] not in flag_ids]
+        show_n = len(grp) if len(grp) <= 8 else 6
+        visible = grp[:show_n]
+        remaining = grp[show_n:]
 
         out.append(f'<a id="{sub_anchor}"></a>')
         out.append("")
@@ -805,12 +738,12 @@ def generate_readme(
         out.append("")
         out.append(f"*{desc}*")
         out.append("")
-        out.extend(render_category_table(flagships))
+        out.extend(render_category_table(visible))
         out.append("")
         if remaining:
             out.append("<details>")
             out.append(
-                f"<summary><strong>View remaining {len(remaining)} papers in {sub_name}</strong> ({len(grp)} total)</summary>"
+                f"<summary><strong>View earlier {len(remaining)} papers in {sub_name}</strong> ({len(grp)} total)</summary>"
             )
             out.append("")
             out.extend(render_category_table(remaining))
@@ -878,25 +811,24 @@ def generate_readme(
     )
 
     # --- 5. Evaluation & Benchmarks ---
+    latest_evals = sort_chrono([p for p in papers if p["scope_group"] == "evaluation_study"])[:10]
     out.extend(
         [
             '<a id="5-evaluation-and-benchmarks"></a>',
             "",
             "## 5. Evaluation and Benchmarks",
             "",
-            f"Highlights from our **{n_eval} dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.",
+            f"Latest 10 of **{n_eval} dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.",
             "",
             "| Benchmark / Audit | Venue | Date | Eval Role | Link |",
             "| :--- | :--- | :---: | :--- | :---: |",
         ]
     )
-    for pid in EVAL_HIGHLIGHT_IDS:
-        if pid in by_id:
-            p = by_id[pid]
-            out.append(
-                f"| {fmt_title_bold(p, include_star=False)} | {fmt_venue_short(p['venue'])} | "
-                f"{fmt_date(p)} | {ROLE_LABELS.get(p['eval_role'], p['eval_role'])} | {fmt_link_short(p)} |"
-            )
+    for p in latest_evals:
+        out.append(
+            f"| {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+            f"{fmt_date(p)} | {ROLE_LABELS.get(p['eval_role'], p['eval_role'])} | {fmt_link_short(p)} |"
+        )
     out.append("")
 
     # --- 6. Related Surveys ---

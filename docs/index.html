@@ -275,7 +275,6 @@
           <select id="sort-by" aria-label="Sort papers">
             <option value="newest">Sort: Newest (YYYY.MM)</option>
             <option value="oldest">Sort: Oldest first</option>
-            <option value="flagship">Sort: Flagships first</option>
             <option value="title">Sort: Title A–Z</option>
           </select>
           <button class="btn" id="reset-btn" type="button">Reset</button>
@@ -297,7 +296,6 @@
           <button class="chip" data-year="2023" type="button">2023</button>
           <span class="divider"></span>
           <span class="chip-group-lbl">Quick</span>
-          <button class="chip" id="toggle-flagship" type="button">Flagships Only</button>
           <button class="chip" id="toggle-pr" type="button">Peer-Reviewed</button>
           <button class="chip" id="toggle-nontext" type="button">Non-Text</button>
           <button class="chip" id="toggle-eval" type="button">Eval / Probes</button>
@@ -374,7 +372,6 @@
       coup: "",
       cons: "",
       dom: "",
-      flagship: false,
       pr: false,
       nontext: false,
       evalOnly: false,
@@ -452,7 +449,6 @@
       if (state.coup) sp.set("coup", state.coup);
       if (state.cons) sp.set("cons", state.cons);
       if (state.dom) sp.set("dom", state.dom);
-      if (state.flagship) sp.set("flagship", "1");
       if (state.pr) sp.set("pr", "1");
       if (state.nontext) sp.set("nontext", "1");
       if (state.evalOnly) sp.set("eval", "1");
@@ -470,7 +466,6 @@
       state.coup = sp.get("coup") || "";
       state.cons = sp.get("cons") || "";
       state.dom = sp.get("dom") || "";
-      state.flagship = sp.get("flagship") === "1";
       state.pr = sp.get("pr") === "1";
       state.nontext = sp.get("nontext") === "1";
       state.evalOnly = sp.get("eval") === "1";
@@ -486,7 +481,6 @@
         if (state.coup && p.axis2_coupling !== state.coup) return false;
         if (state.cons && !(p.axis3_consumption || []).includes(state.cons)) return false;
         if (state.dom && p.domain !== state.dom) return false;
-        if (state.flagship && !p.flagship) return false;
         if (state.pr && p.pub_track !== "peer_reviewed") return false;
         if (state.nontext && !NON_TEXT.has(p.axis1_substrate)) return false;
         if (state.evalOnly && p.scope_group !== "evaluation_study") return false;
@@ -496,7 +490,6 @@
       const cmpDateDesc = (a, b) => (b._dk[0] - a._dk[0]) || (b._dk[1] - a._dk[1]) || (b._dk[2] - a._dk[2]);
       if (state.sort === "newest") out.sort((a, b) => cmpDateDesc(a, b) || a.title.localeCompare(b.title));
       else if (state.sort === "oldest") out.sort((a, b) => -cmpDateDesc(a, b) || a.title.localeCompare(b.title));
-      else if (state.sort === "flagship") out.sort((a, b) => (b.flagship ? 1 : 0) - (a.flagship ? 1 : 0) || cmpDateDesc(a, b));
       else if (state.sort === "title") out.sort((a, b) => a.title.localeCompare(b.title));
       return out;
     }
@@ -511,7 +504,7 @@
         const i = t.indexOf(":");
         return `<span class="acronym">${esc(t.slice(0, i + 1))}</span><span class="title-text">${esc(t.slice(i + 1))}</span>`;
       }
-      return `<span class="title-text" style="font-weight:${p.flagship ? 700 : 500}">${esc(t)}</span>`;
+      return `<span class="title-text">${esc(t)}</span>`;
     }
 
     function paperCardHtml(p) {
@@ -530,7 +523,6 @@
                 <span class="tag tag-sub">${esc(SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)}</span>
                 <span class="tag tag-coup">${esc(COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)}</span>
                 <span class="tag tag-dom">${esc(DOM_SHORT[p.domain] || p.domain)}</span>
-                ${p.flagship ? '<span class="tag tag-star">Flagship</span>' : ""}
               </div>
             </div>
             <div class="paper-links">
@@ -697,7 +689,6 @@
       document.getElementById("f-dom").value = state.dom;
       document.getElementById("sort-by").value = state.sort;
       document.querySelectorAll("[data-year]").forEach(b => b.classList.toggle("on", b.dataset.year === state.year));
-      document.getElementById("toggle-flagship").classList.toggle("on", state.flagship);
       document.getElementById("toggle-pr").classList.toggle("on", state.pr);
       document.getElementById("toggle-nontext").classList.toggle("on", state.nontext);
       document.getElementById("toggle-eval").classList.toggle("on", state.evalOnly);
@@ -795,7 +786,6 @@
       const bindToggle = (id, key) => document.getElementById(id).addEventListener("click", () => {
         state[key] = !state[key]; syncControlsToState(); renderResults();
       });
-      bindToggle("toggle-flagship", "flagship");
       bindToggle("toggle-pr", "pr");
       bindToggle("toggle-nontext", "nontext");
       bindToggle("toggle-eval", "evalOnly");
@@ -805,7 +795,7 @@
         state.view = b.dataset.view; syncControlsToState(); renderResults();
       }));
       document.getElementById("reset-btn").addEventListener("click", () => {
-        Object.assign(state, { q: "", year: "", sub: "", coup: "", cons: "", dom: "", flagship: false, pr: false, nontext: false, evalOnly: false, sort: "newest" });
+        Object.assign(state, { q: "", year: "", sub: "", coup: "", cons: "", dom: "", pr: false, nontext: false, evalOnly: false, sort: "newest" });
         syncControlsToState(); renderResults();
       });
       document.getElementById("copy-link-btn").addEventListener("click", () => copyText(location.href, "Filter URL copied!"));
