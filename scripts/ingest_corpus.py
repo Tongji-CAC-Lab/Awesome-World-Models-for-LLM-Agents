@@ -3,7 +3,7 @@
 
 Builds data/papers.json from the verified 433-paper empirical corpus underlying:
   "World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence"
-  (Yishuo Li, Qi Zhang*, Cong Wang, Liang Hu, Yunfan Ren, Lei Zhu, Heng Tao Shen — Tongji University; WorldMind).
+  (Yishuo Li, Qi Zhang*, Cong Wang, Liang Hu, Yunfan Ren, Lei Zhu, Heng Tao Shen — Tongji University).
 
 Every record is sourced directly from verified audit snapshots, metadata
 archives, and the manuscript's draft_references.bib. Zero synthetic papers.
@@ -1090,7 +1090,7 @@ def ingest(
         "metadata": {
             "survey_title": "World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence",
             "authors": ["Yishuo Li", "Qi Zhang", "Cong Wang", "Liang Hu", "Yunfan Ren", "Lei Zhu", "Heng Tao Shen"],
-            "affiliation": "Tongji University; WorldMind",
+            "affiliation": "Tongji University",
             "corpus_cutoff": CORPUS_CUTOFF,
             "schema_version": "1.0.0",
             "total_papers": len(papers),
