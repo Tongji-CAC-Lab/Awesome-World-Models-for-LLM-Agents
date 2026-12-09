@@ -93,7 +93,7 @@ This workspace is intentionally maintained without nested `.git` metadata inside
 ```bash
 git init -b main
 git add . && git commit -m "feat: initial 433-paper companion release for ACM CSUR world models survey"
-git remote add origin https://github.com/liyifo/Awesome-World-Models-for-LLM-Agents.git && git push -u origin main
+git remote add origin https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents.git && git push -u origin main
 ```
 
 After pushing, enable repository secrets (`OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`) and optional repository variables (`LLM_PROVIDER`, `LLM_MODEL`) under **Settings → Secrets and variables → Actions** to activate the scheduled Draft PR radar in [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml).

@@ -38,8 +38,8 @@ BY_COUPLING_PATH = REPO_ROOT / "docs" / "by_coupling.md"
 BY_CONSUMPTION_PATH = REPO_ROOT / "docs" / "by_consumption.md"
 SURVEY_ANALYSIS_PATH = REPO_ROOT / "docs" / "survey_analysis.md"
 
-REPO_SLUG = "liyifo/Awesome-World-Models-for-LLM-Agents"
-PAGES_URL = f"https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/"
+REPO_SLUG = "Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents"
+PAGES_URL = "https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/"
 
 NON_TEXT_SUBSTRATES = {
     "Pixel / Video Rollouts",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/liyifo/Awesome-World-Models-for-LLM-Agents/blob/main/data/schema.json",
+  "$id": "https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/blob/main/data/schema.json",
   "title": "World Models in LLM-Based Agents Corpus Schema",
   "description": "Strict schema for verified empirical studies included in the companion repository for 'World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence' (ACM Computing Surveys).",
   "type": "object",

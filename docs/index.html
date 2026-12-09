@@ -3,367 +3,1198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome World Models for LLM Agents — Interactive Paper Explorer</title>
-  <meta name="description" content="Interactive search and multi-axis explorer for 433 empirical papers on world models for LLM- and VLM-based agents." />
+  <title>World Models for LLM-Based Agents — Living Empirical Index</title>
+  <meta name="description" content="Structured academic reading list and multi-axis explorer for empirical studies on world models for LLM- and VLM-based agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fa;
+      --bg: #faf9f5;
+      --bg-subtle: #f3f1ea;
       --surface: #ffffff;
-      --surface-alt: #f0f5f7;
-      --border: #d5e0e6;
-      --border-soft: #e6edf1;
-      --ink: #0f293a;
-      --ink-muted: #4a6273;
-      --ink-subtle: #6e8494;
-      --brand: #1d4f6d;
-      --teal: #1d6f72;
-      --teal-soft: #e3f2f2;
-      --coral: #c45a40;
-      --coral-soft: #fceee9;
-      --green: #255f46;
-      --green-soft: #e6f3ec;
-      --blue-soft: #e6f0f6;
-      --amber: #9b6b00;
-      --amber-soft: #fdf5dc;
-      --shadow: 0 2px 10px rgba(15, 41, 58, 0.05);
-      --radius: 12px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      --surface-hover: #f2efe7;
+      --rule: #e4e0d5;
+      --rule-strong: #c8c2b3;
+      --ink: #16181a;
+      --ink-2: #3b4046;
+      --ink-3: #5b6169;
+      --primary: #1e3a5f;
+      --primary-on: #ffffff;
+      --primary-soft: rgba(30, 58, 95, 0.08);
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.10);
+      --verified: #1e5c47;
+      --bar-track: #e9e6dc;
+      --bar-base: #9fb3c8;
+      --bar-deep: #1e3a5f;
+      --shadow-sm: 0 1px 2px rgba(22, 24, 26, 0.04);
+      --shadow-lg: 0 14px 40px rgba(22, 24, 26, 0.14);
+      --font-serif: "Crimson Pro", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-sans: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1260px;
+      --rail-w: 252px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    [data-theme="dark"] {
-      --bg: #0b121b;
-      --surface: #111c27;
-      --surface-alt: #162534;
-      --border: #253b4e;
-      --border-soft: #1c2f40;
-      --ink: #eef4f8;
-      --ink-muted: #9eb4c4;
-      --ink-subtle: #7891a3;
-      --brand: #55a9d4;
-      --teal: #4fd1c5;
-      --teal-soft: #122f32;
-      --coral: #ed8b72;
-      --coral-soft: #2e1d1c;
-      --green: #6ad3a5;
-      --green-soft: #122b22;
-      --blue-soft: #152b3c;
-      --amber: #f3c969;
-      --amber-soft: #2d2514;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { text-decoration: underline; }
 
-    /* Top bar */
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    [data-theme="dark"] {
+      --bg: #111315;
+      --bg-subtle: #16191d;
+      --surface: #181c21;
+      --surface-hover: #1e2228;
+      --rule: #262b32;
+      --rule-strong: #3c434d;
+      --ink: #edeae3;
+      --ink-2: #c5c2ba;
+      --ink-3: #9398a0;
+      --primary: #8ab4dc;
+      --primary-on: #0f1419;
+      --primary-soft: rgba(138, 180, 220, 0.13);
+      --accent: #e09a52;
+      --accent-soft: rgba(224, 154, 82, 0.14);
+      --verified: #6cc5a3;
+      --bar-track: #22272e;
+      --bar-base: #3e5873;
+      --bar-deep: #8ab4dc;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
     }
-    .topbar-inner {
-      max-width: 1240px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--ink); letter-spacing: -0.2px; }
-    .brand-dot { width: 10px; height: 24px; border-radius: 4px; background: linear-gradient(180deg, var(--brand), var(--teal), var(--coral)); flex-shrink: 0; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn {
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    button { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed; left: 12px; top: -48px; z-index: 100;
+      background: var(--primary); color: var(--primary-on);
+      padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Masthead */
+    .masthead {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 28px; height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--ink); font-family: var(--font-serif); font-size: 19px; font-weight: 600;
+      letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .wordmark:hover { text-decoration: none; color: var(--primary); }
+    .wordmark-sub {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+      padding-left: 10px; border-left: 1px solid var(--rule-strong);
+    }
+
+    .primary-nav { display: flex; align-items: stretch; gap: 6px; height: 56px; }
+    .nav-tab {
+      position: relative; border: 0; background: transparent; cursor: pointer;
+      padding: 0 14px; font-size: 13.5px; font-weight: 400; color: var(--ink-3);
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: color 0.18s var(--ease);
     }
-    .btn:hover { background: var(--surface-alt); text-decoration: none; }
-    .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-    [data-theme="dark"] .btn.active { color: #0b121b; }
-    .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active { color: var(--ink); font-weight: 700; }
+    .nav-tab.active::after {
+      content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px;
+      height: 2px; background: var(--primary);
+    }
+
+    .masthead-actions { display: flex; align-items: center; gap: 4px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px;
+      background: transparent; color: var(--ink-2); font-size: 12.5px; cursor: pointer;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--ink); text-decoration: none; }
+    .icon-btn.bordered { border-color: var(--rule); background: var(--surface); }
+    .icon-btn.bordered:hover { border-color: var(--rule-strong); }
+    .icon-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     /* Container */
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 20px 64px; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 80px; }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
-      border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px 28px; margin-bottom: 18px; box-shadow: var(--shadow);
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    /* Editorial Header (pure typography on paper, zero card chrome) */
+    .editorial-head {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--rule-strong);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px 48px;
+      align-items: end;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
-    .hero h1 span { color: var(--teal); }
-    .hero p { margin: 0; color: var(--ink-muted); font-size: 14.5px; max-width: 680px; }
-    .kpi-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 14px; min-width: 96px; text-align: center;
+    .overline {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
     }
-    .kpi-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
-    .kpi-lbl { font-size: 11px; font-weight: 600; color: var(--ink-subtle); text-transform: uppercase; letter-spacing: 0.4px; }
+    .overline a { color: inherit; }
+    .overline-sep { color: var(--rule-strong); }
+    .overline-date { color: var(--ink-3); }
+    .editorial-head h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 3.6vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+    }
+    .editorial-head h1 em { font-style: italic; font-weight: 400; color: var(--primary); }
+    .deck {
+      margin: 12px 0 0;
+      max-width: 64ch;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
 
-    /* Search & Filter panel */
-    .controls {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+    .figures-strip {
+      display: flex; align-items: baseline; gap: 0;
+      border-top: 1px solid var(--rule); padding-top: 12px;
     }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .search-box { position: relative; flex: 1; min-width: 240px; }
-    .search-box input {
-      width: 100%; padding: 10px 44px 10px 14px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
-      font-size: 14px; font-family: var(--sans); outline: none;
+    .fig-item { padding: 0 18px; border-right: 1px solid var(--rule); }
+    .fig-item:first-child { padding-left: 0; }
+    .fig-item:last-child { padding-right: 0; border-right: 0; }
+    .fig-num {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 600;
+      line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
     }
-    .search-box input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent); }
-    .kbd-hint {
-      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-      font-family: var(--mono); font-size: 11px; color: var(--ink-subtle);
-      background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px;
+    .fig-lbl {
+      margin-top: 3px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3);
+      white-space: nowrap;
     }
-    select {
-      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--ink); font-size: 13px; font-family: var(--sans);
-      cursor: pointer; outline: none; max-width: 100%;
-    }
-    select:focus { border-color: var(--teal); }
-    .select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .chip-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .chip-group-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-subtle); margin-right: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .chip {
-      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--ink-muted); font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: all 0.12s;
-    }
-    .chip:hover { border-color: var(--teal); color: var(--ink); }
-    .chip.on { background: var(--teal); color: #fff; border-color: var(--teal); }
-    [data-theme="dark"] .chip.on { color: #081516; }
-    .divider { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
 
-    /* Toolbar */
+    /* Two-column editorial workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+      padding-top: 28px;
+    }
+    .workspace > div { min-width: 0; }
+
+    /* Left Sticky Facet Rail */
+    .rail {
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+    }
+    .rail-mobile-head { display: none; }
+
+    .search-wrap { position: relative; margin-bottom: 22px; }
+    .search-wrap svg.icon-search {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      width: 15px; height: 15px; color: var(--ink-3); pointer-events: none;
+    }
+    .search-input {
+      width: 100%; height: 38px;
+      padding: 0 34px 0 33px;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--rule-strong); border-radius: 6px;
+      font-family: var(--font-sans); font-size: 13.5px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+    .search-input::placeholder { color: var(--ink-3); }
+    .search-input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .search-kbd, .search-clear {
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+    }
+    .search-kbd {
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3);
+      border: 1px solid var(--rule); background: var(--bg-subtle);
+      padding: 1px 5px; border-radius: 3px; pointer-events: none;
+    }
+    .search-clear {
+      display: none; border: 0; background: transparent; color: var(--ink-3);
+      cursor: pointer; padding: 3px; line-height: 0; border-radius: 4px;
+    }
+    .search-clear:hover { color: var(--ink); background: var(--surface-hover); }
+    .search-wrap.has-val .search-kbd { display: none; }
+    .search-wrap.has-val .search-clear { display: inline-flex; }
+
+    .facet-group {
+      padding: 14px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .facet-group:first-of-type { border-top: 0; padding-top: 0; }
+    .facet-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .facet-title {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3);
+      margin: 0;
+    }
+    .facet-clear {
+      border: 0; background: transparent; color: var(--accent);
+      font-size: 11px; cursor: pointer; padding: 0; display: none;
+    }
+    .facet-clear.show { display: inline; }
+    .facet-clear:hover { text-decoration: underline; }
+
+    /* Year grid */
+    .year-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .year-btn {
+      flex: 1 1 auto; min-width: 44px; height: 29px;
+      border: 1px solid var(--rule); border-radius: 5px;
+      background: transparent; color: var(--ink-2);
+      font-family: var(--font-mono); font-size: 11.5px; cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+    .year-btn:hover { border-color: var(--rule-strong); color: var(--ink); background: var(--surface-hover); }
+    .year-btn.on {
+      background: var(--primary); color: var(--primary-on);
+      border-color: var(--primary); font-weight: 500;
+    }
+
+    /* Check rows */
+    .check-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 5px 6px; margin: 1px -6px; border: 0; border-radius: 5px;
+      background: transparent; cursor: pointer; text-align: left;
+      font-size: 13px; color: var(--ink-2);
+      transition: background-color 0.14s var(--ease), color 0.14s var(--ease);
+    }
+    .check-row:hover { background: var(--surface-hover); color: var(--ink); }
+    .check-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .check-box {
+      width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0;
+      border: 1px solid var(--rule-strong); background: var(--surface);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.14s var(--ease);
+    }
+    .check-box svg { width: 10px; height: 10px; opacity: 0; color: var(--primary-on); }
+    .check-row.on { color: var(--ink); font-weight: 700; }
+    .check-row.on .check-box { background: var(--primary); border-color: var(--primary); }
+    .check-row.on .check-box svg { opacity: 1; }
+
+    /* Facet option rows */
+    .facet-list { display: flex; flex-direction: column; gap: 1px; }
+    .facet-opt {
+      width: calc(100% + 12px); margin: 0 -6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 5px 8px; border: 0; border-left: 2px solid transparent; border-radius: 0 5px 5px 0;
+      background: transparent; cursor: pointer; text-align: left;
+      font-size: 12.8px; line-height: 1.32; color: var(--ink-2);
+      transition: background-color 0.14s var(--ease), color 0.14s var(--ease), border-color 0.14s var(--ease);
+    }
+    .facet-opt:hover { background: var(--surface-hover); color: var(--ink); }
+    .facet-opt.on {
+      border-left-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--ink); font-weight: 700;
+    }
+    .facet-opt.zero { opacity: 0.44; }
+    .facet-opt-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .facet-opt-sym {
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3);
+      margin-left: 4px; font-weight: 400;
+    }
+    .facet-cnt {
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-3);
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
+    .facet-opt.on .facet-cnt { color: var(--primary); }
+
+    .rail-reset {
+      display: none; width: 100%; margin-top: 12px; height: 34px;
+      border: 1px solid var(--rule-strong); border-radius: 6px;
+      background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s var(--ease);
+    }
+    .rail-reset.show { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .rail-reset:hover { background: var(--surface-hover); color: var(--ink); }
+
+    /* Content Toolbar */
     .toolbar {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin: 14px 2px 10px; font-size: 13px; color: var(--ink-muted);
+      gap: 12px; flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
     }
-    .view-tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
-    .view-tabs button {
-      border: 0; background: transparent; color: var(--ink-muted); padding: 6px 12px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
-    }
-    .view-tabs button.active { background: var(--teal); color: #fff; }
-    [data-theme="dark"] .view-tabs button.active { color: #081516; }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mobile-filter-btn { display: none; }
+    .result-status { font-size: 13.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .result-status strong { color: var(--ink); font-weight: 700; }
 
-    /* Group section headers */
-    .group-head {
-      display: flex; align-items: baseline; justify-content: space-between;
-      margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--border);
+    .toolbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .seg-views {
+      display: inline-flex; align-items: center; gap: 2px;
+      border: 1px solid var(--rule); border-radius: 6px; padding: 2px;
+      background: var(--bg-subtle);
     }
-    .group-head h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
-    .group-head span { font-size: 12px; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 2px 9px; border-radius: 999px; }
+    .seg-views button {
+      border: 0; background: transparent; color: var(--ink-3);
+      padding: 4px 10px; border-radius: 4px; font-size: 12.5px; cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+    .seg-views button:hover { color: var(--ink); }
+    .seg-views button.active {
+      background: var(--surface); color: var(--ink); font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .sort-select {
+      height: 30px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 6px;
+      background: var(--surface); color: var(--ink-2); font-size: 12.5px; cursor: pointer;
+    }
 
-    /* Paper row (Timeline / Category compact mode) */
-    .paper-list { display: flex; flex-direction: column; gap: 6px; }
-    .paper-item {
-      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px;
-      padding: 11px 14px; transition: border-color 0.12s, box-shadow 0.12s;
+    /* Active filter strip */
+    .active-pills {
+      display: none; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 10px 0 2px;
     }
-    .paper-item:hover { border-color: var(--border); box-shadow: var(--shadow); }
-    .paper-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .paper-main { min-width: 0; flex: 1; }
-    .paper-title-line { font-size: 14.5px; line-height: 1.4; }
-    .paper-title-line .acronym { font-weight: 800; color: var(--ink); }
-    .paper-title-line .title-text { color: var(--ink); font-weight: 500; }
-    .paper-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; font-size: 12px; }
-    .tag {
-      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 5px;
-      font-size: 11.5px; font-weight: 600; border: 1px solid transparent;
+    .active-pills.show { display: flex; }
+    .active-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 4px;
+      border: 1px solid var(--rule-strong); background: var(--surface);
+      font-size: 12px; color: var(--ink-2); cursor: pointer;
+      transition: border-color 0.14s var(--ease), color 0.14s var(--ease);
     }
-    .tag-date { font-family: var(--mono); background: var(--surface-alt); color: var(--ink-muted); border-color: var(--border-soft); }
-    .tag-venue-pr { background: var(--green-soft); color: var(--green); }
-    .tag-venue-pre { background: var(--surface-alt); color: var(--ink-subtle); }
-    .tag-sub { background: var(--blue-soft); color: var(--brand); }
-    .tag-coup { background: var(--teal-soft); color: var(--teal); }
-    .tag-dom { background: var(--coral-soft); color: var(--coral); }
-    .tag-star { background: var(--amber-soft); color: var(--amber); }
-    .paper-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .paper-detail {
-      margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border);
-      font-size: 13px; color: var(--ink-muted); display: none;
+    .active-pill:hover { border-color: var(--accent); color: var(--ink); }
+    .active-pill span.k {
+      font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-3);
     }
-    .paper-item.open .paper-detail { display: block; }
-    .paper-authors { font-size: 12px; color: var(--ink-subtle); margin-top: 4px; }
-    .paper-pathways { font-size: 12px; color: var(--ink-subtle); margin-top: 3px; }
+    .active-pill svg { width: 11px; height: 11px; color: var(--ink-3); }
 
-    /* Table mode */
-    .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
-    th { background: var(--surface-alt); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink-muted); font-weight: 700; position: sticky; top: 0; }
-    tr:last-child td { border-bottom: 0; }
-    tr:hover td { background: color-mix(in srgb, var(--surface-alt) 55%, transparent); }
-
-    /* Analytics tab */
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-    .stat-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 20px; box-shadow: var(--shadow);
+    /* Group headings */
+    .group-section { margin-top: 28px; }
+    .group-section:first-child { margin-top: 14px; }
+    .group-header {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid var(--ink);
     }
-    .stat-card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--ink); }
-    .bar-row { display: grid; grid-template-columns: 165px 1fr 68px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12.5px; }
-    .bar-lbl { color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bar-track { height: 10px; border-radius: 6px; background: var(--surface-alt); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--brand), var(--teal)); }
-    .bar-fill.coral { background: linear-gradient(90deg, #c45a40, #e08268); }
-    .bar-fill.green { background: linear-gradient(90deg, #255f46, #3e9c74); }
-    .bar-num { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--ink); font-weight: 600; }
+    .group-header h2 {
+      margin: 0; font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+      letter-spacing: -0.015em; color: var(--ink);
+    }
+    .group-count {
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Clean Academic Bibliography Row (no boxes, no rainbow pills) */
+    .bib-row {
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.14s var(--ease);
+    }
+    .bib-row:hover { background: var(--surface-hover); }
+    .bib-row.kb-focus {
+      outline: 2px solid var(--primary); outline-offset: -2px;
+      background: var(--primary-soft);
+    }
+    .bib-summary {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr) auto;
+      gap: 14px;
+      padding: 13px 10px;
+      align-items: start;
+      cursor: pointer;
+    }
+    .bib-date {
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-3);
+      font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap;
+    }
+    .bib-main { min-width: 0; }
+    .bib-title {
+      font-size: 15px; line-height: 1.42; color: var(--ink);
+      overflow-wrap: break-word;
+      transition: color 0.14s var(--ease);
+    }
+    .bib-title .acronym { font-weight: 700; color: var(--ink); }
+    .bib-row:hover .bib-title { color: var(--primary); }
+    .bib-meta {
+      margin-top: 4px;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0;
+      font-size: 12.5px; color: var(--ink-3); line-height: 1.35;
+    }
+    .meta-seg { display: inline-flex; align-items: center; gap: 5px; }
+    .meta-seg + .meta-seg::before {
+      content: ""; display: inline-block; width: 1px; height: 10px;
+      background: var(--rule-strong); margin: 0 9px;
+    }
+    .venue-pr { color: var(--ink-2); font-weight: 700; }
+    .pr-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--verified);
+      display: inline-block; flex-shrink: 0;
+    }
+    .meta-cited {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.03em;
+      color: var(--primary);
+    }
+
+    .bib-actions {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding-top: 1px; flex-shrink: 0;
+    }
+    .act-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 28px; padding: 0 8px; border: 0; border-radius: 4px;
+      background: transparent; color: var(--ink-3);
+      font-family: var(--font-mono); font-size: 11px; cursor: pointer;
+      transition: color 0.14s var(--ease), background-color 0.14s var(--ease);
+    }
+    .act-link:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); text-decoration: none; }
+    .act-link svg { width: 13px; height: 13px; }
+    .chev { transition: transform 0.2s var(--ease); }
+    .bib-row.open .chev { transform: rotate(180deg); color: var(--primary); }
+
+    /* Expanded editorial disclosure */
+    .bib-detail {
+      display: none;
+      padding: 0 14px 16px 92px;
+    }
+    .bib-row.open .bib-detail { display: block; animation: fadeSlide 0.18s var(--ease); }
+    .bib-detail-inner {
+      border-left: 2px solid var(--primary);
+      padding: 2px 0 2px 16px;
+    }
+    .bib-tldr {
+      margin: 0 0 10px; font-size: 14px; line-height: 1.62; color: var(--ink-2);
+      max-width: 78ch;
+    }
+    .bib-kv {
+      display: grid; grid-template-columns: 104px minmax(0, 1fr);
+      gap: 4px 12px; font-size: 12.5px; color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+    .bib-kv dt {
+      font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-3); padding-top: 2px;
+    }
+    .bib-kv dd { margin: 0; color: var(--ink-2); }
+
+    .bibtex-box {
+      position: relative; margin-top: 8px;
+      background: var(--bg-subtle); border: 1px solid var(--rule); border-radius: 6px;
+      padding: 10px 84px 10px 12px; overflow-x: auto;
+    }
+    .bibtex-box pre {
+      margin: 0; font-family: var(--font-mono); font-size: 11.3px; line-height: 1.5;
+      color: var(--ink-2); white-space: pre;
+    }
+    .bibtex-copy-btn {
+      position: absolute; top: 8px; right: 8px;
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 26px; padding: 0 8px; border-radius: 4px;
+      border: 1px solid var(--rule-strong); background: var(--surface);
+      color: var(--ink-2); font-family: var(--font-mono); font-size: 10.5px; cursor: pointer;
+      transition: all 0.14s var(--ease);
+    }
+    .bibtex-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .bibtex-copy-btn svg { width: 12px; height: 12px; }
+
+    /* Booktabs Table View */
+    .booktabs-wrap { overflow-x: auto; margin-top: 14px; }
+    table.booktabs {
+      width: 100%; border-collapse: collapse; font-size: 13px;
+      border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+    }
+    table.booktabs th {
+      text-align: left; padding: 9px 10px; font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--ink-3); border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg); white-space: nowrap;
+    }
+    table.booktabs td {
+      padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-2);
+    }
+    table.booktabs tbody tr:last-child td { border-bottom: 0; }
+    table.booktabs tbody tr:hover td { background: var(--surface-hover); }
+    .td-mono { font-family: var(--font-mono); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .td-title { color: var(--ink); font-size: 13.5px; line-height: 1.4; }
+
+    /* Pagination / Show more */
+    .load-more-wrap { padding: 26px 0 8px; text-align: center; }
+    .load-more-btn {
+      height: 36px; padding: 0 20px; border: 1px solid var(--rule-strong); border-radius: 6px;
+      background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s var(--ease);
+    }
+    .load-more-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Analytics Pane (Tufte / Editorial panels) */
+    .pane { display: none; padding-top: 30px; }
+    .pane.active { display: block; animation: fadeSlide 0.2s var(--ease); }
+
+    .section-intro { max-width: 70ch; margin: 0 0 26px; color: var(--ink-2); font-size: 15px; }
+    .section-intro h2 {
+      margin: 0 0 6px; font-family: var(--font-serif); font-size: 27px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.015em;
+    }
+
+    .analytics-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 48px;
+    }
+    .chart-panel {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 14px;
+    }
+    .chart-panel.full { grid-column: 1 / -1; }
+    .chart-title-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      margin-bottom: 4px;
+    }
+    .chart-panel h3 {
+      margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--ink);
+    }
+    .chart-sub { font-size: 12.5px; color: var(--ink-3); margin: 0 0 16px; }
+    .chart-legend {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3);
+    }
+    .leg-swatch {
+      display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px;
+    }
+
+    .hbar {
+      display: grid; grid-template-columns: 168px minmax(0, 1fr) 86px;
+      align-items: center; gap: 12px; padding: 5px 0;
+      font-size: 13px;
+    }
+    .hbar-lbl { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hbar-track {
+      position: relative; height: 11px; background: var(--bar-track); border-radius: 2px; overflow: hidden;
+    }
+    .hbar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar-base); border-radius: 2px; }
+    .hbar-fill.deep { background: var(--bar-deep); }
+    .hbar-fill.accent { background: var(--accent); }
+    .hbar-fill.verified { background: var(--verified); }
+    .hbar-val {
+      text-align: right; font-family: var(--font-mono); font-size: 11.5px;
+      color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .hbar-val span { color: var(--ink-3); }
+    .chart-note {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
+      font-size: 12px; color: var(--ink-3); line-height: 1.5;
+    }
+
+    .prop-strip {
+      display: flex; height: 18px; border-radius: 3px; overflow: hidden;
+      margin: 6px 0 14px; gap: 2px;
+    }
+    .family-grid {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+    }
+    .family-tag {
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-2);
+      border: 1px solid var(--rule); background: var(--bg-subtle);
+      padding: 2px 8px; border-radius: 3px;
+    }
+
+    /* Taxonomy Pane */
+    .tax-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; margin-bottom: 34px; }
+    .tax-block { border-top: 1.5px solid var(--ink); padding-top: 12px; }
+    .tax-block h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 20px; font-weight: 600; }
+    .tax-block p { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+    .tax-block .excl { font-size: 13px; color: var(--ink-3); }
+    .chain-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+      margin: 22px 0 36px;
+    }
+    .chain-step {
+      border-top: 2px solid var(--primary); padding-top: 10px;
+    }
+    .chain-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .chain-name { font-family: var(--font-serif); font-size: 18px; font-weight: 600; margin: 3px 0 4px; color: var(--ink); }
+    .chain-stat { font-size: 12.5px; color: var(--ink-3); }
+
+    .figure-frame {
+      margin: 26px 0; padding: 18px;
+      background: #ffffff; border: 1px solid var(--rule-strong); border-radius: 8px;
+    }
+    [data-theme="dark"] .figure-frame { filter: brightness(0.94); }
+    .figure-frame img { display: block; width: 100%; height: auto; }
+    .figure-cap {
+      margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); font-style: italic;
+      font-family: var(--font-serif); font-size: 14.5px;
+    }
+
+    /* Shortcuts Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(17, 19, 21, 0.48); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 390px;
+      background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px;
+      padding: 20px 22px; box-shadow: var(--shadow-lg);
+    }
+    .modal-card h3 { margin: 0 0 12px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; }
+    .sc-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2);
+    }
+    .sc-row:last-of-type { border-bottom: 0; }
+    .keycap {
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink);
+      border: 1px solid var(--rule-strong); background: var(--bg-subtle);
+      padding: 2px 7px; border-radius: 4px;
+    }
 
     /* Toast */
     .toast {
-      position: fixed; bottom: 22px; right: 22px; z-index: 50;
-      background: var(--ink); color: var(--bg); padding: 9px 15px; border-radius: 8px;
-      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
-      transform: translateY(8px); transition: opacity 0.18s, transform 0.18s;
+      position: fixed; bottom: 24px; left: 50%; z-index: 70;
+      transform: translate(-50%, 12px);
+      background: var(--ink); color: var(--bg);
+      padding: 9px 16px; border-radius: 6px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.01em;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .empty { text-align: center; padding: 48px 20px; color: var(--ink-subtle); }
-    footer { margin-top: 38px; text-align: center; font-size: 12.5px; color: var(--ink-subtle); border-top: 1px solid var(--border-soft); padding-top: 18px; }
-    @media (max-width: 720px) {
-      .hero { padding: 18px; }
-      .hero h1 { font-size: 21px; }
-      .paper-top { flex-direction: column; }
-      .bar-row { grid-template-columns: 120px 1fr 56px; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .empty { padding: 64px 20px; text-align: center; color: var(--ink-3); font-size: 14.5px; }
+    .empty strong { color: var(--ink); }
+
+    footer {
+      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--ink-3);
+    }
+    footer code { font-family: var(--font-mono); font-size: 11.5px; }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-scrim {
+      display: none; position: fixed; inset: 0; z-index: 48;
+      background: rgba(17, 19, 21, 0.45);
+    }
+    .drawer-scrim.open { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+    @media (max-width: 980px) {
+      .editorial-head { grid-template-columns: 1fr; padding: 28px 0 22px; }
+      .workspace { grid-template-columns: 1fr; gap: 0; }
+      .mobile-filter-btn { display: inline-flex; }
+      .rail {
+        position: fixed; left: 0; top: 0; bottom: 0; z-index: 50;
+        width: min(310px, 86vw); max-height: 100vh;
+        background: var(--bg); border-right: 1px solid var(--rule-strong);
+        padding: 18px 20px 32px; box-shadow: var(--shadow-lg);
+        transform: translateX(-105%); transition: transform 0.24s var(--ease);
+      }
+      .rail.open { transform: translateX(0); }
+      .rail-mobile-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+        font-family: var(--font-serif); font-size: 19px; font-weight: 600;
+      }
+      .analytics-grid, .tax-grid { grid-template-columns: 1fr; }
+      .chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      html, body { overflow-x: clip; }
+      .container, .masthead-inner { padding-left: 14px; padding-right: 14px; }
+      .masthead-inner { gap: 4px; height: 52px; }
+      .wordmark { font-size: 15.5px; gap: 6px; }
+      .wordmark span.wordmark-full { display: none; }
+      .wordmark-sub, .hide-sm { display: none; }
+      .primary-nav { gap: 0; height: 52px; }
+      .nav-tab { padding: 0 9px; font-size: 12.5px; }
+      .nav-tab.active::after { left: 6px; right: 6px; }
+      .masthead-actions { gap: 2px; }
+      .icon-btn { padding: 0 7px; height: 32px; }
+      .editorial-head { padding: 22px 0 18px; gap: 18px; }
+      .editorial-head h1 { font-size: 1.9rem; }
+      .deck { font-size: 14px; }
+      .figures-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+      .fig-item { padding: 0 6px; text-align: left; }
+      .fig-item:first-child { padding-left: 0; }
+      .fig-num { font-size: 20px; }
+      .fig-lbl { font-size: 9px; letter-spacing: 0.04em; }
+      .toolbar { gap: 8px; }
+      .toolbar-right { width: 100%; justify-content: space-between; gap: 6px; }
+      .seg-views button { padding: 4px 7px; font-size: 11.5px; }
+      .sort-select { font-size: 11.5px; padding: 0 5px; }
+      .bib-summary { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 13px 2px; }
+      .bib-detail { padding: 0 4px 14px 4px; }
+      .bib-kv { grid-template-columns: 1fr; gap: 2px; }
+      .meta-seg + .meta-seg::before { margin: 0 6px; }
+      .hbar { grid-template-columns: 116px minmax(0, 1fr) 68px; gap: 8px; font-size: 12px; }
+      .chain-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>Awesome World Models for LLM Agents</span>
-      </div>
-      <div class="nav-actions">
-        <button class="btn active" id="tab-papers" type="button">Papers</button>
-        <button class="btn" id="tab-stats" type="button">Corpus Analytics</button>
-        <a class="btn" href="https://github.com/liyifo/Awesome-World-Models-for-LLM-Agents" target="_blank" rel="noopener">GitHub Repo</a>
-        <a class="btn" href="https://github.com/liyifo/Awesome-World-Models-for-LLM-Agents/issues/new?template=submit-paper.yml" target="_blank" rel="noopener">+ Submit Paper</a>
-        <button class="btn" id="theme-toggle" type="button" title="Toggle dark/light mode">Theme</button>
+  <a class="skip-link" href="#main-content">Skip to papers</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#top" onclick="event.preventDefault();switchTab('index');window.scrollTo({top:0})">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="16" height="3.2" rx="1" fill="var(--primary)" />
+          <rect x="2" y="8.4" width="16" height="3.2" rx="1" fill="var(--verified)" opacity="0.88" />
+          <rect x="2" y="13.8" width="16" height="3.2" rx="1" fill="var(--accent)" opacity="0.9" />
+        </svg>
+        <span class="wordmark-full">World Models</span>
+        <span class="wordmark-sub">LLM Agents</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary views">
+        <button class="nav-tab active" data-tab="index" type="button">Index</button>
+        <button class="nav-tab" data-tab="analytics" type="button">Analytics</button>
+        <button class="nav-tab" data-tab="taxonomy" type="button">Taxonomy</button>
+      </nav>
+
+      <div class="masthead-actions">
+        <a class="icon-btn" href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span class="hide-sm">GitHub</span>
+        </a>
+        <a class="icon-btn bordered hide-sm" href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/issues/new?template=submit-paper.yml" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Submit</span>
+        </a>
+        <button class="icon-btn hide-sm" id="btn-shortcuts" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.25a2.5 2.5 0 014.8.8c0 1.6-2.3 2-2.3 3.2"/><circle cx="12" cy="16.75" r=".6" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+
+  <main class="container" id="main-content">
+    <section class="editorial-head" id="top">
       <div>
-        <h1>World Models <span>for LLM Agents</span></h1>
-        <p>Interactive explorer for the continuously updated empirical corpus covering textual, programmatic, visual, 3D/physics, and latent world models consumed by LLM/VLM agents.</p>
+        <div class="overline">
+          <a href="https://github.com/Tongji-CAC-Lab" target="_blank" rel="noopener">Tongji CAC Lab</a>
+          <span class="overline-sep">/</span>
+          <span>Living Empirical Archive</span>
+          <span class="overline-sep">/</span>
+          <span class="overline-date">Cutoff <span id="hdr-cutoff">2026-12-05</span></span>
+        </div>
+        <h1>World Models <em>for</em> LLM-Based Agents</h1>
+        <p class="deck">
+          A structured, continuously updated bibliography organizing empirical research along three orthogonal mechanism axes: representational substrates, world-model coupling, and agent consumption.
+        </p>
       </div>
-      <div class="kpi-row" id="kpi-row">
-        <div class="kpi"><div class="kpi-val" id="kpi-total">433</div><div class="kpi-lbl">Papers</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-pr">103</div><div class="kpi-lbl">Peer-Rev.</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-nt">75</div><div class="kpi-lbl">Non-Text</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-tr">46.9%</div><div class="kpi-lbl">Trained WM</div></div>
+      <div class="figures-strip" aria-label="Corpus summary">
+        <div class="fig-item">
+          <div class="fig-num" id="kpi-total">433</div>
+          <div class="fig-lbl">Papers</div>
+        </div>
+        <div class="fig-item">
+          <div class="fig-num" id="kpi-pr">103</div>
+          <div class="fig-lbl">Peer-Rev.</div>
+        </div>
+        <div class="fig-item">
+          <div class="fig-num" id="kpi-nt">75</div>
+          <div class="fig-lbl">Non-Text</div>
+        </div>
+        <div class="fig-item">
+          <div class="fig-num" id="kpi-tr">46.9%</div>
+          <div class="fig-lbl">Trained</div>
+        </div>
       </div>
     </section>
 
-    <div id="papers-pane">
-      <section class="controls">
-        <div class="search-row">
-          <div class="search-box">
-            <input id="q" type="search" placeholder="Search titles, acronyms, authors, venues, summaries, or arXiv IDs..." autocomplete="off" />
-            <span class="kbd-hint">/</span>
+    <!-- TAB 1: INDEX -->
+    <section class="pane active" id="pane-index" style="padding-top:0;">
+      <div class="workspace">
+        <aside class="rail" id="filter-rail" aria-label="Filter papers">
+          <div class="rail-mobile-head">
+            <span>Filters</span>
+            <button class="icon-btn" id="btn-close-rail" type="button" aria-label="Close filters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
           </div>
-          <select id="sort-by" aria-label="Sort papers">
-            <option value="newest">Sort: Newest (YYYY.MM)</option>
-            <option value="oldest">Sort: Oldest first</option>
-            <option value="title">Sort: Title A–Z</option>
-          </select>
-          <button class="btn" id="reset-btn" type="button">Reset</button>
-        </div>
 
-        <div class="select-grid">
-          <select id="f-sub" aria-label="Filter by Axis I Substrate"><option value="">All Substrates (Axis I)</option></select>
-          <select id="f-coup" aria-label="Filter by Axis II Coupling"><option value="">All Couplings (Axis II)</option></select>
-          <select id="f-cons" aria-label="Filter by Axis III Consumption"><option value="">All Consumption Roles (Axis III)</option></select>
-          <select id="f-dom" aria-label="Filter by Domain"><option value="">All Domains</option></select>
-        </div>
-
-        <div class="chip-row" id="chip-row">
-          <span class="chip-group-lbl">Year</span>
-          <button class="chip on" data-year="" type="button">All</button>
-          <button class="chip" data-year="2026" type="button">2026</button>
-          <button class="chip" data-year="2025" type="button">2025</button>
-          <button class="chip" data-year="2024" type="button">2024</button>
-          <button class="chip" data-year="2023" type="button">2023</button>
-          <span class="divider"></span>
-          <span class="chip-group-lbl">Quick</span>
-          <button class="chip" id="toggle-pr" type="button">Peer-Reviewed</button>
-          <button class="chip" id="toggle-nontext" type="button">Non-Text</button>
-          <button class="chip" id="toggle-eval" type="button">Eval / Probes</button>
-          <button class="chip" id="toggle-expand" type="button">Expand All TLDRs</button>
-        </div>
-      </section>
-
-      <div class="toolbar">
-        <div id="result-count">Loading corpus...</div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" id="copy-link-btn" type="button">Copy Filter Link</button>
-          <div class="view-tabs" role="tablist">
-            <button class="active" data-view="timeline" type="button">By Date</button>
-            <button data-view="substrate" type="button">By Substrate</button>
-            <button data-view="domain" type="button">By Domain</button>
-            <button data-view="table" type="button">Table</button>
+          <div class="search-wrap" id="search-wrap">
+            <label for="q" class="sr-only">Search papers</label>
+            <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="search-input" id="q" type="text" placeholder="Search title, author, venue..." autocomplete="off" spellcheck="false" />
+            <span class="search-kbd" aria-hidden="true">/</span>
+            <button class="search-clear" id="btn-clear-q" type="button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
           </div>
+
+          <div class="facet-group">
+            <div class="facet-head">
+              <h2 class="facet-title">Release Year</h2>
+              <button class="facet-clear" data-clear="year" type="button">Clear</button>
+            </div>
+            <div class="year-row" id="year-row">
+              <button class="year-btn on" data-year="" type="button">All</button>
+              <button class="year-btn" data-year="2026" type="button">2026</button>
+              <button class="year-btn" data-year="2025" type="button">2025</button>
+              <button class="year-btn" data-year="2024" type="button">2024</button>
+              <button class="year-btn" data-year="2023" type="button">2023</button>
+            </div>
+          </div>
+
+          <div class="facet-group">
+            <div class="facet-head"><h2 class="facet-title">Scope &amp; Track</h2></div>
+            <button class="check-row" id="chk-pr" type="button">
+              <span class="check-left">
+                <span class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3"/></svg></span>
+                <span>Peer-reviewed</span>
+              </span>
+              <span class="facet-cnt" id="cnt-pr">0</span>
+            </button>
+            <button class="check-row" id="chk-nt" type="button">
+              <span class="check-left">
+                <span class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3"/></svg></span>
+                <span>Non-text substrates</span>
+              </span>
+              <span class="facet-cnt" id="cnt-nt">0</span>
+            </button>
+            <button class="check-row" id="chk-eval" type="button">
+              <span class="check-left">
+                <span class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3"/></svg></span>
+                <span>Evaluation studies</span>
+              </span>
+              <span class="facet-cnt" id="cnt-eval">0</span>
+            </button>
+            <button class="check-row" id="chk-cited" type="button">
+              <span class="check-left">
+                <span class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3"/></svg></span>
+                <span>Cited in survey</span>
+              </span>
+              <span class="facet-cnt" id="cnt-cited">0</span>
+            </button>
+          </div>
+
+          <div class="facet-group">
+            <div class="facet-head">
+              <h2 class="facet-title">Axis I: Substrate</h2>
+              <button class="facet-clear" data-clear="sub" type="button">Clear</button>
+            </div>
+            <div class="facet-list" id="facet-sub"></div>
+          </div>
+
+          <div class="facet-group">
+            <div class="facet-head">
+              <h2 class="facet-title">Axis II: Coupling</h2>
+              <button class="facet-clear" data-clear="coup" type="button">Clear</button>
+            </div>
+            <div class="facet-list" id="facet-coup"></div>
+          </div>
+
+          <div class="facet-group">
+            <div class="facet-head">
+              <h2 class="facet-title">Axis III: Consumption</h2>
+              <button class="facet-clear" data-clear="cons" type="button">Clear</button>
+            </div>
+            <div class="facet-list" id="facet-cons"></div>
+          </div>
+
+          <div class="facet-group">
+            <div class="facet-head">
+              <h2 class="facet-title">Domain</h2>
+              <button class="facet-clear" data-clear="dom" type="button">Clear</button>
+            </div>
+            <div class="facet-list" id="facet-dom"></div>
+          </div>
+
+          <button class="rail-reset" id="btn-reset-all" type="button">Reset all filters</button>
+        </aside>
+
+        <div>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <button class="icon-btn bordered mobile-filter-btn" id="btn-open-rail" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <span id="mobile-filter-lbl">Filters</span>
+              </button>
+              <div class="result-status" id="result-status" aria-live="polite">Loading index...</div>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="seg-views" role="tablist" aria-label="Grouping view">
+                <button class="active" data-view="timeline" type="button">Date</button>
+                <button data-view="substrate" type="button">Substrate</button>
+                <button data-view="domain" type="button">Domain</button>
+                <button data-view="table" type="button">Table</button>
+              </div>
+              <label for="sort-by" class="sr-only">Sort order</label>
+              <select class="sort-select" id="sort-by">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title">Title A–Z</option>
+              </select>
+              <button class="icon-btn" id="btn-expand-all" type="button" title="Toggle all summaries">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
+                <span class="hide-sm" id="lbl-expand">Summaries</span>
+              </button>
+              <button class="icon-btn" id="btn-share" type="button" aria-label="Copy shareable filter link" title="Copy filter link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="active-pills" id="active-pills"></div>
+          <div id="results"><div class="empty">Loading verified paper corpus...</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANALYTICS -->
+    <section class="pane" id="pane-analytics">
+      <div class="section-intro">
+        <h2>Corpus Analytics &amp; Evidence Audit</h2>
+        <p>Quantitative breakdown of the core empirical corpus computed directly from <code>data/papers.json</code> and the 145-configuration transferability audit in <code>data/transfer_audit_145.json</code>.</p>
+      </div>
+      <div class="analytics-grid" id="analytics-grid"></div>
+    </section>
+
+    <!-- TAB 3: TAXONOMY -->
+    <section class="pane" id="pane-taxonomy">
+      <div class="section-intro">
+        <h2>Three-Axis Analytical Framework</h2>
+        <p>Interactive environments are formalized as a POMDP with generalized world-model operator <code>y_t = M_φ(h_t, a_{t:t+H-1})</code>. Every paper satisfies two joint inclusion criteria and is coded orthogonally across representation, parameter binding, and agent consumption.</p>
+      </div>
+
+      <div class="tax-grid">
+        <div class="tax-block">
+          <h3>Criterion 1: Substantive LLM/VLM Host</h3>
+          <p>An LLM or VLM policy <code>π_θ</code> performs state interpretation, planning, action selection, or policy learning inside the interaction loop.</p>
+          <p class="excl"><strong>Excluded:</strong> Non-LLM classical RL controllers (MuJoCo/Atari MBRL) and host-less video or 3D world generators without an agent consumer loop.</p>
+        </div>
+        <div class="tax-block">
+          <h3>Criterion 2: Actionable World Modeling</h3>
+          <p>A runtime module or predictive training objective maintains latent state (<code>H = 0</code>), action-conditioned forward transitions (<code>H &ge; 1</code>), adaptive actors, or executable laws.</p>
+          <p class="excl"><strong>Excluded:</strong> Static RAG or episodic memory lacking transition graphs or forecast retrieval, standard VLAs without predictive objectives, and non-empirical drafts.</p>
         </div>
       </div>
 
-      <div id="results"><div class="empty">Loading verified paper database...</div></div>
-    </div>
+      <h3 style="font-family:var(--font-serif);font-size:21px;font-weight:600;margin:0 0 4px;">Four-Stage Causal Attribution Chain</h3>
+      <p style="font-size:13.5px;color:var(--ink-3);margin:0;">Open-loop predictive accuracy frequently decouples from downstream decision utility (the fidelity–utility paradox).</p>
+      <div class="chain-row">
+        <div class="chain-step">
+          <div class="chain-num">Stage 01</div>
+          <div class="chain-name">Intrinsic Fidelity</div>
+          <div class="chain-stat">265 / 433 studies (61.2%) report single-step or rollout prediction metrics.</div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">Stage 02</div>
+          <div class="chain-name">Consumer Utilization</div>
+          <div class="chain-stat">Targeted interventional audits probing the report–action gap.</div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">Stage 03</div>
+          <div class="chain-name">Matched Utility</div>
+          <div class="chain-stat">388 / 433 (89.6%) report task utility; 107 (24.7%) include an oracle bound.</div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">Stage 04</div>
+          <div class="chain-name">Dynamics Transfer</div>
+          <div class="chain-stat">284 / 433 (65.6%) run OOD splits; 0 / 145 configs certified cross-engine.</div>
+        </div>
+      </div>
 
-    <div id="stats-pane" style="display:none;">
-      <div class="stats-grid" id="stats-grid"></div>
-    </div>
+      <figure class="figure-frame">
+        <img id="fig-overview" alt="Three-axis conceptual framework transitioning reactive LLM loops to world-model-augmented agents" loading="lazy" />
+        <figcaption class="figure-cap">Figure 1. Conceptual framework transitioning reactive LLM/VLM loops to world-model-augmented agents along Substrates (Axis I), Coupling (Axis II), and Consumption (Axis III).</figcaption>
+      </figure>
+
+      <figure class="figure-frame">
+        <img id="fig-taxonomy" alt="Multi-label three-axis taxonomy and cross-axis routing architecture" loading="lazy" />
+        <figcaption class="figure-cap">Figure 2. Multi-label three-axis taxonomy, cross-axis routing traces of representative systems, and separated evaluation and domain audits.</figcaption>
+      </figure>
+    </section>
 
     <footer>
-      Data loaded directly from <code>data/papers.json</code> &amp; <code>data/transfer_audit_145.json</code> | Cutoff <span id="cutoff-lbl">2026-12-05</span> | Companion survey preprint forthcoming | MIT License
+      <div>
+        Source: <a href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/blob/main/data/papers.json" target="_blank" rel="noopener"><code>data/papers.json</code></a>
+        &amp; <a href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/blob/main/data/transfer_audit_145.json" target="_blank" rel="noopener"><code>transfer_audit_145.json</code></a>
+      </div>
+      <div>Companion survey preprint forthcoming | MIT License</div>
     </footer>
   </main>
 
-  <div class="toast" id="toast">Copied!</div>
+  <div class="modal-backdrop" id="sc-modal" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h3 id="sc-title" style="margin:0;">Keyboard Shortcuts</h3>
+        <button class="icon-btn" id="btn-close-sc" type="button" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sc-row"><span>Focus search input</span><span class="keycap">/</span></div>
+      <div class="sc-row"><span>Next / previous paper</span><span><span class="keycap">j</span> <span class="keycap">k</span></span></div>
+      <div class="sc-row"><span>Toggle focused summary</span><span class="keycap">Enter</span></div>
+      <div class="sc-row"><span>Copy focused BibTeX</span><span class="keycap">c</span></div>
+      <div class="sc-row"><span>Clear search / close panel</span><span class="keycap">Esc</span></div>
+      <div class="sc-row"><span>Toggle shortcuts dialog</span><span class="keycap">?</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const RAW_BASE = "https://raw.githubusercontent.com/liyifo/Awesome-World-Models-for-LLM-Agents/main/data/";
+    const REPO = "Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents";
+    const RAW_ROOT = `https://raw.githubusercontent.com/${REPO}/main/`;
     const NON_TEXT = new Set(["Pixel / Video Rollouts", "3D / Active-View / Physics", "Latent & Visual Features"]);
+
+    const SUB_ORDER = [
+      "Natural Language & DOM Observations",
+      "Structured Text & Schemas",
+      "State Deltas",
+      "Symbolic Graphs",
+      "Explicit Belief Carriers",
+      "Executable Code & PDDL",
+      "Pixel / Video Rollouts",
+      "3D / Active-View / Physics",
+      "Latent & Visual Features",
+      "Prompt-Only Implicit Probes",
+    ];
     const SUB_SHORT = {
-      "Natural Language & DOM Observations": "NL / DOM",
-      "Structured Text & Schemas": "Struct. Text",
-      "State Deltas": "State Delta",
-      "Symbolic Graphs": "Symbolic Graph",
-      "Explicit Belief Carriers": "Belief (H=0)",
-      "Executable Code & PDDL": "Code / PDDL",
+      "Natural Language & DOM Observations": "NL & DOM",
+      "Structured Text & Schemas": "Structured Schemas",
+      "State Deltas": "State Deltas",
+      "Symbolic Graphs": "Symbolic Graphs",
+      "Explicit Belief Carriers": "Explicit Beliefs (H=0)",
+      "Executable Code & PDDL": "Code & PDDL",
       "Pixel / Video Rollouts": "Pixel / Video",
       "3D / Active-View / Physics": "3D / Physics",
-      "Latent & Visual Features": "Latent",
-      "Prompt-Only Implicit Probes": "Implicit Probe",
+      "Latent & Visual Features": "Latent Features",
+      "Prompt-Only Implicit Probes": "Implicit Probes",
     };
-    const COUP_SHORT = {
-      "Decoupled External Engine": "External",
-      "Shared-Backbone Loop": "Shared Loop",
-      "Deployment-Free Internalized": "Internalized",
-      "Hybrid / Co-Evolution": "Co-Evolution",
-    };
-    const DOM_SHORT = {
-      "Web / GUI / OS": "Web / GUI",
-      "Code / SWE / Tools": "Code / Tools",
-      "Games & Long-Horizon Planning": "Games / Plan.",
-      "Embodied Robotics & VLN": "Embodied / VLN",
-      "Autonomous Driving": "Driving",
-      "Social & User Simulation": "Social / User",
-      "Scientific & Clinical": "Sci. / Clinical",
-      "General Benchmarks & Cross-Domain": "Benchmarks",
+    const SUB_TRAINED = {
+      "Natural Language & DOM Observations": 43,
+      "Structured Text & Schemas": 39,
+      "State Deltas": 26,
+      "Symbolic Graphs": 11,
+      "Explicit Belief Carriers": 19,
+      "Executable Code & PDDL": 16,
+      "Pixel / Video Rollouts": 16,
+      "3D / Active-View / Physics": 5,
+      "Latent & Visual Features": 28,
+      "Prompt-Only Implicit Probes": 0,
     };
 
+    const COUP_ORDER = [
+      ["Decoupled External Engine", "External", "φ∩θ=∅"],
+      ["Shared-Backbone Loop", "Shared Loop", "φ=θ"],
+      ["Deployment-Free Internalized", "Internalized", "φ→θ"],
+      ["Hybrid / Co-Evolution", "Co-Evolution", "φ↔θ"],
+    ];
+    const COUP_SHORT = Object.fromEntries(COUP_ORDER.map(([k, s]) => [k, s]));
+
+    const CONS_ORDER = [
+      ["Epistemic Grounding & Retrieval", "Epistemic Grounding"],
+      ["Deliberative Foresight & Search", "Deliberative Foresight"],
+      ["Safety Guardrails & Recovery", "Safety & Recovery"],
+      ["Training, Surrogate RL & Co-Evolution", "Training / Surrogate RL"],
+      ["Evaluation, Benchmarks & Probes", "Evaluation & Probes"],
+    ];
+
+    const DOM_ORDER = [
+      "Web / GUI / OS",
+      "Code / SWE / Tools",
+      "Games & Long-Horizon Planning",
+      "Embodied Robotics & VLN",
+      "Autonomous Driving",
+      "Social & User Simulation",
+      "Scientific & Clinical",
+      "General Benchmarks & Cross-Domain",
+    ];
+    const DOM_SHORT = {
+      "Web / GUI / OS": "Web / GUI / OS",
+      "Code / SWE / Tools": "Code / SWE / Tools",
+      "Games & Long-Horizon Planning": "Games & Planning",
+      "Embodied Robotics & VLN": "Embodied & VLN",
+      "Autonomous Driving": "Auton. Driving",
+      "Social & User Simulation": "Social & User",
+      "Scientific & Clinical": "Sci. & Clinical",
+      "General Benchmarks & Cross-Domain": "Cross-Domain",
+    };
+    const DOM_TRAINED = {
+      "Web / GUI / OS": 30,
+      "Code / SWE / Tools": 20,
+      "Games & Long-Horizon Planning": 33,
+      "Embodied Robotics & VLN": 44,
+      "Autonomous Driving": 5,
+      "Social & User Simulation": 23,
+      "Scientific & Clinical": 7,
+      "General Benchmarks & Cross-Domain": 41,
+    };
+
+    const ROLE_LABELS = {
+      intrinsic_probe: "Intrinsic Probe",
+      closed_loop_utility: "Closed-Loop Utility",
+      wm_as_testbed: "WM-as-Testbed",
+      security_failure_audit: "Safety / Failure Audit",
+      none: "Method System",
+    };
+
+    const PAGE_SIZE = 120;
     const state = {
       papers: [],
+      byId: new Map(),
       meta: {},
       transfer: null,
       q: "",
@@ -373,32 +1204,45 @@
       cons: "",
       dom: "",
       pr: false,
-      nontext: false,
+      nt: false,
       evalOnly: false,
+      cited: false,
       expandAll: false,
       sort: "newest",
       view: "timeline",
+      tab: "index",
+      limit: PAGE_SIZE,
+      kbIdx: -1,
     };
 
-    async function fetchWithFallback(filename) {
-      const urls = [`./data/${filename}`, `../data/${filename}`, `${RAW_BASE}${filename}`];
+    const SVG_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
+    const SVG_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+    const SVG_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const SVG_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+    async function fetchJson(rel) {
+      const urls = [`./${rel}`, `../${rel}`, `${RAW_ROOT}${rel}`];
       for (const u of urls) {
         try {
           const r = await fetch(u);
           if (r.ok) return await r.json();
         } catch (_) {}
       }
-      throw new Error(`Could not load ${filename}`);
+      throw new Error(`Unable to load ${rel}`);
+    }
+
+    function setImgWithFallback(imgEl, rel) {
+      const urls = [`../${rel}`, `${RAW_ROOT}${rel}`];
+      let i = 0;
+      imgEl.onerror = () => { if (++i < urls.length) imgEl.src = urls[i]; };
+      imgEl.src = urls[0];
     }
 
     function dateKey(p) {
       const y = Number(p.year) || 0;
-      const arx = (p.arxiv_id || "").trim();
-      const m = arx.match(/^(\d{2})(\d{2})\.(\d+)/);
+      const m = (p.arxiv_id || "").trim().match(/^(\d{2})(\d{2})\.(\d+)/);
       if (m) {
-        const ay = 2000 + Number(m[1]);
-        const am = Number(m[2]);
-        const seq = Number(m[3]);
+        const ay = 2000 + Number(m[1]), am = Number(m[2]), seq = Number(m[3]);
         if (ay === y && am >= 1 && am <= 12) return [y, am, seq];
       }
       const dm = (p.doi || "").match(/(\d{4})\.(\d{2})\.(\d{2})/);
@@ -411,47 +1255,69 @@
       return m > 0 ? `${y}.${String(m).padStart(2, "0")}` : `${y}`;
     }
 
+    function fmtVenue(v) {
+      return String(v || "").replace(/^arXiv\s+\d{4}$/, "arXiv").replace(/^Proc\.\s+/, "").replace(/^Findings of\s+/, "Findings ");
+    }
+
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
     function makeBibtex(p) {
-      const firstAuth = ((p.authors && p.authors[0]) || "author").split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, "") || "paper";
+      const first = ((p.authors && p.authors[0]) || "author").split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, "") || "paper";
       const slug = (p.short_name || p.title.split(/\s+/)[0] || "wm").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 14);
-      const key = `${firstAuth}${p.year}${slug}`;
+      const key = `${first}${p.year}${slug}`;
       const authors = (p.authors || []).join(" and ");
       if (p.pub_track === "preprint" && p.arxiv_id) {
         return `@misc{${key},\n  title         = {${p.title}},\n  author        = {${authors}},\n  year          = {${p.year}},\n  eprint        = {${p.arxiv_id}},\n  archivePrefix = {arXiv},\n  url           = {${p.url}}\n}`;
       }
-      const isJournal = /TMLR|Nature|CSUR|IJRR|TOIS|TPAMI|Science/i.test(p.venue || "");
-      const typ = isJournal ? "article" : "inproceedings";
-      const field = isJournal ? "journal" : "booktitle";
-      return `@${typ}{${key},\n  title     = {${p.title}},\n  author    = {${authors}},\n  ${field} = {${p.venue}},\n  year      = {${p.year}},\n  url       = {${p.url}}\n}`;
+      const isJ = /TMLR|Nature|CSUR|IJRR|TOIS|TPAMI|Science|Nat\.\s*Commun/i.test(p.venue || "");
+      return `@${isJ ? "article" : "inproceedings"}{${key},\n  title     = {${p.title}},\n  author    = {${authors}},\n  ${isJ ? "journal" : "booktitle"} = {${p.venue}},\n  year      = {${p.year}},\n  url       = {${p.url}}\n}`;
     }
 
-    function showToast(msg) {
+    function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove("show"), 1800);
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
     function copyText(txt, label) {
-      navigator.clipboard.writeText(txt).then(() => showToast(label)).catch(() => showToast("Copy failed"));
+      navigator.clipboard.writeText(txt).then(() => toast(label)).catch(() => toast("Clipboard copy failed"));
+    }
+
+    function matches(p, omit = "") {
+      if (omit !== "year" && state.year && String(p.year) !== state.year) return false;
+      if (omit !== "sub" && state.sub && p.axis1_substrate !== state.sub) return false;
+      if (omit !== "coup" && state.coup && p.axis2_coupling !== state.coup) return false;
+      if (omit !== "cons" && state.cons && !(p.axis3_consumption || []).includes(state.cons)) return false;
+      if (omit !== "dom" && state.dom && p.domain !== state.dom) return false;
+      if (omit !== "pr" && state.pr && p.pub_track !== "peer_reviewed") return false;
+      if (omit !== "nt" && state.nt && !NON_TEXT.has(p.axis1_substrate)) return false;
+      if (omit !== "eval" && state.evalOnly && p.scope_group !== "evaluation_study") return false;
+      if (omit !== "cited" && state.cited && !p.cited_in_survey) return false;
+      if (state._terms.length && !state._terms.every(t => p._hay.includes(t))) return false;
+      return true;
+    }
+
+    function activeFilterCount() {
+      return [state.q.trim(), state.year, state.sub, state.coup, state.cons, state.dom, state.pr, state.nt, state.evalOnly, state.cited].filter(Boolean).length;
     }
 
     function syncUrl() {
       const sp = new URLSearchParams();
-      if (state.q) sp.set("q", state.q);
+      if (state.tab !== "index") sp.set("tab", state.tab);
+      if (state.q.trim()) sp.set("q", state.q.trim());
       if (state.year) sp.set("year", state.year);
       if (state.sub) sp.set("sub", state.sub);
       if (state.coup) sp.set("coup", state.coup);
       if (state.cons) sp.set("cons", state.cons);
       if (state.dom) sp.set("dom", state.dom);
       if (state.pr) sp.set("pr", "1");
-      if (state.nontext) sp.set("nontext", "1");
+      if (state.nt) sp.set("nt", "1");
       if (state.evalOnly) sp.set("eval", "1");
+      if (state.cited) sp.set("cited", "1");
       if (state.sort !== "newest") sp.set("sort", state.sort);
       if (state.view !== "timeline") sp.set("view", state.view);
       const qs = sp.toString();
@@ -460,6 +1326,7 @@
 
     function loadUrl() {
       const sp = new URLSearchParams(location.search);
+      state.tab = sp.get("tab") || "index";
       state.q = sp.get("q") || "";
       state.year = sp.get("year") || "";
       state.sub = sp.get("sub") || "";
@@ -467,125 +1334,222 @@
       state.cons = sp.get("cons") || "";
       state.dom = sp.get("dom") || "";
       state.pr = sp.get("pr") === "1";
-      state.nontext = sp.get("nontext") === "1";
+      state.nt = sp.get("nt") === "1" || sp.get("nontext") === "1";
       state.evalOnly = sp.get("eval") === "1";
+      state.cited = sp.get("cited") === "1";
       state.sort = sp.get("sort") || "newest";
       state.view = sp.get("view") || "timeline";
     }
 
-    function filterAndSort() {
-      const terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let out = state.papers.filter(p => {
-        if (state.year && String(p.year) !== state.year) return false;
-        if (state.sub && p.axis1_substrate !== state.sub) return false;
-        if (state.coup && p.axis2_coupling !== state.coup) return false;
-        if (state.cons && !(p.axis3_consumption || []).includes(state.cons)) return false;
-        if (state.dom && p.domain !== state.dom) return false;
-        if (state.pr && p.pub_track !== "peer_reviewed") return false;
-        if (state.nontext && !NON_TEXT.has(p.axis1_substrate)) return false;
-        if (state.evalOnly && p.scope_group !== "evaluation_study") return false;
-        if (terms.length && !terms.every(t => p._hay.includes(t))) return false;
-        return true;
-      });
-      const cmpDateDesc = (a, b) => (b._dk[0] - a._dk[0]) || (b._dk[1] - a._dk[1]) || (b._dk[2] - a._dk[2]);
-      if (state.sort === "newest") out.sort((a, b) => cmpDateDesc(a, b) || a.title.localeCompare(b.title));
-      else if (state.sort === "oldest") out.sort((a, b) => -cmpDateDesc(a, b) || a.title.localeCompare(b.title));
-      else if (state.sort === "title") out.sort((a, b) => a.title.localeCompare(b.title));
-      return out;
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === `pane-${tab}`));
+      syncUrl();
+    }
+    window.switchTab = switchTab;
+
+    function renderFacets() {
+      // Dynamic N-1 counts so users see how many matches each facet yields
+      const cntPr = state.papers.filter(p => matches(p, "pr") && p.pub_track === "peer_reviewed").length;
+      const cntNt = state.papers.filter(p => matches(p, "nt") && NON_TEXT.has(p.axis1_substrate)).length;
+      const cntEv = state.papers.filter(p => matches(p, "eval") && p.scope_group === "evaluation_study").length;
+      const cntCi = state.papers.filter(p => matches(p, "cited") && p.cited_in_survey).length;
+      document.getElementById("cnt-pr").textContent = cntPr;
+      document.getElementById("cnt-nt").textContent = cntNt;
+      document.getElementById("cnt-eval").textContent = cntEv;
+      document.getElementById("cnt-cited").textContent = cntCi;
+
+      document.getElementById("chk-pr").classList.toggle("on", state.pr);
+      document.getElementById("chk-nt").classList.toggle("on", state.nt);
+      document.getElementById("chk-eval").classList.toggle("on", state.evalOnly);
+      document.getElementById("chk-cited").classList.toggle("on", state.cited);
+
+      document.querySelectorAll(".year-btn").forEach(b => b.classList.toggle("on", b.dataset.year === state.year));
+      document.querySelector('[data-clear="year"]').classList.toggle("show", Boolean(state.year));
+      document.querySelector('[data-clear="sub"]').classList.toggle("show", Boolean(state.sub));
+      document.querySelector('[data-clear="coup"]').classList.toggle("show", Boolean(state.coup));
+      document.querySelector('[data-clear="cons"]').classList.toggle("show", Boolean(state.cons));
+      document.querySelector('[data-clear="dom"]').classList.toggle("show", Boolean(state.dom));
+
+      const subMap = new Map();
+      for (const p of state.papers) if (matches(p, "sub")) subMap.set(p.axis1_substrate, (subMap.get(p.axis1_substrate) || 0) + 1);
+      document.getElementById("facet-sub").innerHTML = SUB_ORDER.map(k => {
+        const c = subMap.get(k) || 0;
+        const on = state.sub === k;
+        return `<button class="facet-opt${on ? " on" : ""}${!c && !on ? " zero" : ""}" data-fk="sub" data-fv="${esc(k)}" type="button" title="${esc(k)}"><span class="facet-opt-lbl">${esc(SUB_SHORT[k] || k)}</span><span class="facet-cnt">${c}</span></button>`;
+      }).join("");
+
+      const coupMap = new Map();
+      for (const p of state.papers) if (matches(p, "coup")) coupMap.set(p.axis2_coupling, (coupMap.get(p.axis2_coupling) || 0) + 1);
+      document.getElementById("facet-coup").innerHTML = COUP_ORDER.map(([k, lbl, sym]) => {
+        const c = coupMap.get(k) || 0;
+        const on = state.coup === k;
+        return `<button class="facet-opt${on ? " on" : ""}${!c && !on ? " zero" : ""}" data-fk="coup" data-fv="${esc(k)}" type="button"><span class="facet-opt-lbl">${esc(lbl)}<span class="facet-opt-sym">${esc(sym)}</span></span><span class="facet-cnt">${c}</span></button>`;
+      }).join("");
+
+      const consMap = new Map();
+      for (const p of state.papers) if (matches(p, "cons")) for (const x of (p.axis3_consumption || [])) consMap.set(x, (consMap.get(x) || 0) + 1);
+      document.getElementById("facet-cons").innerHTML = CONS_ORDER.map(([k, lbl]) => {
+        const c = consMap.get(k) || 0;
+        const on = state.cons === k;
+        return `<button class="facet-opt${on ? " on" : ""}${!c && !on ? " zero" : ""}" data-fk="cons" data-fv="${esc(k)}" type="button"><span class="facet-opt-lbl">${esc(lbl)}</span><span class="facet-cnt">${c}</span></button>`;
+      }).join("");
+
+      const domMap = new Map();
+      for (const p of state.papers) if (matches(p, "dom")) domMap.set(p.domain, (domMap.get(p.domain) || 0) + 1);
+      document.getElementById("facet-dom").innerHTML = DOM_ORDER.map(k => {
+        const c = domMap.get(k) || 0;
+        const on = state.dom === k;
+        return `<button class="facet-opt${on ? " on" : ""}${!c && !on ? " zero" : ""}" data-fk="dom" data-fv="${esc(k)}" type="button"><span class="facet-opt-lbl">${esc(DOM_SHORT[k] || k)}</span><span class="facet-cnt">${c}</span></button>`;
+      }).join("");
+
+      const nAct = activeFilterCount();
+      document.getElementById("btn-reset-all").classList.toggle("show", nAct > 0);
+      document.getElementById("mobile-filter-lbl").textContent = nAct ? `Filters (${nAct})` : "Filters";
     }
 
-    function titleHtml(p) {
+    function renderActivePills() {
+      const pills = [];
+      if (state.q.trim()) pills.push(["Query", `"${state.q.trim()}"`, "q"]);
+      if (state.year) pills.push(["Year", state.year, "year"]);
+      if (state.pr) pills.push(["Track", "Peer-reviewed", "pr"]);
+      if (state.nt) pills.push(["Modality", "Non-text", "nt"]);
+      if (state.evalOnly) pills.push(["Scope", "Evaluation", "evalOnly"]);
+      if (state.cited) pills.push(["Survey", "Cited", "cited"]);
+      if (state.sub) pills.push(["Axis I", SUB_SHORT[state.sub] || state.sub, "sub"]);
+      if (state.coup) pills.push(["Axis II", COUP_SHORT[state.coup] || state.coup, "coup"]);
+      if (state.cons) pills.push(["Axis III", state.cons.split(" & ")[0], "cons"]);
+      if (state.dom) pills.push(["Domain", DOM_SHORT[state.dom] || state.dom, "dom"]);
+
+      const wrap = document.getElementById("active-pills");
+      wrap.classList.toggle("show", pills.length > 0);
+      wrap.innerHTML = pills.map(([k, v, key]) =>
+        `<button class="active-pill" data-rm="${key}" type="button"><span class="k">${esc(k)}</span><span>${esc(v)}</span>${SVG_X}</button>`
+      ).join("") + (pills.length > 1 ? `<button class="active-pill" data-rm="all" type="button" style="color:var(--accent);border-color:transparent;background:transparent;">Clear all</button>` : "");
+    }
+
+    function titleMarkup(p) {
       const s = (p.short_name || "").trim();
       const t = p.title || "";
       if (s && !t.toLowerCase().startsWith(s.toLowerCase())) {
-        return `<span class="acronym">${esc(s)}:</span> <span class="title-text">${esc(t)}</span>`;
+        return `<span class="acronym">${esc(s)}:</span> ${esc(t)}`;
       }
       if (s && t.includes(":")) {
         const i = t.indexOf(":");
-        return `<span class="acronym">${esc(t.slice(0, i + 1))}</span><span class="title-text">${esc(t.slice(i + 1))}</span>`;
+        return `<span class="acronym">${esc(t.slice(0, i + 1))}</span>${esc(t.slice(i + 1))}`;
       }
-      return `<span class="title-text">${esc(t)}</span>`;
+      return esc(t);
     }
 
-    function paperCardHtml(p) {
-      const venueCls = p.pub_track === "peer_reviewed" ? "tag-venue-pr" : "tag-venue-pre";
-      const venueTxt = (p.venue || "").replace(/^arXiv\s+\d{4}$/, "arXiv").replace(/^Proc\.\s+/, "");
-      const authors = (p.authors || []).slice(0, 6).join(", ") + ((p.authors || []).length > 6 ? " et al." : "");
-      const linkLbl = p.arxiv_id ? `arXiv:${p.arxiv_id}` : (p.doi ? "DOI" : "Paper");
+    function rowMarkup(p, idx) {
+      const isPr = p.pub_track === "peer_reviewed";
+      const venueTxt = fmtVenue(p.venue);
+      const linkLbl = p.arxiv_id ? "arXiv" : (p.doi ? "DOI" : "Paper");
+      const authors = (p.authors || []).slice(0, 8).join(", ") + ((p.authors || []).length > 8 ? ` et al. (${p.authors.length})` : "");
+      const openCls = state.expandAll ? " open" : "";
       return `
-        <article class="paper-item${state.expandAll ? " open" : ""}" data-id="${esc(p.id)}">
-          <div class="paper-top">
-            <div class="paper-main" style="cursor:pointer;" onclick="this.closest('.paper-item').classList.toggle('open')">
-              <div class="paper-title-line">${titleHtml(p)}</div>
-              <div class="paper-meta">
-                <span class="tag tag-date">${esc(fmtDate(p))}</span>
-                <span class="tag ${venueCls}">${esc(venueTxt)}</span>
-                <span class="tag tag-sub">${esc(SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)}</span>
-                <span class="tag tag-coup">${esc(COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)}</span>
-                <span class="tag tag-dom">${esc(DOM_SHORT[p.domain] || p.domain)}</span>
+        <article class="bib-row${openCls}" data-id="${esc(p.id)}" data-idx="${idx}">
+          <div class="bib-summary" role="button" tabindex="0" aria-expanded="${state.expandAll}">
+            <div class="bib-date">${esc(fmtDate(p))}</div>
+            <div class="bib-main">
+              <div class="bib-title">${titleMarkup(p)}</div>
+              <div class="bib-meta">
+                <span class="meta-seg${isPr ? " venue-pr" : ""}">${isPr ? '<span class="pr-dot" aria-hidden="true"></span>' : ""}${esc(venueTxt)}</span>
+                <span class="meta-seg">${esc(SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)}</span>
+                <span class="meta-seg">${esc(COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)}</span>
+                <span class="meta-seg">${esc(DOM_SHORT[p.domain] || p.domain)}</span>
+                ${p.cited_in_survey ? '<span class="meta-seg meta-cited">Cited</span>' : ""}
               </div>
             </div>
-            <div class="paper-links">
-              <button class="btn btn-sm" type="button" onclick="window.__copyBib('${esc(p.id)}')">BibTeX</button>
-              <a class="btn btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(linkLbl)}</a>
+            <div class="bib-actions">
+              <button class="act-link" data-bib="${esc(p.id)}" type="button" title="Copy BibTeX" aria-label="Copy BibTeX">${SVG_COPY}<span class="hide-sm">Bib</span></button>
+              <a class="act-link" href="${esc(p.url)}" target="_blank" rel="noopener" title="Open paper">${linkLbl}${SVG_EXT}</a>
+              <span class="act-link" style="padding:0 4px;" aria-hidden="true">${SVG_CHEV}</span>
             </div>
           </div>
-          <div class="paper-detail">
-            <div>${esc(p.summary)}</div>
-            <div class="paper-authors"><strong>Authors:</strong> ${esc(authors)}</div>
-            <div class="paper-pathways"><strong>Consumption:</strong> ${esc((p.axis3_consumption || []).join(" | "))}</div>
+          <div class="bib-detail">
+            <div class="bib-detail-inner">
+              <p class="bib-tldr">${esc(p.summary)}</p>
+              <dl class="bib-kv">
+                <dt>Authors</dt><dd>${esc(authors)}</dd>
+                <dt>Consumption</dt><dd>${esc((p.axis3_consumption || []).join(" / "))}</dd>
+                ${p.eval_role && p.eval_role !== "none" ? `<dt>Eval Role</dt><dd>${esc(ROLE_LABELS[p.eval_role] || p.eval_role)}</dd>` : ""}
+                <dt>Identifier</dt><dd style="font-family:var(--font-mono);font-size:11.5px;">${esc(p.id)}</dd>
+              </dl>
+              <div class="bibtex-box">
+                <button class="bibtex-copy-btn" data-bib="${esc(p.id)}" type="button">${SVG_COPY}<span>Copy</span></button>
+                <pre>${esc(makeBibtex(p))}</pre>
+              </div>
+            </div>
           </div>
         </article>`;
     }
 
-    function renderResults() {
+    function renderIndex(resetLimit = false) {
+      if (resetLimit) { state.limit = PAGE_SIZE; state.kbIdx = -1; }
+      state._terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      document.getElementById("search-wrap").classList.toggle("has-val", state.q.length > 0);
       syncUrl();
-      const rows = filterAndSort();
-      document.getElementById("result-count").innerHTML =
-        `Showing <strong>${rows.length}</strong> of <strong>${state.papers.length}</strong> papers` +
-        (rows.length !== state.papers.length ? " (filtered)" : "") +
-        ` — click any title to toggle summary`;
+      renderFacets();
+      renderActivePills();
+
+      const cmpDesc = (a, b) => (b._dk[0] - a._dk[0]) || (b._dk[1] - a._dk[1]) || (b._dk[2] - a._dk[2]);
+      const matched = state.papers.filter(p => matches(p));
+      if (state.sort === "newest") matched.sort((a, b) => cmpDesc(a, b) || a.title.localeCompare(b.title));
+      else if (state.sort === "oldest") matched.sort((a, b) => -cmpDesc(a, b) || a.title.localeCompare(b.title));
+      else matched.sort((a, b) => a.title.localeCompare(b.title));
+
+      const status = document.getElementById("result-status");
+      status.innerHTML = matched.length === state.papers.length
+        ? `<strong>${matched.length}</strong> entries`
+        : `<strong>${matched.length}</strong> of ${state.papers.length} entries`;
 
       const container = document.getElementById("results");
-      if (!rows.length) {
-        container.innerHTML = `<div class="empty">No papers match the current filters. Try clearing your query or clicking <strong>Reset</strong>.</div>`;
+      if (!matched.length) {
+        container.innerHTML = `<div class="empty">No papers match the current query or facet combination.<br/><button class="load-more-btn" style="margin-top:14px;" type="button" onclick="resetAll()">Reset filters</button></div>`;
         return;
       }
 
       if (state.view === "table") {
+        const shown = matched.slice(0, state.limit);
         container.innerHTML = `
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>Date</th><th>Paper</th><th>Venue</th><th>Substrate</th><th>Coupling</th><th>Domain</th><th>Links</th></tr></thead>
+          <div class="booktabs-wrap">
+            <table class="booktabs">
+              <thead><tr><th>Date</th><th>Paper</th><th>Venue</th><th>Substrate</th><th>Coupling</th><th>Domain</th><th>Link</th></tr></thead>
               <tbody>
-                ${rows.map(p => `
-                  <tr>
-                    <td style="font-family:var(--mono);white-space:nowrap;">${esc(fmtDate(p))}</td>
-                    <td>${titleHtml(p)}${state.expandAll ? `<div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">${esc(p.summary)}</div>` : ""}</td>
-                    <td style="white-space:nowrap;">${esc((p.venue || "").replace(/^arXiv\s+\d{4}$/, "arXiv"))}</td>
+                ${shown.map(p => {
+                  const isPr = p.pub_track === "peer_reviewed";
+                  return `<tr>
+                    <td class="td-mono">${esc(fmtDate(p))}</td>
+                    <td class="td-title">${titleMarkup(p)}${state.expandAll ? `<div style="font-size:12px;color:var(--ink-3);margin-top:3px;">${esc(p.summary)}</div>` : ""}</td>
+                    <td style="white-space:nowrap;" class="${isPr ? "venue-pr" : ""}">${isPr ? '<span class="pr-dot" style="margin-right:5px;"></span>' : ""}${esc(fmtVenue(p.venue))}</td>
                     <td style="white-space:nowrap;">${esc(SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)}</td>
                     <td style="white-space:nowrap;">${esc(COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)}</td>
                     <td style="white-space:nowrap;">${esc(DOM_SHORT[p.domain] || p.domain)}</td>
-                    <td style="white-space:nowrap;">
-                      <a href="${esc(p.url)}" target="_blank" rel="noopener">Paper</a> |
-                      <a href="#" onclick="event.preventDefault();window.__copyBib('${esc(p.id)}')">Bib</a>
-                    </td>
-                  </tr>`).join("")}
+                    <td class="td-mono"><a href="${esc(p.url)}" target="_blank" rel="noopener">Paper</a> / <a href="#" data-bib="${esc(p.id)}">Bib</a></td>
+                  </tr>`;
+                }).join("")}
               </tbody>
             </table>
-          </div>`;
+          </div>
+          ${shown.length < matched.length ? `<div class="load-more-wrap"><button class="load-more-btn" id="btn-more" type="button">Show more (${matched.length - shown.length} remaining)</button></div>` : ""}`;
         return;
       }
 
+      // Grouped views: slice only in timeline when very long; in substrate/domain show all matched cleanly
+      const useLimit = state.view === "timeline" && matched.length > state.limit;
+      const shown = useLimit ? matched.slice(0, state.limit) : matched;
       const groups = new Map();
-      const keyFn = state.view === "timeline"
-        ? (p => `Year ${p.year}`)
+      const groupKey = state.view === "timeline"
+        ? p => String(p.year)
         : state.view === "substrate"
-          ? (p => p.axis1_substrate)
-          : (p => p.domain);
-
-      for (const p of rows) {
-        const k = keyFn(p);
+          ? p => p.axis1_substrate
+          : p => p.domain;
+      const totalPerGroup = new Map();
+      for (const p of matched) totalPerGroup.set(groupKey(p), (totalPerGroup.get(groupKey(p)) || 0) + 1);
+      for (const p of shown) {
+        const k = groupKey(p);
         if (!groups.has(k)) groups.set(k, []);
         groups.get(k).push(p);
       }
@@ -593,139 +1557,285 @@
       let keys = [...groups.keys()];
       if (state.view === "timeline") {
         keys.sort((a, b) => state.sort === "oldest" ? a.localeCompare(b) : b.localeCompare(a));
+      } else if (state.view === "substrate") {
+        keys.sort((a, b) => SUB_ORDER.indexOf(a) - SUB_ORDER.indexOf(b));
+      } else {
+        keys.sort((a, b) => DOM_ORDER.indexOf(a) - DOM_ORDER.indexOf(b));
       }
 
+      let idx = 0;
       container.innerHTML = keys.map(k => {
-        const g = groups.get(k);
+        const list = groups.get(k);
+        const tot = totalPerGroup.get(k);
+        const cntLabel = list.length < tot ? `${list.length} of ${tot} entries` : `${tot} ${tot === 1 ? "entry" : "entries"}`;
         return `
-          <div class="group-head">
-            <h2>${esc(k)}</h2>
-            <span>${g.length} paper${g.length === 1 ? "" : "s"}</span>
-          </div>
-          <div class="paper-list">${g.map(paperCardHtml).join("")}</div>`;
-      }).join("");
+          <section class="group-section">
+            <div class="group-header">
+              <h2>${esc(k)}</h2>
+              <span class="group-count">${cntLabel}</span>
+            </div>
+            <div>${list.map(p => rowMarkup(p, idx++)).join("")}</div>
+          </section>`;
+      }).join("") + (useLimit
+        ? `<div class="load-more-wrap"><button class="load-more-btn" id="btn-more" type="button">Load remaining ${matched.length - shown.length} papers</button></div>`
+        : "");
     }
 
-    function barCard(title, pairs, maxVal, cls = "") {
-      return `
-        <div class="stat-card">
-          <h3>${esc(title)}</h3>
-          ${pairs.map(([lbl, val, note]) => `
-            <div class="bar-row">
-              <div class="bar-lbl" title="${esc(lbl)}">${esc(lbl)}</div>
-              <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.max(2, (val / maxVal) * 100).toFixed(1)}%"></div></div>
-              <div class="bar-num">${esc(note || String(val))}</div>
-            </div>`).join("")}
-        </div>`;
-    }
-
-    function countBy(arr, fn) {
-      const m = new Map();
-      for (const x of arr) {
-        const k = fn(x);
-        m.set(k, (m.get(k) || 0) + 1);
-      }
-      return [...m.entries()].sort((a, b) => b[1] - a[1]);
-    }
-
-    function renderStats() {
+    function renderAnalytics() {
       const ps = state.papers;
       const n = ps.length || 1;
-      const subPairs = countBy(ps, p => SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)
-        .map(([k, v]) => [k, v, `${v}`]);
-      const domPairs = countBy(ps, p => DOM_SHORT[p.domain] || p.domain)
-        .map(([k, v]) => [k, v, `${v}`]);
-      const coupPairs = countBy(ps, p => COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)
-        .map(([k, v]) => [k, v, `${v} (${(100 * v / n).toFixed(0)}%)`]);
-      const yearPairs = countBy(ps, p => String(p.year))
-        .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(([k, v]) => [k, v, `${v}`]);
-      const rigorPairs = [
-        ["Paired fidelity + utility", 225, "52.0%"],
-        ["Oracle upper bound", 107, "24.7%"],
-        ["Cost accounting mention", 268, "61.9%"],
-        ["Multi-seed / stats test", 197, "45.5%"],
-        ["Passes all 4 checks", 36, "8.3%"],
+
+      // 1. Stacked SVG vertical bar chart: Annual trajectory (PR vs Preprint)
+      const years = [2023, 2024, 2025, 2026];
+      const yStats = years.map(y => {
+        const g = ps.filter(p => Number(p.year) === y);
+        const pr = g.filter(p => p.pub_track === "peer_reviewed").length;
+        return { y, tot: g.length, pr, pre: g.length - pr };
+      });
+      const maxY = Math.max(...yStats.map(s => s.tot), 1);
+      const svgW = 680, svgH = 190, padB = 28, padT = 24, plotH = svgH - padB - padT;
+      const colW = 104, gap = 46, startX = (svgW - (years.length * colW + (years.length - 1) * gap)) / 2;
+      const svgBars = yStats.map((s, i) => {
+        const x = startX + i * (colW + gap);
+        const hTot = Math.max(4, (s.tot / maxY) * plotH);
+        const hPr = (s.pr / maxY) * plotH;
+        const yTop = padT + plotH - hTot;
+        const yPr = padT + plotH - hPr;
+        return `
+          <g>
+            <rect x="${x}" y="${yTop.toFixed(1)}" width="${colW}" height="${hTot.toFixed(1)}" rx="2" fill="var(--bar-base)" />
+            <rect x="${x}" y="${yPr.toFixed(1)}" width="${colW}" height="${hPr.toFixed(1)}" rx="2" fill="var(--bar-deep)" />
+            <text x="${x + colW / 2}" y="${(yTop - 7).toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="500" fill="var(--ink)">${s.tot}</text>
+            <text x="${x + colW / 2}" y="${svgH - 8}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--ink-2)">${s.y}</text>
+          </g>`;
+      }).join("");
+
+      const yearPanel = `
+        <div class="chart-panel full">
+          <div class="chart-title-row">
+            <h3>Annual Release Trajectory</h3>
+            <div class="chart-legend">
+              <span><i class="leg-swatch" style="background:var(--bar-deep)"></i>Peer-reviewed (${ps.filter(p => p.pub_track === "peer_reviewed").length})</span>
+              <span><i class="leg-swatch" style="background:var(--bar-base)"></i>Preprint (${ps.filter(p => p.pub_track === "preprint").length})</span>
+            </div>
+          </div>
+          <p class="chart-sub">Counted by initial release year across the audited empirical corpus (N = ${n}).</p>
+          <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-height:210px;display:block;" role="img" aria-label="Annual release trajectory from 2023 to 2026">
+            <line x1="24" y1="${padT + plotH}" x2="${svgW - 24}" y2="${padT + plotH}" stroke="var(--rule-strong)" stroke-width="1"/>
+            ${svgBars}
+          </svg>
+        </div>`;
+
+      // 2. Substrates with Trained WM overlay
+      const subRows = SUB_ORDER.map(k => {
+        const tot = ps.filter(p => p.axis1_substrate === k).length;
+        const tr = SUB_TRAINED[k] ?? 0;
+        return { lbl: SUB_SHORT[k] || k, tot, tr, pct: tot ? Math.round(100 * tr / tot) : 0 };
+      });
+      const subMax = Math.max(...subRows.map(r => r.tot), 1);
+      const subPanel = `
+        <div class="chart-panel">
+          <div class="chart-title-row">
+            <h3>Axis I: Substrates</h3>
+            <div class="chart-legend">
+              <span><i class="leg-swatch" style="background:var(--bar-deep)"></i>Trained</span>
+              <span><i class="leg-swatch" style="background:var(--bar-base)"></i>Total</span>
+            </div>
+          </div>
+          <p class="chart-sub">Primary mutually exclusive substrate with within-row trained share.</p>
+          ${subRows.map(r => `
+            <div class="hbar">
+              <div class="hbar-lbl" title="${esc(r.lbl)}">${esc(r.lbl)}</div>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="width:${(100 * r.tot / subMax).toFixed(1)}%"></div>
+                <div class="hbar-fill deep" style="width:${(100 * r.tr / subMax).toFixed(1)}%"></div>
+              </div>
+              <div class="hbar-val">${r.tot} <span>(${r.pct}%)</span></div>
+            </div>`).join("")}
+          <div class="chart-note">354 symbolic/programmatic + 75 non-text perceptual + 4 prompt-only probes = 433. Overall trained: 203 / 433 (46.9%).</div>
+        </div>`;
+
+      // 3. Domains with Trained WM overlay
+      const domRows = DOM_ORDER.map(k => {
+        const tot = ps.filter(p => p.domain === k).length;
+        const tr = DOM_TRAINED[k] ?? 0;
+        return { lbl: DOM_SHORT[k] || k, tot, tr, pct: tot ? Math.round(100 * tr / tot) : 0 };
+      }).sort((a, b) => b.tot - a.tot);
+      const domMax = Math.max(...domRows.map(r => r.tot), 1);
+      const domPanel = `
+        <div class="chart-panel">
+          <div class="chart-title-row">
+            <h3>Application Domains</h3>
+            <div class="chart-legend">
+              <span><i class="leg-swatch" style="background:var(--verified)"></i>Trained</span>
+              <span><i class="leg-swatch" style="background:var(--bar-base)"></i>Total</span>
+            </div>
+          </div>
+          <p class="chart-sub">Primary domain assignment with within-row trained share.</p>
+          ${domRows.map(r => `
+            <div class="hbar">
+              <div class="hbar-lbl" title="${esc(r.lbl)}">${esc(r.lbl)}</div>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="width:${(100 * r.tot / domMax).toFixed(1)}%"></div>
+                <div class="hbar-fill verified" style="width:${(100 * r.tr / domMax).toFixed(1)}%"></div>
+              </div>
+              <div class="hbar-val">${r.tot} <span>(${r.pct}%)</span></div>
+            </div>`).join("")}
+          <div class="chart-note">174 digital + 91 embodied + 75 social/scientific + 93 cross-domain benchmarks = 433.</div>
+        </div>`;
+
+      // 4. Axis II Coupling proportional strip
+      const coupColors = ["var(--primary)", "var(--verified)", "var(--accent)", "var(--ink-3)"];
+      const coupRows = COUP_ORDER.map(([k, lbl, sym], i) => {
+        const c = ps.filter(p => p.axis2_coupling === k).length;
+        return { lbl, sym, c, pct: (100 * c / n).toFixed(1), col: coupColors[i] };
+      });
+      const coupPanel = `
+        <div class="chart-panel">
+          <h3>Axis II: Coupling Topologies</h3>
+          <p class="chart-sub">How world model parameters φ bind to host policy parameters θ.</p>
+          <div class="prop-strip" role="img" aria-label="Coupling topology share">
+            ${coupRows.map(r => `<div style="flex:${r.c};background:${r.col};" title="${esc(r.lbl)}: ${r.c} (${r.pct}%)"></div>`).join("")}
+          </div>
+          ${coupRows.map(r => `
+            <div class="hbar" style="grid-template-columns:168px minmax(0,1fr) 92px;">
+              <div class="hbar-lbl"><i class="leg-swatch" style="background:${r.col}"></i>${esc(r.lbl)}</div>
+              <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">${esc(r.sym)}</div>
+              <div class="hbar-val">${r.c} <span>(${r.pct}%)</span></div>
+            </div>`).join("")}
+        </div>`;
+
+      // 5. Four-check methodological rigor
+      const rigorRows = [
+        ["Cost accounting mention", 268, "61.9%", "deep"],
+        ["Paired fidelity + utility", 225, "52.0%", "deep"],
+        ["Multi-seed / stats test", 197, "45.5%", "deep"],
+        ["Oracle upper bound", 107, "24.7%", "deep"],
+        ["Passes all 4 checks", 36, "8.3%", "accent"],
       ];
-      const failPairs = [
+      const rigorPanel = `
+        <div class="chart-panel">
+          <h3>Four-Check Methodological Rigor</h3>
+          <p class="chart-sub">Evaluated across all 433 studies (29 / 365 = 7.9% among methods).</p>
+          ${rigorRows.map(([lbl, v, pct, cls]) => `
+            <div class="hbar">
+              <div class="hbar-lbl" style="${cls === "accent" ? "font-weight:700;color:var(--ink);" : ""}">${esc(lbl)}</div>
+              <div class="hbar-track"><div class="hbar-fill ${cls}" style="width:${(100 * v / 433).toFixed(1)}%"></div></div>
+              <div class="hbar-val">${v} <span>(${pct})</span></div>
+            </div>`).join("")}
+          <div class="chart-note">No significant difference between peer-reviewed (mean 1.71/4) and preprints (1.88/4): Mann–Whitney U = 15,707.0, p = 0.232 (within 2026: 1.91 vs. 1.99, p = 0.683).</div>
+        </div>`;
+
+      // 6. Failure modes
+      const failRows = [
         ["Compute / latency cost", 89, "20.6%"],
         ["Rollout drift", 85, "19.6%"],
         ["Halluc. / illegal trans.", 81, "18.7%"],
         ["Perf. degradation", 74, "17.1%"],
         ["Training collapse", 71, "16.4%"],
-        ["Horizon decay", 68, "15.7%"],
+        ["Long-horizon decay", 68, "15.7%"],
         ["OOD shift failure", 68, "15.7%"],
         ["Judge bias", 50, "11.5%"],
-        ["External oracle reliance", 48, "11.1%"],
+        ["Oracle reliance", 48, "11.1%"],
         ["Low coverage", 35, "8.1%"],
       ];
-      let html =
-        barCard("Axis I: Representational Substrates", subPairs, subPairs[0]?.[1] || 1) +
-        barCard("Application Domains", domPairs, domPairs[0]?.[1] || 1, "green") +
-        barCard("Axis II: Coupling Topologies", coupPairs, coupPairs[0]?.[1] || 1) +
-        barCard("Release Trajectory (Initial Year)", yearPairs, Math.max(...yearPairs.map(x => x[1]), 1), "green") +
-        barCard("Four-Check Methodological Rigor (N = 433)", rigorPairs, 433) +
-        barCard("Top Empirical Failure Modes (Multi-Label)", failPairs, 100, "coral");
+      const failPanel = `
+        <div class="chart-panel">
+          <h3>Empirical Failure Modes</h3>
+          <p class="chart-sub">Multi-label frequencies across N = 433 (409 report negative results = 94.5%).</p>
+          ${failRows.map(([lbl, v, pct]) => `
+            <div class="hbar">
+              <div class="hbar-lbl">${esc(lbl)}</div>
+              <div class="hbar-track"><div class="hbar-fill accent" style="width:${(100 * v / 95).toFixed(1)}%"></div></div>
+              <div class="hbar-val">${v} <span>(${pct})</span></div>
+            </div>`).join("")}
+          <div class="chart-note">Plus 9 papers (2.1%) explicitly documenting model staleness under non-stationary shifts.</div>
+        </div>`;
 
+      // 7. Transferability audit (live from transfer_audit_145.json)
+      let tfPanel = "";
       if (state.transfer) {
         const tf = state.transfer;
         const nCfg = tf.deduplicated_configurations;
-        const tfPairs = [
-          ["General role (G)", tf.generality_counts.general, `${tf.generality_counts.general} (${(100 * tf.generality_counts.general / nCfg).toFixed(1)}%)`],
-          ["Conditional role (C)", tf.generality_counts.conditional, `${tf.generality_counts.conditional} (${(100 * tf.generality_counts.conditional / nCfg).toFixed(1)}%)`],
-          ["Cross-backend untested", tf.implementation_binding_counts.not_assessed, `${tf.implementation_binding_counts.not_assessed} (97.9%)`],
-          ["Single-backend locked", tf.implementation_binding_counts.domain_bound, `${tf.implementation_binding_counts.domain_bound} (2.1%)`],
-        ];
-        html += barCard(`Transfer Audit (${nCfg} Configs, ${tf.unique_mechanism_families} Families)`, tfPairs, nCfg, "coral");
+        const g = tf.generality_counts.general, c = tf.generality_counts.conditional;
+        const lock = tf.implementation_binding_counts.domain_bound, unt = tf.implementation_binding_counts.not_assessed;
+        tfPanel = `
+          <div class="chart-panel">
+            <h3>Transferability Audit (${nCfg} Configs)</h3>
+            <p class="chart-sub">${tf.total_role_placements} role placements (${tf.method_system_placements} method + ${tf.evaluation_study_placements} eval) across ${tf.unique_mechanism_families} mechanism families.</p>
+            <div class="hbar"><div class="hbar-lbl">General role (G)</div><div class="hbar-track"><div class="hbar-fill deep" style="width:${(100 * g / nCfg).toFixed(1)}%"></div></div><div class="hbar-val">${g} <span>(${(100 * g / nCfg).toFixed(1)}%)</span></div></div>
+            <div class="hbar"><div class="hbar-lbl">Conditional role (C)</div><div class="hbar-track"><div class="hbar-fill" style="width:${(100 * c / nCfg).toFixed(1)}%"></div></div><div class="hbar-val">${c} <span>(${(100 * c / nCfg).toFixed(1)}%)</span></div></div>
+            <div class="hbar" style="margin-top:8px;"><div class="hbar-lbl">Cross-backend untested</div><div class="hbar-track"><div class="hbar-fill accent" style="width:${(100 * unt / nCfg).toFixed(1)}%"></div></div><div class="hbar-val">${unt} <span>(${(100 * unt / nCfg).toFixed(1)}%)</span></div></div>
+            <div class="hbar"><div class="hbar-lbl">Single-backend locked</div><div class="hbar-track"><div class="hbar-fill accent" style="width:${Math.max(2, 100 * lock / nCfg).toFixed(1)}%"></div></div><div class="hbar-val">${lock} <span>(${(100 * lock / nCfg).toFixed(1)}%)</span></div></div>
+            <div class="hbar"><div class="hbar-lbl">Certified cross-engine</div><div class="hbar-track"></div><div class="hbar-val">0 <span>(0.0%)</span></div></div>
+            <div class="family-grid">${(tf.mechanism_families || []).map(f => `<span class="family-tag">${esc(f)}</span>`).join("")}</div>
+          </div>`;
       }
-      document.getElementById("stats-grid").innerHTML = html;
+
+      document.getElementById("analytics-grid").innerHTML =
+        yearPanel + subPanel + domPanel + coupPanel + rigorPanel + failPanel + tfPanel;
     }
 
-    function syncControlsToState() {
-      document.getElementById("q").value = state.q;
-      document.getElementById("f-sub").value = state.sub;
-      document.getElementById("f-coup").value = state.coup;
-      document.getElementById("f-cons").value = state.cons;
-      document.getElementById("f-dom").value = state.dom;
-      document.getElementById("sort-by").value = state.sort;
-      document.querySelectorAll("[data-year]").forEach(b => b.classList.toggle("on", b.dataset.year === state.year));
-      document.getElementById("toggle-pr").classList.toggle("on", state.pr);
-      document.getElementById("toggle-nontext").classList.toggle("on", state.nontext);
-      document.getElementById("toggle-eval").classList.toggle("on", state.evalOnly);
-      document.getElementById("toggle-expand").classList.toggle("on", state.expandAll);
-      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+    function resetAll() {
+      Object.assign(state, {
+        q: "", year: "", sub: "", coup: "", cons: "", dom: "",
+        pr: false, nt: false, evalOnly: false, cited: false, sort: "newest",
+      });
+      document.getElementById("q").value = "";
+      document.getElementById("sort-by").value = "newest";
+      renderIndex(true);
     }
+    window.resetAll = resetAll;
 
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
       localStorage.setItem("wm-theme", t);
-      document.getElementById("theme-toggle").textContent = t === "dark" ? "Light" : "Dark";
+      document.getElementById("icon-moon").style.display = t === "dark" ? "none" : "";
+      document.getElementById("icon-sun").style.display = t === "dark" ? "" : "none";
+    }
+
+    function setRailOpen(open) {
+      document.getElementById("filter-rail").classList.toggle("open", open);
+      document.getElementById("drawer-scrim").classList.toggle("open", open);
+    }
+
+    function moveKbFocus(delta) {
+      const rows = [...document.querySelectorAll(".bib-row")];
+      if (!rows.length) return;
+      rows.forEach(r => r.classList.remove("kb-focus"));
+      state.kbIdx = Math.max(0, Math.min(rows.length - 1, state.kbIdx + delta));
+      const target = rows[state.kbIdx];
+      target.classList.add("kb-focus");
+      target.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
 
     async function init() {
-      const saved = localStorage.getItem("wm-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const urlTheme = new URLSearchParams(location.search).get("theme");
+      const saved = (urlTheme === "dark" || urlTheme === "light")
+        ? urlTheme
+        : (localStorage.getItem("wm-theme") || "light");
       applyTheme(saved);
-      document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.getElementById("btn-theme").addEventListener("click", () => {
         applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      document.getElementById("tab-papers").addEventListener("click", () => {
-        document.getElementById("papers-pane").style.display = "";
-        document.getElementById("stats-pane").style.display = "none";
-        document.getElementById("tab-papers").classList.add("active");
-        document.getElementById("tab-stats").classList.remove("active");
-      });
-      document.getElementById("tab-stats").addEventListener("click", () => {
-        document.getElementById("papers-pane").style.display = "none";
-        document.getElementById("stats-pane").style.display = "";
-        document.getElementById("tab-stats").classList.add("active");
-        document.getElementById("tab-papers").classList.remove("active");
-      });
+      document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.getElementById("btn-open-rail").addEventListener("click", () => setRailOpen(true));
+      document.getElementById("btn-close-rail").addEventListener("click", () => setRailOpen(false));
+      document.getElementById("drawer-scrim").addEventListener("click", () => setRailOpen(false));
+
+      const scModal = document.getElementById("sc-modal");
+      document.getElementById("btn-shortcuts").addEventListener("click", () => scModal.classList.toggle("open"));
+      document.getElementById("btn-close-sc").addEventListener("click", () => scModal.classList.remove("open"));
+      scModal.addEventListener("click", e => { if (e.target === scModal) scModal.classList.remove("open"); });
+
+      setImgWithFallback(document.getElementById("fig-overview"), "assets/overview.png");
+      setImgWithFallback(document.getElementById("fig-taxonomy"), "assets/taxonomy.png");
 
       try {
         const [pdata, tf] = await Promise.all([
-          fetchWithFallback("papers.json"),
-          fetchWithFallback("transfer_audit_145.json").catch(() => null),
+          fetchJson("data/papers.json"),
+          fetchJson("data/transfer_audit_145.json").catch(() => null),
         ]);
         state.meta = pdata.metadata || {};
         state.transfer = tf;
@@ -737,75 +1847,137 @@
             p.summary, p.axis1_substrate, p.axis2_coupling, (p.axis3_consumption || []).join(" "), p.domain
           ].join(" ").toLowerCase(),
         }));
-        const byId = new Map(state.papers.map(p => [p.id, p]));
-        window.__copyBib = id => {
-          const p = byId.get(id);
-          if (p) copyText(makeBibtex(p), `Copied BibTeX for ${p.short_name || p.id}`);
-        };
+        state.byId = new Map(state.papers.map(p => [p.id, p]));
 
         document.getElementById("kpi-total").textContent = state.papers.length;
         document.getElementById("kpi-pr").textContent = state.papers.filter(p => p.pub_track === "peer_reviewed").length;
         document.getElementById("kpi-nt").textContent = state.papers.filter(p => NON_TEXT.has(p.axis1_substrate)).length;
         const tr = state.meta.trained_world_models || 203;
         document.getElementById("kpi-tr").textContent = `${(100 * tr / state.papers.length).toFixed(1)}%`;
-        if (state.meta.corpus_cutoff) document.getElementById("cutoff-lbl").textContent = state.meta.corpus_cutoff;
-
-        const fillSel = (id, vals) => {
-          const sel = document.getElementById(id);
-          for (const [v, cnt] of vals) {
-            const o = document.createElement("option");
-            o.value = v; o.textContent = `${v} (${cnt})`;
-            sel.appendChild(o);
-          }
-        };
-        fillSel("f-sub", countBy(state.papers, p => p.axis1_substrate));
-        fillSel("f-coup", countBy(state.papers, p => p.axis2_coupling));
-        const consCounts = new Map();
-        for (const p of state.papers) for (const c of (p.axis3_consumption || [])) consCounts.set(c, (consCounts.get(c) || 0) + 1);
-        fillSel("f-cons", [...consCounts.entries()].sort((a, b) => b[1] - a[1]));
-        fillSel("f-dom", countBy(state.papers, p => p.domain));
+        if (state.meta.corpus_cutoff) document.getElementById("hdr-cutoff").textContent = state.meta.corpus_cutoff;
 
         loadUrl();
-        syncControlsToState();
-        renderResults();
-        renderStats();
+        document.getElementById("q").value = state.q;
+        document.getElementById("sort-by").value = state.sort;
+        document.querySelectorAll(".seg-views button").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+        switchTab(state.tab);
+        renderIndex(true);
+        renderAnalytics();
       } catch (err) {
         document.getElementById("results").innerHTML =
-          `<div class="empty">Failed to load <code>data/papers.json</code> (${esc(err.message)}). If opening locally from <code>file://</code>, serve the repo via <code>python -m http.server</code>.</div>`;
+          `<div class="empty">Unable to load <code>data/papers.json</code> (${esc(err.message)}).</div>`;
       }
 
-      document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderResults(); });
-      document.getElementById("f-sub").addEventListener("change", e => { state.sub = e.target.value; renderResults(); });
-      document.getElementById("f-coup").addEventListener("change", e => { state.coup = e.target.value; renderResults(); });
-      document.getElementById("f-cons").addEventListener("change", e => { state.cons = e.target.value; renderResults(); });
-      document.getElementById("f-dom").addEventListener("change", e => { state.dom = e.target.value; renderResults(); });
-      document.getElementById("sort-by").addEventListener("change", e => { state.sort = e.target.value; renderResults(); });
-      document.querySelectorAll("[data-year]").forEach(b => b.addEventListener("click", () => {
-        state.year = b.dataset.year; syncControlsToState(); renderResults();
-      }));
-      const bindToggle = (id, key) => document.getElementById(id).addEventListener("click", () => {
-        state[key] = !state[key]; syncControlsToState(); renderResults();
+      // Event bindings
+      document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderIndex(true); });
+      document.getElementById("btn-clear-q").addEventListener("click", () => {
+        state.q = ""; document.getElementById("q").value = ""; document.getElementById("q").focus(); renderIndex(true);
       });
-      bindToggle("toggle-pr", "pr");
-      bindToggle("toggle-nontext", "nontext");
-      bindToggle("toggle-eval", "evalOnly");
-      bindToggle("toggle-expand", "expandAll");
-
-      document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
-        state.view = b.dataset.view; syncControlsToState(); renderResults();
-      }));
-      document.getElementById("reset-btn").addEventListener("click", () => {
-        Object.assign(state, { q: "", year: "", sub: "", coup: "", cons: "", dom: "", pr: false, nontext: false, evalOnly: false, sort: "newest" });
-        syncControlsToState(); renderResults();
+      document.getElementById("year-row").addEventListener("click", e => {
+        const b = e.target.closest(".year-btn"); if (!b) return;
+        state.year = b.dataset.year; renderIndex(true);
       });
-      document.getElementById("copy-link-btn").addEventListener("click", () => copyText(location.href, "Filter URL copied!"));
+      const toggleBool = (id, key) => document.getElementById(id).addEventListener("click", () => { state[key] = !state[key]; renderIndex(true); });
+      toggleBool("chk-pr", "pr");
+      toggleBool("chk-nt", "nt");
+      toggleBool("chk-eval", "evalOnly");
+      toggleBool("chk-cited", "cited");
 
+      document.getElementById("filter-rail").addEventListener("click", e => {
+        const clr = e.target.closest(".facet-clear");
+        if (clr) { state[clr.dataset.clear] = ""; renderIndex(true); return; }
+        const opt = e.target.closest(".facet-opt");
+        if (opt) {
+          const { fk, fv } = opt.dataset;
+          state[fk] = state[fk] === fv ? "" : fv;
+          renderIndex(true);
+        }
+      });
+      document.getElementById("btn-reset-all").addEventListener("click", resetAll);
+
+      document.getElementById("active-pills").addEventListener("click", e => {
+        const pill = e.target.closest(".active-pill"); if (!pill) return;
+        const k = pill.dataset.rm;
+        if (k === "all") { resetAll(); return; }
+        if (typeof state[k] === "boolean") state[k] = false;
+        else state[k] = "";
+        if (k === "q") document.getElementById("q").value = "";
+        renderIndex(true);
+      });
+
+      document.querySelectorAll(".seg-views button").forEach(b => b.addEventListener("click", () => {
+        state.view = b.dataset.view;
+        document.querySelectorAll(".seg-views button").forEach(x => x.classList.toggle("active", x === b));
+        renderIndex(true);
+      }));
+      document.getElementById("sort-by").addEventListener("change", e => { state.sort = e.target.value; renderIndex(true); });
+      document.getElementById("btn-expand-all").addEventListener("click", () => {
+        state.expandAll = !state.expandAll;
+        document.getElementById("lbl-expand").textContent = state.expandAll ? "Collapse" : "Summaries";
+        renderIndex(false);
+      });
+      document.getElementById("btn-share").addEventListener("click", () => copyText(location.href, "Filter URL copied"));
+
+      // Delegated clicks inside #results
+      const resEl = document.getElementById("results");
+      resEl.addEventListener("click", e => {
+        const more = e.target.closest("#btn-more");
+        if (more) { state.limit += 1000; renderIndex(false); return; }
+        const bibBtn = e.target.closest("[data-bib]");
+        if (bibBtn) {
+          e.preventDefault(); e.stopPropagation();
+          const p = state.byId.get(bibBtn.dataset.bib);
+          if (p) copyText(makeBibtex(p), `Copied BibTeX for ${p.short_name || p.id}`);
+          return;
+        }
+        if (e.target.closest("a")) return;
+        const sum = e.target.closest(".bib-summary");
+        if (sum) {
+          const row = sum.closest(".bib-row");
+          const open = row.classList.toggle("open");
+          sum.setAttribute("aria-expanded", String(open));
+        }
+      });
+      resEl.addEventListener("keydown", e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("bib-summary")) {
+          e.preventDefault();
+          const row = e.target.closest(".bib-row");
+          const open = row.classList.toggle("open");
+          e.target.setAttribute("aria-expanded", String(open));
+        }
+      });
+
+      // Global keyboard shortcuts
       document.addEventListener("keydown", e => {
-        const inp = document.getElementById("q");
-        if (e.key === "/" && document.activeElement !== inp) {
-          e.preventDefault(); inp.focus(); inp.select();
-        } else if (e.key === "Escape" && document.activeElement === inp) {
-          inp.value = ""; state.q = ""; inp.blur(); renderResults();
+        const tag = (document.activeElement?.tagName || "").toLowerCase();
+        const typing = tag === "input" || tag === "textarea" || tag === "select";
+        if (e.key === "Escape") {
+          scModal.classList.remove("open");
+          setRailOpen(false);
+          if (typing && document.activeElement.id === "q") {
+            if (state.q) { state.q = ""; document.getElementById("q").value = ""; renderIndex(true); }
+            else document.activeElement.blur();
+          }
+          return;
+        }
+        if (typing) return;
+        if (e.key === "/") {
+          e.preventDefault();
+          if (state.tab !== "index") switchTab("index");
+          const inp = document.getElementById("q"); inp.focus(); inp.select();
+        } else if (e.key === "?") {
+          e.preventDefault(); scModal.classList.toggle("open");
+        } else if (state.tab === "index" && state.view !== "table") {
+          if (e.key === "j") { e.preventDefault(); moveKbFocus(1); }
+          else if (e.key === "k") { e.preventDefault(); moveKbFocus(-1); }
+          else if (e.key === "Enter" && state.kbIdx >= 0) {
+            const row = document.querySelectorAll(".bib-row")[state.kbIdx];
+            if (row) { e.preventDefault(); row.classList.toggle("open"); }
+          } else if (e.key === "c" && state.kbIdx >= 0) {
+            const row = document.querySelectorAll(".bib-row")[state.kbIdx];
+            const p = row && state.byId.get(row.dataset.id);
+            if (p) copyText(makeBibtex(p), `Copied BibTeX for ${p.short_name || p.id}`);
+          }
         }
       });
     }

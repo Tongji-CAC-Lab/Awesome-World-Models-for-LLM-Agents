@@ -2,7 +2,7 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of all **365 method systems** plus the **68 dedicated evaluation & probing studies** (cutoff `2026-12-05`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of all **365 method systems** plus the **68 dedicated evaluation & probing studies** (cutoff `2026-12-05`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 

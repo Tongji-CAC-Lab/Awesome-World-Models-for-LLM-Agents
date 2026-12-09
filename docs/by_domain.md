@@ -2,7 +2,7 @@
 
 # Papers by Interactive World Domain
 
-Complete **433-paper catalog** grouped by application domain (cutoff `2026-12-05`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **433-paper catalog** grouped by application domain (cutoff `2026-12-05`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 

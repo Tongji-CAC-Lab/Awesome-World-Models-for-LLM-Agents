@@ -2,7 +2,7 @@
 
 # Papers by Coupling Topology (Axis II)
 
-Complete **433-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-05`). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **433-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-05`). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 | Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |
 | :--- | :---: | :---: | :--- | :--- | :---: | :---: |

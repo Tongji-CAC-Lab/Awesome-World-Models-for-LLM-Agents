@@ -1,7 +1,7 @@
 <!-- AUTO-GENERATED FILE: Do not edit README.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->
 
 <div align="center">
-<a href="https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/">
+<a href="https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
@@ -9,7 +9,7 @@
   </picture>
 </a>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Papers](https://img.shields.io/badge/Papers-433-1d6f72?style=flat-square)](#latest-papers) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/liyifo/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/liyifo/Awesome-World-Models-for-LLM-Agents/stargazers)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Papers](https://img.shields.io/badge/Papers-433-1d6f72?style=flat-square)](#latest-papers) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
 
 **433 audited papers** (`365` method systems + `68` evaluation studies) | **103** peer-reviewed, **330** preprints | **Last updated:** `2026-12-05`
 
@@ -17,7 +17,7 @@
 
 A continuously updated reading list of empirical research on **world models for LLM- and VLM-based agents** — spanning text, schemas, state deltas, graphs, beliefs, executable code/PDDL, video rollouts, 3D/physics engines, and latent features. Every included paper pairs a **substantive LLM/VLM agent host** with an **actionable world-modeling mechanism** (excluding host-less video generators, non-LLM RL controllers, and static RAG memory).
 
-> 🌐 **Prefer interactive search & filtering?** Open the **[Web Paper Explorer](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/)** to search full summaries, filter across all three taxonomy axes + domain + year + venue, and copy BibTeX in one click.
+> 🌐 **Prefer interactive search & filtering?** Open the **[Web Paper Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/)** to search full summaries, filter across all three taxonomy axes + domain + year + venue, and copy BibTeX in one click.
 
 1. **Conceptual Framework:** We organize systems along three orthogonal choices — **Substrates** (what representation is predicted), **Coupling** (how the world model binds to the policy), and **Consumption** (how the agent uses predictions) — audited separately for causal utility across domains.
 
@@ -556,7 +556,7 @@ All **433 papers** sorted chronologically (newest first by `YYYY.MM`). Recent pa
 
 # Papers by Category
 
-Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` first within each category). For one-sentence paper summaries inside tables, use the dedicated sub-pages under `docs/` or the [Interactive Web Explorer](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` first within each category). For one-sentence paper summaries inside tables, use the dedicated sub-pages under `docs/` or the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## 1. Representational Substrates (Axis I)
 
@@ -1261,7 +1261,7 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 
 | Resource | Description |
 | :--- | :--- |
-| **[Interactive Web Explorer](https://liyifo.github.io/Awesome-World-Models-for-LLM-Agents/)** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |
+| **[Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/)** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |
 | **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable corpus of all 433 verified papers with 3-axis labels & summaries |
 | **[`data/transfer_audit_145.json`](data/transfer_audit_145.json)** | 145 deduplicated mechanism configurations (564 placements, 28 families) |
 | **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |
@@ -1283,11 +1283,11 @@ Contributions of new empirical papers, missing links, or peer-reviewed venue upd
 
 ## Star History
 
-<a href="https://www.star-history.com/#liyifo/Awesome-World-Models-for-LLM-Agents&Date">
+<a href="https://www.star-history.com/#Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=liyifo/Awesome-World-Models-for-LLM-Agents&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=liyifo/Awesome-World-Models-for-LLM-Agents&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=liyifo/Awesome-World-Models-for-LLM-Agents&type=Date" width="85%" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents&type=Date" width="85%" />
  </picture>
 </a>
 
