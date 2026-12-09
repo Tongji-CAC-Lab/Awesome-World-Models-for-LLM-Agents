@@ -12,7 +12,7 @@ We formalize interactive environments as a partially observable Markov decision 
 y_t = M_phi(h_t, a_{t:t+H-1})
 ```
 
-Following a systematic search and screening protocol adapted from PRISMA 2020 (`18,263` initial records -> `477` full texts assessed -> `433` included empirical studies: `365` method systems + `68` evaluation/probing studies; `103` peer-reviewed + `330` preprints [`76.2%`]; `203` trained world models [`46.9%`]), every included study must satisfy **both** operational criteria simultaneously:
+Following a systematic search and screening protocol adapted from PRISMA 2020 (`18,263` initial records -> `477` full texts assessed -> `433` included empirical studies: `365` method systems + `68` evaluation/probing studies; `181` peer-reviewed + `252` preprints [`58.2%`]; `203` trained world models [`46.9%`]), every included study must satisfy **both** operational criteria simultaneously:
 
 | Criterion | Formal Anchor | Included | Explicitly Excluded |
 | :--- | :--- | :--- | :--- |
@@ -123,7 +123,7 @@ Across the core corpus, `409` papers (`94.5%`) report empirical negative results
 | Multi-seed variance or statistical test (`stats_rigor`) | 159 (43.6%) | 197 (45.5%) |
 | **Passes all 4 checks (`4 / 4`)** | **29 (7.9%)** | **36 (8.3%)** |
 
-Peer-reviewed studies (`n = 103`, mean `1.71 / 4`) and preprints (`n = 330`, mean `1.88 / 4`) show no statistically significant difference (`Mann–Whitney U = 15,707.0, p = 0.232`), narrowing to `1.91` vs. `1.99` within `2026` (`p = 0.683`; all yearly `p >= 0.48`).
+Peer-reviewed studies (`n = 181`, mean `1.77 / 4`) and preprints (`n = 252`, mean `1.89 / 4`) show no statistically significant difference (`Mann–Whitney U = 21,633.5, p = 0.347`), matching at `1.99` vs. `1.97` within `2026` (`p = 0.941`; all yearly `p >= 0.44`).
 
 ---
 

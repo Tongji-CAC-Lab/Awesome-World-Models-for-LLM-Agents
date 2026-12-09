@@ -36,7 +36,7 @@ Detailed figures and empirical findings accompanying our **433-paper corpus** (`
 | Multi-seed variance or significance test (`stats_rigor`) | 159 (43.6%) | 197 (45.5%) |
 | **Passes all 4 checks (`4 / 4`)** | **29 (7.9%)** | **36 (8.3%)** |
 
-Peer-reviewed (`n = 103`, mean `1.71/4`) vs. preprints (`n = 330`, mean `1.88/4`): Mann–Whitney `U = 15,707.0, p = 0.232` (within 2026: `1.91` vs. `1.99`, `p = 0.683`; all yearly `p >= 0.48`).
+Peer-reviewed (`n = 181`, mean `1.77/4`) vs. preprints (`n = 252`, mean `1.89/4`): Mann–Whitney `U = 21,633.5, p = 0.347` (within 2026: `1.99` vs. `1.97`, `p = 0.941`; all yearly `p >= 0.44`).
 
 ### Five Recurring Degradation Regimes (Multi-Label, `N = 433`)
 
