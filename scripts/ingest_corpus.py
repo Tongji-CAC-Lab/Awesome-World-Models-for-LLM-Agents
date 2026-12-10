@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible corpus ingestion script for Awesome-World-Models-for-LLM-Agents.
 
-Builds data/papers.json from the verified 433-paper empirical corpus underlying:
+Builds data/papers.json from the verified 441-paper empirical corpus underlying:
   "World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence"
   (Yishuo Li, Qi Zhang*, Cong Wang, Liang Hu, Yunfan Ren, Lei Zhu, Heng Tao Shen — Tongji University).
 
@@ -30,7 +30,7 @@ DEFAULT_BIB = Path(os.environ.get("WM_BIB_PATH", "./inputs/draft_references.bib"
 DEFAULT_METADATA = Path(os.environ.get("WM_METADATA_PATH", "./inputs/papers_metadata.json"))
 DEFAULT_OUT = REPO_ROOT / "data" / "papers.json"
 
-CORPUS_CUTOFF = "2026-12-05"
+CORPUS_CUTOFF = "2026-12-09"
 
 # Verified split of full_observation (97) into:
 # - Pixel / Video Rollouts (27)
@@ -65,6 +65,7 @@ PIXEL_VIDEO_IDS = {
     "arxiv:2611.04073",  # RAG-PJ (eval: oracle visual rollouts)
     "arxiv:2611.38268",  # PAN 2
     "arxiv:2612.01211",  # FaB-Fly
+    "arxiv:2612.02446",  # WASD
 }
 
 SPATIAL_3D_PHYSICS_IDS = {
@@ -79,6 +80,7 @@ SPATIAL_3D_PHYSICS_IDS = {
     "arxiv:2608.22971",  # ParallelWorld
     "arxiv:2610.24676",  # From Views to Worlds
     "arxiv:2604.26934",  # WorldVLM (ACM MM 2026)
+    "arxiv:2612.13006",  # HS-CVR
 }
 
 # Evaluation/probing studies whose substrate is video/visual but are diagnostic benchmarks

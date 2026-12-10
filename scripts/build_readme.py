@@ -4,14 +4,14 @@
 Reads:
   - data/papers.json
   - data/surveys.json
-  - data/transfer_audit_145.json
+  - data/transfer_audit_147.json
 
 Generates:
   - README.md                (Clean primary portal: Latest Papers by date + Papers by Category)
-  - docs/by_domain.md        (Full 433-paper catalog grouped by Interactive World Domain)
-  - docs/by_coupling.md      (Full 433-paper catalog grouped by Axis II Coupling Topology)
-  - docs/by_consumption.md   (Multi-label Axis III Consumption pathways + 68 Evaluation Studies)
-  - docs/survey_analysis.md  (Full quantitative audits, figures, rigor checks & 145-config transfer)
+  - docs/by_domain.md        (Full 441-paper catalog grouped by Interactive World Domain)
+  - docs/by_coupling.md      (Full 441-paper catalog grouped by Axis II Coupling Topology)
+  - docs/by_consumption.md   (Multi-label Axis III Consumption pathways + 70 Evaluation Studies)
+  - docs/survey_analysis.md  (Full quantitative audits, figures, rigor checks & 147-config transfer)
 
 Run with `--check` in CI to verify all generated Markdown files are strictly in sync
 with the JSON database.
@@ -30,7 +30,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PAPERS_PATH = REPO_ROOT / "data" / "papers.json"
 SURVEYS_PATH = REPO_ROOT / "data" / "surveys.json"
-TRANSFER_PATH = REPO_ROOT / "data" / "transfer_audit_145.json"
+TRANSFER_PATH = REPO_ROOT / "data" / "transfer_audit_147.json"
 
 README_PATH = REPO_ROOT / "README.md"
 BY_DOMAIN_PATH = REPO_ROOT / "docs" / "by_domain.md"
@@ -120,16 +120,16 @@ SUBSTRATE_ORDER = [
     ),
 ]
 
-# Verified Table 3 trained-world-model counts (total = 203 / 433 = 46.9%)
+# Verified Table 3 trained-world-model counts (total = 207 / 441 = 46.9%)
 SUBSTRATE_TRAINED: dict[str, tuple[int, str]] = {
     "Natural Language & DOM Observations": (43, "73%"),
-    "Structured Text & Schemas": (39, "47%"),
-    "State Deltas": (26, "74%"),
-    "Symbolic Graphs": (11, "19%"),
+    "Structured Text & Schemas": (40, "48%"),
+    "State Deltas": (27, "75%"),
+    "Symbolic Graphs": (12, "20%"),
     "Explicit Belief Carriers": (19, "36%"),
-    "Executable Code & PDDL": (16, "25%"),
-    "Pixel / Video Rollouts": (16, "59%"),
-    "3D / Active-View / Physics": (5, "45%"),
+    "Executable Code & PDDL": (16, "24%"),
+    "Pixel / Video Rollouts": (17, "61%"),
+    "3D / Active-View / Physics": (5, "42%"),
     "Latent & Visual Features": (28, "76%"),
     "Prompt-Only Implicit Probes": (0, "0%"),
 }
@@ -247,14 +247,14 @@ DOMAIN_META = {
 }
 
 DOMAIN_TRAINED_AND_VIS: dict[str, tuple[int, str, str]] = {
-    "Web / GUI / OS": (30, "64%", "◐ / ◐ / ◐"),
-    "Code / SWE / Tools": (20, "43%", "● / ◐ / –"),
-    "Games & Long-Horizon Planning": (33, "41%", "● / – / ◐"),
-    "Embodied Robotics & VLN": (44, "51%", "– / ● / ●"),
+    "Web / GUI / OS": (30, "63%", "◐ / ◐ / ◐"),
+    "Code / SWE / Tools": (21, "45%", "● / ◐ / –"),
+    "Games & Long-Horizon Planning": (33, "40%", "● / – / ◐"),
+    "Embodied Robotics & VLN": (46, "52%", "– / ● / ●"),
     "Autonomous Driving": (5, "100%", "– / ● / ●"),
     "Social & User Simulation": (23, "43%", "– / ◐ / ●"),
     "Scientific & Clinical": (7, "32%", "◐ / ◐† / ●"),
-    "General Benchmarks & Cross-Domain": (41, "44%", "mixed"),
+    "General Benchmarks & Cross-Domain": (42, "44%", "mixed"),
 }
 
 TABLE1_SYMBOL = {
@@ -533,9 +533,9 @@ def generate_readme(
     n_peer = sum(1 for p in papers if p["pub_track"] == "peer_reviewed")
     n_pre = sum(1 for p in papers if p["pub_track"] == "preprint")
     n_nontext_sub = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
-    n_trained = int(meta.get("trained_world_models", 203))
+    n_trained = int(meta.get("trained_world_models", 207))
     trained_pct = (100.0 * n_trained / total) if total else 0.0
-    n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 145
+    n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 147
 
     by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
     by_substrate: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -592,11 +592,11 @@ def generate_readme(
         '  <img src="assets/overview.png" alt="Three-axis conceptual overview of world models in LLM-based agents" width="96%"/>',
         "</p>",
         "",
-        "2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and 145-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:",
+        "2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and 147-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:",
         "",
         f"- **Substrates (`N = {total}`):** `{n_symb}` symbolic/programmatic, `{n_nontext_sub}` non-text (`{n_pix}` pixel/video, `{n_3d}` 3D/physics, `{n_lat}` latent), and `{len(by_substrate['Prompt-Only Implicit Probes'])}` prompt-only implicit probes.",
-        f"- **Training & Coupling:** `{n_trained} / 433` (`46.9%`) in the audited core train a world model; across all `{total}` tracked papers, `{len(by_coupling['Decoupled External Engine'])}` use external engines, `{len(by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
-        "- **Evaluation Reality (`N = 433` survey snapshot):** `409` papers (`94.5%`) report empirical negative results (top failure: compute/latency overhead at `20.6%`), and only `36 / 433` (`8.3%`) satisfy all four methodological rigor checks.",
+        f"- **Training & Coupling:** `{n_trained} / 441` (`46.9%`) in the audited core train a world model; across all `{total}` tracked papers, `{len(by_coupling['Decoupled External Engine'])}` use external engines, `{len(by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
+        "- **Evaluation Reality (`N = 441` full-text corpus):** `418` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `21.5%`), and only `39 / 441` (`8.8%`) satisfy all four methodological rigor checks.",
         "",
         '<p align="center">',
         '  <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>',
@@ -604,8 +604,8 @@ def generate_readme(
         "",
         "## News",
         "",
-        f"- **`[2026-12-09]`** Added **10 new verified papers** (living list **`{total}` papers**; core survey audit remains anchored at `N = 433` through `2026-12-05`), synced peer-reviewed venue labels (`181 / 433` in core, `182 / {total}` overall), and updated Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.",
-        f"- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **{n_configs}-configuration transfer audit** ([`data/transfer_audit_145.json`](data/transfer_audit_145.json)), organized both **chronologically** and **by taxonomy**.",
+        f"- **`[2026-12-09]`** Full-text corpus update synced with the revised manuscript (**`N = {total}` full-text verified papers**: `371` method systems + `70` evaluation studies; `181` peer-reviewed + `260` preprints; 8 new full-text additions after excluding abstract-triage candidates *HAWM* and *GridWorld-VLM* under C1), updated **`147`-configuration transfer audit** (`data/transfer_audit_147.json`, `580` placements), refreshed all figures, and upgraded Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.",
+        f"- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.",
         "- **`[Automation]`** Enabled a weekly GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs.",
         "- **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).",
         "",
@@ -856,7 +856,7 @@ def generate_readme(
             "| :--- | :--- |",
             f"| **[Interactive Web Explorer]({PAGES_URL})** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |",
             f"| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of all {total} verified papers with 3-axis labels & summaries |",
-            f"| **[`data/transfer_audit_145.json`](data/transfer_audit_145.json)** | {n_configs} deduplicated mechanism configurations (564 placements, 28 families; `N = 433` snapshot) |",
+            f"| **[`data/transfer_audit_147.json`](data/transfer_audit_147.json)** | {n_configs} deduplicated mechanism configurations (580 placements, 28 families; `N = 441` corpus) |",
             "| **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |",
             "| **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |",
             "| **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |",
@@ -1050,7 +1050,7 @@ def generate_survey_analysis(
     total = len(papers)
     n_method = meta["method_systems"]
     n_eval = meta["evaluation_studies"]
-    n_trained = int(meta.get("trained_world_models", 203))
+    n_trained = int(meta.get("trained_world_models", 207))
     n_nontext = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
 
     out: list[str] = [
@@ -1076,7 +1076,7 @@ def generate_survey_analysis(
         "",
         "## 2. Four-Stage Attribution Chain & Failure Regimes",
         "",
-        "`Stage 1: Intrinsic Fidelity (61.2%)` → `Stage 2: Consumer Utilization (Report–Action Gap)` → `Stage 3: Compute-Matched Utility (89.6%)` → `Stage 4: Cross-Dynamics Transfer (65.6% OOD splits)`",
+        "`Stage 1: Intrinsic Fidelity (61.7%)` → `Stage 2: Consumer Utilization (Report–Action Gap)` → `Stage 3: Compute-Matched Utility (90.0%)` → `Stage 4: Cross-Dynamics Transfer (65.5% OOD splits)`",
         "",
         '<p align="center">',
         '  <img src="../assets/attribution_failures.png" alt="Attribution chain, rigor score distribution, and empirical failure modes" width="96%"/>',
@@ -1084,34 +1084,34 @@ def generate_survey_analysis(
         "",
         "### Four-Check Methodological Rigor Audit",
         "",
-        "| Rigor Check (`0–4` Score) | Method Systems (`n = 365`) | Full Corpus (`N = 433`) |",
+        "| Rigor Check (`0–4` Score) | Method Systems (`n = 371`) | Full Corpus (`N = 441`) |",
         "| :--- | :---: | :---: |",
-        "| Paired intrinsic fidelity + downstream utility (`both_layers`) | 201 (55.1%) | 225 (52.0%) |",
-        "| Oracle upper-bound control (`oracle_upper_bound`) | 85 (23.3%) | 107 (24.7%) |",
-        "| Compute / cost accounting mention (`cost_accounting`) | 233 (63.8%) | 268 (61.9%) |",
-        "| Multi-seed variance or significance test (`stats_rigor`) | 159 (43.6%) | 197 (45.5%) |",
-        "| **Passes all 4 checks (`4 / 4`)** | **29 (7.9%)** | **36 (8.3%)** |",
+        "| Paired intrinsic fidelity + downstream utility (`both_layers`) | 206 (55.5%) | 232 (52.6%) |",
+        "| Oracle upper-bound control (`oracle_upper_bound`) | 90 (24.3%) | 113 (25.6%) |",
+        "| Compute / cost accounting mention (`cost_accounting`) | 241 (65.0%) | 277 (62.8%) |",
+        "| Multi-seed variance or significance test (`stats_rigor`) | 164 (44.2%) | 203 (46.0%) |",
+        "| **Passes all 4 checks (`4 / 4`)** | **31 (8.4%)** | **39 (8.8%)** |",
         "",
-        "Peer-reviewed (`n = 181`, mean `1.77/4`) vs. preprints (`n = 252`, mean `1.89/4`): Mann–Whitney `U = 21,633.5, p = 0.347` (within 2026: `1.99` vs. `1.97`, `p = 0.941`; all yearly `p >= 0.44`).",
+        "Peer-reviewed (`n = 181`, mean `1.78/4`) vs. preprints (`n = 260`, mean `1.93/4`): Mann–Whitney `U = 21,963.0, p = 0.220` (within 2026: `1.99` vs. `2.01`, `p = 0.866`; all yearly `p >= 0.58`).",
         "",
-        "### Five Recurring Degradation Regimes (Multi-Label, `N = 433`)",
+        "### Five Recurring Degradation Regimes (Multi-Label, `N = 441`)",
         "",
-        "Across the corpus, **409 papers (`94.5%`)** report empirical negative results and **23** note qualitative caveats (**432** overall):",
+        "Across the corpus, **418 papers (`94.8%`)** report empirical negative results and **22** note qualitative caveats (**440** overall):",
         "",
         "| Degradation Regime | Multi-Label Counts | Core Failure Mechanism |",
         "| :--- | :--- | :--- |",
-        "| **Compute, Latency, and Context Overhead** | `89` (20.6%) | Branching lookahead & verbose rollouts saturate budgets; single most frequent failure |",
-        "| **Hallucination, Illegal Transitions, and Coverage Gaps** | Halluc.: `81` (18.7%); Low cov.: `35` (8.1%) | Fabricated UI widgets, error-path optimism bias, omitted rare rules |",
-        "| **Rollout Drift, Decay, OOD Shift, and Staleness** | Drift: `85` (19.6%); Decay: `68` (15.7%); OOD: `68` (15.7%); Staleness: `9` (2.1%) | Recursive rollout compounding, belief inertia, non-stationary shift |",
-        "| **Counter-Intuitive Degradation and Training Collapse** | Perf. drop: `74` (17.1%); Collapse: `71` (16.4%) | Reward hacking, under-budgeted latent refinement, host forecast misuse |",
-        "| **Judge Bias and Oracle Reliance** | Judge bias: `50` (11.5%); Oracle: `48` (11.1%) | Fragile LLM-as-Judge compliance bias, privileged resets, ground-truth state leaks |",
+        "| **Compute, Latency, and Context Overhead** | `95` (21.5%) | Branching lookahead & verbose rollouts saturate budgets; single most frequent failure |",
+        "| **Hallucination, Illegal Transitions, and Coverage Gaps** | Halluc.: `82` (18.6%); Low cov.: `38` (8.6%) | Fabricated UI widgets, error-path optimism bias, omitted rare rules |",
+        "| **Rollout Drift, Decay, OOD Shift, and Staleness** | Drift: `86` (19.5%); Decay: `72` (16.3%); OOD: `71` (16.1%); Staleness: `10` (2.3%) | Recursive rollout compounding, belief inertia, non-stationary shift |",
+        "| **Counter-Intuitive Degradation and Training Collapse** | Perf. drop: `74` (16.8%); Collapse: `73` (16.6%) | Reward hacking, under-budgeted latent refinement, host forecast misuse |",
+        "| **Judge Bias and Oracle Reliance** | Judge bias: `55` (12.5%); Oracle: `52` (11.8%) | Fragile LLM-as-Judge compliance bias, privileged resets, ground-truth state leaks |",
         "",
         "---",
         "",
-        "## 3. Domain Profiles & 145-Configuration Transferability Audit",
+        "## 3. Domain Profiles & 147-Configuration Transferability Audit",
         "",
         '<p align="center">',
-        '  <img src="../assets/domains_transfer.png" alt="Domain structural profile and 145-configuration transferability audit" width="96%"/>',
+        '  <img src="../assets/domains_transfer.png" alt="Domain structural profile and 147-configuration transferability audit" width="96%"/>',
         "</p>",
         "",
     ]
@@ -1126,7 +1126,7 @@ def generate_survey_analysis(
         n_untest = bc["not_assessed"]
         out.extend(
             [
-                f"Released in [`data/transfer_audit_145.json`](../data/transfer_audit_145.json), aggregating **`{transfer_data['total_role_placements']}` role placements** (`{transfer_data['method_system_placements']}` method + `{transfer_data['evaluation_study_placements']}` eval) across **`{transfer_data['unique_mechanism_families']}` mechanism families** into **`{n_cfg}` deduplicated configurations**:",
+                f"Released in [`data/transfer_audit_147.json`](../data/transfer_audit_147.json), aggregating **`{transfer_data['total_role_placements']}` role placements** (`{transfer_data['method_system_placements']}` method + `{transfer_data['evaluation_study_placements']}` eval) across **`{transfer_data['unique_mechanism_families']}` mechanism families** into **`{n_cfg}` deduplicated configurations**:",
                 "",
                 "| Audit Dimension | Category | Count | Share | Interpretation |",
                 "| :--- | :--- | :---: | :---: | :--- |",

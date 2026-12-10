@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = REPO_ROOT / "data" / "schema.json"
 PAPERS_PATH = REPO_ROOT / "data" / "papers.json"
 SURVEYS_PATH = REPO_ROOT / "data" / "surveys.json"
-TRANSFER_PATH = REPO_ROOT / "data" / "transfer_audit_145.json"
+TRANSFER_PATH = REPO_ROOT / "data" / "transfer_audit_147.json"
 README_PATH = REPO_ROOT / "README.md"
 BY_DOMAIN_PATH = REPO_ROOT / "docs" / "by_domain.md"
 
@@ -248,17 +248,17 @@ def validate_surveys_and_transfer(
 
     configs = transfer.get("configurations", [])
     families = transfer.get("mechanism_families", [])
-    if len(configs) != 145 or transfer.get("deduplicated_configurations") != 145:
-        errors.append(f"data/transfer_audit_145.json: expected 145 configurations, got {len(configs)}")
+    if len(configs) != 147 or transfer.get("deduplicated_configurations") != 147:
+        errors.append(f"data/transfer_audit_147.json: expected 147 configurations, got {len(configs)}")
     if len(families) != 28 or transfer.get("unique_mechanism_families") != 28:
-        errors.append(f"data/transfer_audit_145.json: expected 28 mechanism families, got {len(families)}")
+        errors.append(f"data/transfer_audit_147.json: expected 28 mechanism families, got {len(families)}")
 
     gc = Counter(c.get("generality_class") for c in configs)
-    if gc.get("general") != 81 or gc.get("conditional") != 64:
-        errors.append(f"data/transfer_audit_145.json: generality split mismatch {dict(gc)} (expected 81/64)")
+    if gc.get("general") != 82 or gc.get("conditional") != 65:
+        errors.append(f"data/transfer_audit_147.json: generality split mismatch {dict(gc)} (expected 82/65)")
     bc = Counter(c.get("backend_binding_status") for c in configs)
-    if bc.get("engine_locked") != 3 or bc.get("not_assessed") != 142:
-        errors.append(f"data/transfer_audit_145.json: binding split mismatch {dict(bc)} (expected engine_locked=3, not_assessed=142)")
+    if bc.get("domain_bound") != 3 or bc.get("not_assessed") != 144:
+        errors.append(f"data/transfer_audit_147.json: binding split mismatch {dict(bc)} (expected domain_bound=3, not_assessed=144)")
 
     return errors
 
@@ -342,7 +342,7 @@ def main() -> int:
         f"{m['verified_non_text_studies']} verified non-text method tag, "
         f"{m.get('trained_world_models', '?')} trained, "
         f"{m['cited_in_survey_core']} cited in survey) | "
-        f"10 Table 1 rows | 145 transfer configs (28 families) | "
+        f"10 Table 1 rows | 147 transfer configs (28 families) | "
         f"0 schema errors | 0 duplicates | 0 broken links | {len(expected_outputs)} Markdown views in sync."
     )
     return 0

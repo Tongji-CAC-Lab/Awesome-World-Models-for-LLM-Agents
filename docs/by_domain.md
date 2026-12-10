@@ -2,26 +2,25 @@
 
 # Papers by Interactive World Domain
 
-Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **441-paper catalog** grouped by application domain (cutoff `2026-12-09`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (49) | [Code / SWE / Tools](#code-swe-tools) (46) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (82)
-- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (90) | [Autonomous Driving](#autonomous-driving) (5)
-- **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (53) | [Scientific & Clinical](#scientific-clinical) (23)
+- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (48) | [Code / SWE / Tools](#code-swe-tools) (47) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (82)
+- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (89) | [Autonomous Driving](#autonomous-driving) (5)
+- **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (53) | [Scientific & Clinical](#scientific-clinical) (22)
 - **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (95)
 
 ## Digital & Software-Mediated Worlds (177 papers)
 
 <a id="web-gui-os"></a>
 
-### Web / GUI / OS (49 papers)
+### Web / GUI / OS (48 papers)
 
-> **Trained WMs:** 30 (64%) | **V / I / S:** ◐ / ◐ / ◐ | **Dominant Substrates:** Text deltas, GUI images, latent slots | **Bottleneck:** UI churn, hidden backend state, branching latency
+> **Trained WMs:** 30 (63%) | **V / I / S:** ◐ / ◐ / ◐ | **Dominant Substrates:** Text deltas, GUI images, latent slots | **Bottleneck:** UI churn, hidden backend state, branching latency
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 2026.12 | **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents | arXiv | NL / DOM | External | Converts failed agent runs into replay-verified counterfactual branches to train a Counterfactual Agent World Model that scores and ranks executable repairs on 2WikiMultiHopQA, DBBench, and OSBench. | [arXiv](https://arxiv.org/abs/2612.13437) |
 | 2026.12 | **WebLinker**: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents | arXiv | Symbolic Graph | External | Builds and densifies a website state-transition graph via exploration and trial-and-error, then deploys a semantic walker to synthesize executable long-horizon training trajectories for web agents on WebArena and Mind2Web. | [arXiv](https://arxiv.org/abs/2612.13085) |
 | 2026.11 | **MKD2World**: A Typed Spatial Markdown World Model for Web Agents | arXiv | Struct. Text | External | Trains a Typed Spatial Markdown web world model queried on demand with an agent digest step, lifting Online-Mind2Web success from 22.94% to 37.61%. | [arXiv](https://arxiv.org/abs/2611.06544) |
 | 2026.11 | **RAG-PJ**: Computer-Use Agents Gain Little Benefit from a World Model When Conditioned on Tutorials | arXiv | Pixel / Video | External | Demonstrates that tutorial-conditioned computer-use agents gain no significant benefit even from oracle QEMU VM visual rollouts due to judge-reasoning bottlenecks. | [arXiv](https://arxiv.org/abs/2611.04073) |
@@ -73,12 +72,13 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 
 <a id="code-swe-tools"></a>
 
-### Code / SWE / Tools (46 papers)
+### Code / SWE / Tools (47 papers)
 
-> **Trained WMs:** 20 (43%) | **V / I / S:** ● / ◐ / – | **Dominant Substrates:** Executable code, schemas, tool traces | **Bottleneck:** Long-tail specs, error-path optimism bias
+> **Trained WMs:** 21 (45%) | **V / I / S:** ● / ◐ / – | **Dominant Substrates:** Executable code, schemas, tool traces | **Bottleneck:** Long-tail specs, error-path optimism bias
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents | arXiv | Struct. Text | External | Converts failed agent runs into replay-verified counterfactual branches to train a Counterfactual Agent World Model that scores and ranks executable repairs on 2WikiMultiHopQA, DBBench, and OSBench. | [arXiv](https://arxiv.org/abs/2612.13437) |
 | 2026.12 | **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents | arXiv | Struct. Text | Internalized | Internalizes product-level outcome forecasting into coding agents, lifting SWE-MM by +10.4 pp with fewer tokens while external WMs collapse performance at 5.6x cost. | [arXiv](https://arxiv.org/abs/2612.04946) |
 | 2026.12 | **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents | arXiv | Struct. Text | External | Maintains a Decision-Sufficient State sidecar world model for coding and computer-use risk auditing, achieving 91.03% macro AUROC across four agent cohorts. | [arXiv](https://arxiv.org/abs/2612.00802) |
 | 2026.10 | **AWM (Read-Grounded)**: Agentic World Modeling for Agent Test-Time Scaling without Environment Replica | arXiv | Struct. Text | Shared Loop | Reformulates next-observation simulation as multi-turn read-only evidence acquisition to enable safe test-time scaling without workspace replicas. | [arXiv](https://arxiv.org/abs/2610.40927) |
@@ -130,7 +130,7 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 
 ### Games & Long-Horizon Planning (82 papers)
 
-> **Trained WMs:** 33 (41%) | **V / I / S:** ● / – / ◐ | **Dominant Substrates:** Code/PDDL, graphs, structured text | **Bottleneck:** Sparse credit assignment, rare-rule adequacy
+> **Trained WMs:** 33 (40%) | **V / I / S:** ● / – / ◐ | **Dominant Substrates:** Code/PDDL, graphs, structured text | **Bottleneck:** Sparse credit assignment, rare-rule adequacy
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -217,17 +217,16 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 | 2023.05 | **ByteSized32**: A Corpus and Challenge Task for Generating Task-Specific World Models Expressed as Text Games | EMNLP 2023 | Code / PDDL | External | Benchmarks LLM synthesis of executable Python text-game simulators from natural-language task specifications. | [arXiv](https://arxiv.org/abs/2305.14879) |
 | 2023.04 | Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions | arXiv | Implicit Probe | Shared Loop | Precisely, ChatGPT can not construct the world model by playing the game or even reading the game manual; it may fail to leverage the world knowledge that it already has... | [arXiv](https://arxiv.org/abs/2304.02868) |
 
-## Physical & Embodied Worlds (95 papers)
+## Physical & Embodied Worlds (94 papers)
 
 <a id="embodied-robotics-vln"></a>
 
-### Embodied Robotics & VLN (90 papers)
+### Embodied Robotics & VLN (89 papers)
 
-> **Trained WMs:** 44 (51%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** Video rollouts, 3D views, physics, visual latents | **Bottleneck:** 3D occlusion, contact physics, sim-to-real transfer
+> **Trained WMs:** 46 (52%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** Video rollouts, 3D views, physics, visual latents | **Bottleneck:** 3D occlusion, contact physics, sim-to-real transfer
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| 2026.12 | **HAWM**: Height-Aware World Modeling for Continuous Vision-and-Language Navigation | arXiv | Latent | Shared Loop | Models camera-height variation as a vertical embodied action with an action-conditioned latent dynamics model and observed-imagined state interface for continuous VLN across a seven-height R2R-CE protocol. | [arXiv](https://arxiv.org/abs/2612.13264) |
 | 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Stores manipulation history as a versioned scene graph of typed agent-attributed commits, paired with a checkable world model that predicts grounded subgoal deltas for a VLA executor and verifies completion directly. | [arXiv](https://arxiv.org/abs/2612.13192) |
 | 2026.12 | **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning | arXiv | 3D / Physics | External | Test-time scaling for VLM spatial reasoning pairing hypothesis-guided camera search with counterfactual view refinement over a view-synthesis world model, introducing RefS-Bench. | [arXiv](https://arxiv.org/abs/2612.13006) |
 | 2026.12 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | Latent | External | To this end, we propose World Dynamics to Task Progress (W2P), a task-state-driven framework for reliable embodied decision-making. | [arXiv](https://arxiv.org/abs/2612.03548) |
@@ -332,7 +331,7 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 | 2026.05 | **Reason--Imagine--Act**: Closed-Loop LLM Decision Making with World Models for Autonomous Driving | IEEE ITSC 2026 | State Delta | Shared Loop | We propose Reason--Imagine--Act (RIA), a closed-loop framework that couples an LLM reasoner with an action-conditioned world model for online safety verification. | [arXiv](https://arxiv.org/abs/2605.24004) |
 | 2025.12 | **MindDrive**: An All-in-One Framework Bridging World Models and Vision-Language Model for End-to-End Autonomous Driving | arXiv | Latent | Co-Evolution | Bridges latent driving world models with vision-language planning in a unified autonomous driving control loop. | [arXiv](https://arxiv.org/abs/2512.04441) |
 
-## Social, Interactive-User & Scientific Worlds (76 papers)
+## Social, Interactive-User & Scientific Worlds (75 papers)
 
 <a id="social-user-simulation"></a>
 
@@ -398,7 +397,7 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 
 <a id="scientific-clinical"></a>
 
-### Scientific & Clinical (23 papers)
+### Scientific & Clinical (22 papers)
 
 > **Trained WMs:** 7 (32%) | **V / I / S:** ◐ / ◐† / ● | **Dominant Substrates:** Causal/probabilistic programs, domain simulators | **Bottleneck:** High safety stakes, sparse experimental validation
 
@@ -422,7 +421,6 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 | 2026.05 | Agentifying Patient Dynamics within LLMs through Interacting with Clinical World Model | arXiv | NL / DOM | Shared Loop | We introduce SepsisAgent, a world model-augmented LLM agent for sepsis treatment recommendation. | [arXiv](https://arxiv.org/abs/2605.14723) |
 | 2026.01 | **PathWise**: Planning through World Model for Automated Heuristic Design via Self-Evolving LLMs | ICML 2026 | Symbolic Graph | Co-Evolution | We propose a novel multi-agent reasoning framework, referred to as Planning through World Model for Automated Heuristic Design via Self-Evolving LLMs (PathWise)... | [arXiv](https://arxiv.org/abs/2601.20539) |
 | 2026.01 | **FOREAGENT**: Can We Predict Before Executing Machine Learning Agents? | ACL 2026 | Struct. Text | Shared Loop | We demonstrate that LLMs exhibit significant predictive capabilities when primed with a Verified Data Analysis Report, achieving 61.5% accuracy and robust confidence calibration. | [arXiv](https://arxiv.org/abs/2601.05930) |
-| 2026 | **GridWorld-VLM**: A Lightweight World-Model Agent for Active Substation Inspection | IEEE PRAI 2026 | Belief (H=0) | External | Combines a LoRA-adapted 507M VLM, a masked-tile belief world model, and a semantic-novelty planner for budget-constrained active substation inspection without temporal dynamics assumptions. | [DOI](https://doi.org/10.1109/prai70962.2026.11809277) |
 | 2025.11 | **Ask WhAI**: Probing Belief Formation in Role-Primed LLM Agents | EPiC Series in Technology 2025 | Belief (H=0) | Shared Loop | Probes epistemic belief formation and perspective tracking in role-primed LLM agents across partially observable scenarios. | [arXiv](https://arxiv.org/abs/2511.14780) |
 | 2025.11 | **Kosmos**: An AI Scientist for Autonomous Discovery | arXiv | Struct. Text | Shared Loop | Here we present Kosmos, an AI scientist that automates data-driven discovery. | [arXiv](https://arxiv.org/abs/2511.02824) |
 | 2025.10 | Evolving Interactive Diagnostic Agents in a Virtual Clinical Environment | arXiv | NL / DOM | External | We present a framework for training large language models (LLMs) as diagnostic agents with reinforcement learning, enabling them to manage multi-turn interactive diagnostic processes... | [arXiv](https://arxiv.org/abs/2510.24654) |
@@ -434,12 +432,12 @@ Complete **443-paper catalog** grouped by application domain (cutoff `2026-12-09
 
 ### General Benchmarks & Cross-Domain (95 papers)
 
-> **Trained WMs:** 41 (44%) | **V / I / S:** mixed | **Dominant Substrates:** Cross-substrate evaluation harnesses & multi-domain frameworks | **Bottleneck:** Compute-matched controls, fidelity–utility decoupling
+> **Trained WMs:** 42 (44%) | **V / I / S:** mixed | **Dominant Substrates:** Cross-substrate evaluation harnesses & multi-domain frameworks | **Bottleneck:** Compute-matched controls, fidelity–utility decoupling
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
 | 2026.12 | **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | State Delta | Internalized | Jointly optimizes GRPO with auxiliary prediction of ordered multi-step task-relevant state changes from successful rollouts, adding zero inference-time world-model calls across ALFWorld, WebShop, and ScienceWorld. | [arXiv](https://arxiv.org/abs/2612.13675) |
-| 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | Implicit Probe | External | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
+| 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | Implicit Probe | Shared Loop | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
 | 2026.12 | **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation | arXiv | NL / DOM | External | Demonstrates that 2% contrastive poisoning of outsourced world-model training data achieves 43.6-70.0% targeted action hijacking while preserving benign utility. | [arXiv](https://arxiv.org/abs/2612.03051) |
 | 2026.11 | Do We Still Need Reinforcement Learning When We Can Read the World Model? | arXiv | Code / PDDL | External | We investigate an alternative paradigm in which autonomous LLM-based coding agents directly synthesize control policies by reasoning over readable world models. | [arXiv](https://arxiv.org/abs/2611.34656) |
 | 2026.11 | **Predictive Guardrails Audit**: Predictive Safety Guardrails Do Not Always Make LLM Agents Safer | arXiv | Struct. Text | External | Exposes a prediction-to-action gap in predictive safety guardrails: corrupted forecasts can fake safety by collapsing completion while oracle sandboxes still leak risks. | [arXiv](https://arxiv.org/abs/2611.02815) |

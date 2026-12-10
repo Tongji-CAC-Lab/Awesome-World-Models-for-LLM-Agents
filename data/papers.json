@@ -13,19 +13,19 @@
     "affiliation": "Tongji University",
     "corpus_cutoff": "2026-12-09",
     "schema_version": "1.0.0",
-    "total_papers": 443,
-    "method_systems": 373,
+    "total_papers": 441,
+    "method_systems": 371,
     "evaluation_studies": 70,
-    "peer_reviewed": 182,
-    "preprints": 261,
-    "verified_non_text_studies": 48,
-    "non_text_substrate_total": 78,
-    "trained_world_models": 203,
+    "peer_reviewed": 181,
+    "preprints": 260,
+    "verified_non_text_studies": 50,
+    "non_text_substrate_total": 77,
+    "trained_world_models": 207,
     "cited_in_survey_core": 143,
     "total_bib_references": 186,
     "flagship_count": 68,
-    "survey_snapshot_cutoff": "2026-12-05",
-    "survey_snapshot_papers": 433
+    "survey_snapshot_cutoff": "2026-12-09",
+    "survey_snapshot_papers": 441
   },
   "papers": [
     {
@@ -15409,50 +15409,15 @@
       "bib_key": null,
       "flagship": false,
       "non_text_verified": false,
-      "axis1_substrate": "Natural Language & DOM Observations",
+      "axis1_substrate": "Structured Text & Schemas",
       "axis2_coupling": "Decoupled External Engine",
       "axis3_consumption": [
         "Safety Guardrails & Recovery"
       ],
       "domain_group": "Digital & Software-Mediated Worlds",
-      "domain": "Web / GUI / OS",
+      "domain": "Code / SWE / Tools",
       "eval_role": "security_failure_audit",
       "summary": "Converts failed agent runs into replay-verified counterfactual branches to train a Counterfactual Agent World Model that scores and ranks executable repairs on 2WikiMultiHopQA, DBBench, and OSBench.",
-      "added_date": "2026-12-09"
-    },
-    {
-      "id": "arxiv:2612.13264",
-      "title": "Height-Aware World Modeling for Continuous Vision-and-Language Navigation",
-      "short_name": "HAWM",
-      "authors": [
-        "Boning Zhang",
-        "Xuan Yao",
-        "Chaoyue Ding",
-        "Yueying Kao",
-        "Junyu Gao",
-        "Changsheng Xu"
-      ],
-      "year": 2026,
-      "venue": "arXiv 2026",
-      "pub_track": "preprint",
-      "url": "https://arxiv.org/abs/2612.13264",
-      "arxiv_id": "2612.13264",
-      "doi": "",
-      "scope_group": "method_system",
-      "cited_in_survey": false,
-      "bib_key": null,
-      "flagship": false,
-      "non_text_verified": false,
-      "axis1_substrate": "Latent & Visual Features",
-      "axis2_coupling": "Shared-Backbone Loop",
-      "axis3_consumption": [
-        "Epistemic Grounding & Retrieval",
-        "Deliberative Foresight & Search"
-      ],
-      "domain_group": "Physical & Embodied Worlds",
-      "domain": "Embodied Robotics & VLN",
-      "eval_role": "closed_loop_utility",
-      "summary": "Models camera-height variation as a vertical embodied action with an action-conditioned latent dynamics model and observed-imagined state interface for continuous VLN across a seven-height R2R-CE protocol.",
       "added_date": "2026-12-09"
     },
     {
@@ -15492,7 +15457,7 @@
       "flagship": false,
       "non_text_verified": false,
       "axis1_substrate": "Prompt-Only Implicit Probes",
-      "axis2_coupling": "Decoupled External Engine",
+      "axis2_coupling": "Shared-Backbone Loop",
       "axis3_consumption": [
         "Evaluation, Benchmarks & Probes"
       ],
@@ -15596,7 +15561,7 @@
       "cited_in_survey": false,
       "bib_key": null,
       "flagship": false,
-      "non_text_verified": false,
+      "non_text_verified": true,
       "axis1_substrate": "3D / Active-View / Physics",
       "axis2_coupling": "Decoupled External Engine",
       "axis3_consumption": [
@@ -15646,41 +15611,6 @@
       "added_date": "2026-12-09"
     },
     {
-      "id": "doi:10.1109/prai70962.2026.11809277",
-      "title": "GridWorld-VLM: A Lightweight World-Model Agent for Active Substation Inspection",
-      "short_name": "GridWorld-VLM",
-      "authors": [
-        "Shunsheng Gui",
-        "Yi Chen",
-        "Boan Chen",
-        "Xiaoyin Xu",
-        "Yang Ding",
-        "Jiaming Qin"
-      ],
-      "year": 2026,
-      "venue": "IEEE PRAI 2026",
-      "pub_track": "peer_reviewed",
-      "url": "https://doi.org/10.1109/prai70962.2026.11809277",
-      "arxiv_id": "",
-      "doi": "10.1109/prai70962.2026.11809277",
-      "scope_group": "method_system",
-      "cited_in_survey": false,
-      "bib_key": null,
-      "flagship": false,
-      "non_text_verified": false,
-      "axis1_substrate": "Explicit Belief Carriers",
-      "axis2_coupling": "Decoupled External Engine",
-      "axis3_consumption": [
-        "Epistemic Grounding & Retrieval",
-        "Deliberative Foresight & Search"
-      ],
-      "domain_group": "Social, Interactive-User & Scientific Worlds",
-      "domain": "Scientific & Clinical",
-      "eval_role": "closed_loop_utility",
-      "summary": "Combines a LoRA-adapted 507M VLM, a masked-tile belief world model, and a semantic-novelty planner for budget-constrained active substation inspection without temporal dynamics assumptions.",
-      "added_date": "2026-12-09"
-    },
-    {
       "id": "arxiv:2612.02446",
       "title": "WASD: Writing Agents Steer Dreams",
       "short_name": "WASD",
@@ -15702,7 +15632,7 @@
       "cited_in_survey": false,
       "bib_key": null,
       "flagship": false,
-      "non_text_verified": false,
+      "non_text_verified": true,
       "axis1_substrate": "Pixel / Video Rollouts",
       "axis2_coupling": "Hybrid / Co-Evolution",
       "axis3_consumption": [

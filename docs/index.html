@@ -842,7 +842,7 @@
           <span class="overline-sep">/</span>
           <span>Living Empirical Archive</span>
           <span class="overline-sep">/</span>
-          <span class="overline-date">Cutoff <span id="hdr-cutoff">2026-12-05</span></span>
+          <span class="overline-date">Cutoff <span id="hdr-cutoff">2026-12-09</span></span>
         </div>
         <h1>World Models <em>for</em> LLM-Based Agents</h1>
         <p class="deck">
@@ -851,7 +851,7 @@
       </div>
       <div class="figures-strip" aria-label="Corpus summary">
         <div class="fig-item">
-          <div class="fig-num" id="kpi-total">433</div>
+          <div class="fig-num" id="kpi-total">441</div>
           <div class="fig-lbl">Papers</div>
         </div>
         <div class="fig-item">
@@ -1014,7 +1014,7 @@
     <section class="pane" id="pane-analytics">
       <div class="section-intro">
         <h2>Corpus Analytics &amp; Evidence Audit</h2>
-        <p>Quantitative breakdown of the core empirical corpus computed directly from <code>data/papers.json</code> and the 145-configuration transferability audit in <code>data/transfer_audit_145.json</code>.</p>
+        <p>Quantitative breakdown of the core empirical corpus computed directly from <code>data/papers.json</code> and the 147-configuration transferability audit in <code>data/transfer_audit_147.json</code>.</p>
       </div>
       <div class="analytics-grid" id="analytics-grid"></div>
     </section>
@@ -1045,7 +1045,7 @@
         <div class="chain-step">
           <div class="chain-num">Stage 01</div>
           <div class="chain-name">Intrinsic Fidelity</div>
-          <div class="chain-stat">265 / 433 studies (61.2%) report single-step or rollout prediction metrics.</div>
+          <div class="chain-stat">272 / 441 studies (61.7%) report single-step or rollout prediction metrics.</div>
         </div>
         <div class="chain-step">
           <div class="chain-num">Stage 02</div>
@@ -1055,12 +1055,12 @@
         <div class="chain-step">
           <div class="chain-num">Stage 03</div>
           <div class="chain-name">Matched Utility</div>
-          <div class="chain-stat">388 / 433 (89.6%) report task utility; 107 (24.7%) include an oracle bound.</div>
+          <div class="chain-stat">397 / 441 (90.0%) report task utility; 113 (25.6%) include an oracle bound.</div>
         </div>
         <div class="chain-step">
           <div class="chain-num">Stage 04</div>
           <div class="chain-name">Dynamics Transfer</div>
-          <div class="chain-stat">284 / 433 (65.6%) run OOD splits; 0 / 145 configs certified cross-engine.</div>
+          <div class="chain-stat">289 / 441 (65.5%) run OOD splits; 0 / 147 configs certified cross-engine.</div>
         </div>
       </div>
 
@@ -1078,7 +1078,7 @@
     <footer>
       <div>
         Source: <a href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/blob/main/data/papers.json" target="_blank" rel="noopener"><code>data/papers.json</code></a>
-        &amp; <a href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/blob/main/data/transfer_audit_145.json" target="_blank" rel="noopener"><code>transfer_audit_145.json</code></a>
+        &amp; <a href="https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/blob/main/data/transfer_audit_147.json" target="_blank" rel="noopener"><code>transfer_audit_147.json</code></a>
       </div>
       <div>Companion survey preprint forthcoming | MIT License</div>
     </footer>
@@ -1661,7 +1661,7 @@
               </div>
               <div class="hbar-val">${r.tot} <span>(${r.pct}%)</span></div>
             </div>`).join("")}
-          <div class="chart-note">354 symbolic/programmatic + 75 non-text perceptual + 4 prompt-only probes = 433. Overall trained: 203 / 433 (46.9%).</div>
+          <div class="chart-note">359 symbolic/programmatic + 77 non-text perceptual + 5 prompt-only probes = 441. Overall trained: 207 / 441 (46.9%).</div>
         </div>`;
 
       // 3. Domains with Trained WM overlay
@@ -1690,7 +1690,7 @@
               </div>
               <div class="hbar-val">${r.tot} <span>(${r.pct}%)</span></div>
             </div>`).join("")}
-          <div class="chart-note">174 digital + 91 embodied + 75 social/scientific + 93 cross-domain benchmarks = 433.</div>
+          <div class="chart-note">177 digital + 94 embodied + 75 social/scientific + 95 cross-domain benchmarks = 441.</div>
         </div>`;
 
       // 4. Axis II Coupling proportional strip
@@ -1716,52 +1716,52 @@
 
       // 5. Four-check methodological rigor
       const rigorRows = [
-        ["Cost accounting mention", 268, "61.9%", "deep"],
-        ["Paired fidelity + utility", 225, "52.0%", "deep"],
-        ["Multi-seed / stats test", 197, "45.5%", "deep"],
-        ["Oracle upper bound", 107, "24.7%", "deep"],
-        ["Passes all 4 checks", 36, "8.3%", "accent"],
+        ["Cost accounting mention", 277, "62.8%", "deep"],
+        ["Paired fidelity + utility", 232, "52.6%", "deep"],
+        ["Multi-seed / stats test", 203, "46.0%", "deep"],
+        ["Oracle upper bound", 113, "25.6%", "deep"],
+        ["Passes all 4 checks", 39, "8.8%", "accent"],
       ];
       const rigorPanel = `
         <div class="chart-panel">
           <h3>Four-Check Methodological Rigor</h3>
-          <p class="chart-sub">Evaluated across all 433 studies (29 / 365 = 7.9% among methods).</p>
+          <p class="chart-sub">Evaluated across all 441 studies (31 / 371 = 8.4% among methods).</p>
           ${rigorRows.map(([lbl, v, pct, cls]) => `
             <div class="hbar">
               <div class="hbar-lbl" style="${cls === "accent" ? "font-weight:700;color:var(--ink);" : ""}">${esc(lbl)}</div>
-              <div class="hbar-track"><div class="hbar-fill ${cls}" style="width:${(100 * v / 433).toFixed(1)}%"></div></div>
+              <div class="hbar-track"><div class="hbar-fill ${cls}" style="width:${(100 * v / 441).toFixed(1)}%"></div></div>
               <div class="hbar-val">${v} <span>(${pct})</span></div>
             </div>`).join("")}
-          <div class="chart-note">No significant difference between peer-reviewed (mean 1.77/4) and preprints (1.89/4): Mann–Whitney U = 21,633.5, p = 0.347 (within 2026: 1.99 vs. 1.97, p = 0.941).</div>
+          <div class="chart-note">No significant difference between peer-reviewed (mean 1.78/4) and preprints (1.93/4): Mann–Whitney U = 21,963.0, p = 0.220 (within 2026: 1.99 vs. 2.01, p = 0.866).</div>
         </div>`;
 
       // 6. Failure modes
       const failRows = [
-        ["Compute / latency cost", 89, "20.6%"],
-        ["Rollout drift", 85, "19.6%"],
-        ["Halluc. / illegal trans.", 81, "18.7%"],
-        ["Perf. degradation", 74, "17.1%"],
-        ["Training collapse", 71, "16.4%"],
-        ["Long-horizon decay", 68, "15.7%"],
-        ["OOD shift failure", 68, "15.7%"],
-        ["Judge bias", 50, "11.5%"],
-        ["Oracle reliance", 48, "11.1%"],
-        ["Low coverage", 35, "8.1%"],
+        ["Compute / latency cost", 95, "21.5%"],
+        ["Rollout drift", 86, "19.5%"],
+        ["Halluc. / illegal trans.", 82, "18.6%"],
+        ["Perf. degradation", 74, "16.8%"],
+        ["Training collapse", 73, "16.6%"],
+        ["Long-horizon decay", 72, "16.3%"],
+        ["OOD shift failure", 71, "16.1%"],
+        ["Judge bias", 55, "12.5%"],
+        ["Oracle reliance", 52, "11.8%"],
+        ["Low coverage", 38, "8.6%"],
       ];
       const failPanel = `
         <div class="chart-panel">
           <h3>Empirical Failure Modes</h3>
-          <p class="chart-sub">Multi-label frequencies across N = 433 (409 report negative results = 94.5%).</p>
+          <p class="chart-sub">Multi-label frequencies across N = 441 (418 report negative results = 94.8%).</p>
           ${failRows.map(([lbl, v, pct]) => `
             <div class="hbar">
               <div class="hbar-lbl">${esc(lbl)}</div>
               <div class="hbar-track"><div class="hbar-fill accent" style="width:${(100 * v / 95).toFixed(1)}%"></div></div>
               <div class="hbar-val">${v} <span>(${pct})</span></div>
             </div>`).join("")}
-          <div class="chart-note">Plus 9 papers (2.1%) explicitly documenting model staleness under non-stationary shifts.</div>
+          <div class="chart-note">Plus 10 papers (2.3%) explicitly documenting model staleness under non-stationary shifts.</div>
         </div>`;
 
-      // 7. Transferability audit (live from transfer_audit_145.json)
+      // 7. Transferability audit (live from transfer_audit_147.json)
       let tfPanel = "";
       if (state.transfer) {
         const tf = state.transfer;
@@ -1844,7 +1844,7 @@
       try {
         const [pdata, tf] = await Promise.all([
           fetchJson("data/papers.json"),
-          fetchJson("data/transfer_audit_145.json").catch(() => null),
+          fetchJson("data/transfer_audit_147.json").catch(() => null),
         ]);
         state.meta = pdata.metadata || {};
         state.transfer = tf;
