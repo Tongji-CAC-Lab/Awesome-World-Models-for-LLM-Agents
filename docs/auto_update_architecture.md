@@ -22,12 +22,13 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
 ## 2. Pipeline Architecture
 
 ```text
-  [arXiv Atom API]   [HuggingFace Daily Papers]
-  (cs.AI/CL/CV/RO/LG)   (filtered daily feed)
-           \                 /
-            v               v
+  [arXiv Atom API]  [HF Daily]  [OpenAlex (keyless)]  [Crossref (keyless)]
+  (cs.AI/CL/CV/RO/LG)  (feed)     (journals/preprints)  (DOI/proceedings)
+           \             |                 |                 /
+            \------------+-----------------+----------------/
+                                  v
      1. Deterministic Deduplication
-        (canonical arXiv ID w/o version, DOI, normalized title vs data/papers.json)
+        (canonical arXiv ID w/o version, normalized DOI, normalized title vs data/papers.json)
                     |
                     v
      2. Criteria-Grounded LLM Triage (temperature = 0.0, strict JSON output)

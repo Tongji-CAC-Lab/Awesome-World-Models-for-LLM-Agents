@@ -35,6 +35,38 @@ SCHEMA_PATH = REPO_ROOT / "data" / "schema.json"
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 HF_DAILY_URL = "https://huggingface.co/api/daily_papers"
+OPENALEX_API_URL = "https://api.openalex.org/works"
+CROSSREF_API_URL = "https://api.crossref.org/works"
+POLITE_MAILTO = "yishuoli@tongji.edu.cn"
+
+WM_FILTER_PAT = re.compile(
+    r"\b(world[- ]models?|world[- ]modeling|environment simulator|mental simulation|predictive guardrail)\b",
+    re.I,
+)
+AGENT_FILTER_PAT = re.compile(
+    r"\b(llm|llms|vlm|vlms|language model|vision-language|agent|agents|agentic)\b",
+    re.I,
+)
+SKIP_DOI_PREFIXES = (
+    "10.5281/zenodo.",
+    "10.6084/",
+    "10.17605/",
+    "10.7910/",
+)
+PREPRINT_DOI_PREFIXES = (
+    "10.48550/arxiv.",
+    "10.20944/preprints",
+    "10.36227/techrxiv",
+    "10.2139/ssrn",
+    "10.1101/",
+    "10.31224/",
+    "10.21203/rs.",
+    "10.26434/chemrxiv",
+)
+PREPRINT_VENUE_PAT = re.compile(
+    r"\b(arxiv|preprints\.org|preprints|techrxiv|ssrn|biorxiv|medrxiv|engrxiv|research\s*square|chemrxiv|hal)\b",
+    re.I,
+)
 
 # Broad recall query (precision is enforced downstream by the criteria-grounded LLM)
 DEFAULT_ARXIV_QUERY = (
@@ -149,10 +181,50 @@ def load_existing_index(papers_path: Path) -> tuple[dict[str, Any], set[str], se
 def http_get_text(url: str, timeout: int = 25) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Awesome-World-Models-for-LLM-Agents/1.0 (Academic Research Radar)"},
+        headers={
+            "User-Agent": f"Awesome-World-Models-for-LLM-Agents/1.0 (mailto:{POLITE_MAILTO})"
+        },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def clean_doi(raw: str) -> str:
+    s = (raw or "").strip()
+    s = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", s, flags=re.I)
+    return s.lower().strip()
+
+
+def extract_arxiv_from_doi_or_url(doi: str, url: str = "") -> str:
+    m = re.search(r"10\.48550/arxiv\.(\d{4}\.\d{4,5})", doi or "", re.I)
+    if m:
+        return m.group(1)
+    m2 = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", url or "", re.I)
+    if m2:
+        return m2.group(1)
+    return ""
+
+
+def reconstruct_openalex_abstract(inv_index: Any) -> str:
+    if not isinstance(inv_index, dict) or not inv_index:
+        return ""
+    pos_map: dict[int, str] = {}
+    for word, positions in inv_index.items():
+        if not isinstance(positions, list):
+            continue
+        for pos in positions:
+            if isinstance(pos, int):
+                pos_map[pos] = str(word)
+    return re.sub(r"\s+", " ", " ".join(pos_map[i] for i in sorted(pos_map))).strip()
+
+
+def clean_venue_name(raw: str, year: int, is_preprint: bool) -> str:
+    v = re.sub(r"\s+", " ", (raw or "").replace("|", "/")).strip()
+    if not v or v.lower() in {"unknown", "arxiv"}:
+        return f"Preprint {year}" if is_preprint else f"Published {year}"
+    if len(v) > 54:
+        v = v[:51].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
+    return v if str(year) in v else f"{v} {year}"
 
 
 def parse_arxiv_atom(xml_text: str) -> list[dict[str, Any]]:
@@ -210,11 +282,6 @@ def fetch_hf_daily_candidates() -> list[dict[str, Any]]:
         raw = json.loads(http_get_text(HF_DAILY_URL))
     except (urllib.error.URLError, json.JSONDecodeError):
         return []
-    wm_pat = re.compile(
-        r"\b(world[- ]models?|world[- ]modeling|environment simulator|mental simulation|predictive guardrail)\b",
-        re.I,
-    )
-    agent_pat = re.compile(r"\b(llm|vlm|language model|vision-language|agent|agents)\b", re.I)
     out: list[dict[str, Any]] = []
     for row in raw if isinstance(raw, list) else []:
         paper = row.get("paper") or {}
@@ -224,19 +291,171 @@ def fetch_hf_daily_candidates() -> list[dict[str, Any]]:
         title = re.sub(r"\s+", " ", (paper.get("title") or "").strip())
         abstract = re.sub(r"\s+", " ", (paper.get("summary") or "").strip())
         blob = f"{title} {abstract}"
-        if wm_pat.search(blob) and agent_pat.search(blob):
+        if WM_FILTER_PAT.search(blob) and AGENT_FILTER_PAT.search(blob):
             out.append(
                 {
                     "source": "huggingface_daily",
                     "arxiv_id": arxiv_id,
+                    "doi": "",
                     "title": title,
                     "authors": [a.get("name", "") for a in (paper.get("authors") or []) if isinstance(a, dict) and a.get("name")],
                     "year": dt.date.today().year,
                     "published": (paper.get("publishedAt") or "")[:10],
+                    "venue": f"arXiv {dt.date.today().year}",
+                    "pub_track": "preprint",
                     "abstract": abstract,
                     "url": f"https://arxiv.org/abs/{arxiv_id}",
                 }
             )
+    return out
+
+
+def fetch_openalex_candidates(days: int, per_page: int = 100) -> list[dict[str, Any]]:
+    """Fetch recent journal/conference/preprint candidates via keyless OpenAlex polite pool."""
+    today = dt.date.today()
+    since = (today - dt.timedelta(days=days)).isoformat()
+    params = urllib.parse.urlencode(
+        {
+            "filter": (
+                f'title_and_abstract.search:"world model",type:article|preprint,'
+                f"from_publication_date:{since},to_publication_date:{today.isoformat()},has_abstract:true"
+            ),
+            "per-page": min(max(per_page, 10), 200),
+            "sort": "publication_date:desc",
+            "mailto": POLITE_MAILTO,
+        }
+    )
+    try:
+        raw = json.loads(http_get_text(f"{OPENALEX_API_URL}?{params}", timeout=30))
+    except Exception as exc:
+        print(f"WARN: OpenAlex keyless fetch skipped ({exc})", file=sys.stderr)
+        return []
+
+    out: list[dict[str, Any]] = []
+    for w in raw.get("results") or []:
+        doi = clean_doi(w.get("doi") or "")
+        if doi and doi.startswith(SKIP_DOI_PREFIXES):
+            continue
+        pl = w.get("primary_location") or {}
+        landing = str(pl.get("landing_page_url") or "")
+        arxiv_id = extract_arxiv_from_doi_or_url(doi, landing)
+        if not arxiv_id and not doi:
+            continue
+        title = re.sub(r"\s+", " ", (w.get("title") or "").strip())
+        abstract = reconstruct_openalex_abstract(w.get("abstract_inverted_index"))
+        if not title or len(abstract) < 40:
+            continue
+        blob = f"{title} {abstract}"
+        if not (WM_FILTER_PAT.search(blob) and AGENT_FILTER_PAT.search(blob)):
+            continue
+
+        src_obj = pl.get("source") or {}
+        src_name = str(src_obj.get("display_name") or "").strip()
+        wtype = str(w.get("type") or "").lower()
+        is_preprint = (
+            wtype == "preprint"
+            or bool(arxiv_id and (not src_name or src_name.lower() == "arxiv"))
+            or any(doi.startswith(p) for p in PREPRINT_DOI_PREFIXES)
+            or bool(PREPRINT_VENUE_PAT.search(src_name))
+        )
+        pub_date = str(w.get("publication_date") or "")[:10]
+        year = int(w.get("publication_year") or (pub_date[:4] if pub_date[:4].isdigit() else today.year))
+        authors = [
+            ((a.get("author") or {}).get("display_name") or "").strip()
+            for a in (w.get("authorships") or [])
+            if isinstance(a, dict)
+        ]
+        authors = [a for a in authors if a] or ["Unknown Author"]
+        out.append(
+            {
+                "source": "openalex",
+                "arxiv_id": arxiv_id,
+                "doi": "" if (arxiv_id and doi.startswith("10.48550/arxiv.")) else doi,
+                "title": title,
+                "authors": authors,
+                "year": year,
+                "published": pub_date,
+                "venue": f"arXiv {year}" if (arxiv_id and is_preprint) else clean_venue_name(src_name, year, is_preprint),
+                "pub_track": "preprint" if is_preprint else "peer_reviewed",
+                "abstract": abstract,
+                "url": f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else f"https://doi.org/{doi}",
+            }
+        )
+    return out
+
+
+def fetch_crossref_candidates(days: int, rows: int = 50) -> list[dict[str, Any]]:
+    """Fetch recent DOI-registered journal/proceedings/preprint works via keyless Crossref polite pool."""
+    today = dt.date.today()
+    since = (today - dt.timedelta(days=days)).isoformat()
+    params = urllib.parse.urlencode(
+        {
+            "query.title": "world model",
+            "filter": f"from-created-date:{since},has-abstract:true",
+            "rows": min(max(rows, 10), 100),
+            "sort": "relevance",
+            "mailto": POLITE_MAILTO,
+        }
+    )
+    try:
+        raw = json.loads(http_get_text(f"{CROSSREF_API_URL}?{params}", timeout=30))
+    except Exception as exc:
+        print(f"WARN: Crossref keyless fetch skipped ({exc})", file=sys.stderr)
+        return []
+
+    out: list[dict[str, Any]] = []
+    for it in (raw.get("message") or {}).get("items") or []:
+        doi = clean_doi(it.get("DOI") or "")
+        if not doi or doi.startswith(SKIP_DOI_PREFIXES):
+            continue
+        arxiv_id = extract_arxiv_from_doi_or_url(doi)
+        raw_titles = it.get("title") or []
+        title = re.sub(r"\s+", " ", str(raw_titles[0] if raw_titles else "")).strip()
+        abstract = re.sub(r"<[^>]+>", " ", str(it.get("abstract") or ""))
+        abstract = re.sub(r"\s+", " ", abstract).strip()
+        if not title or len(abstract) < 40:
+            continue
+        blob = f"{title} {abstract}"
+        if not (WM_FILTER_PAT.search(blob) and AGENT_FILTER_PAT.search(blob)):
+            continue
+
+        ctype = str(it.get("type") or "").lower()
+        if ctype in {"dataset", "component", "peer-review", "reference-entry"}:
+            continue
+        containers = it.get("container-title") or []
+        insts = it.get("institution") or []
+        venue_raw = str(containers[0] if containers else (insts[0].get("name", "") if insts and isinstance(insts[0], dict) else "")).strip()
+        is_preprint = (
+            ctype == "posted-content"
+            or any(doi.startswith(p) for p in PREPRINT_DOI_PREFIXES)
+            or bool(PREPRINT_VENUE_PAT.search(venue_raw))
+        )
+        created_dt = str(((it.get("created") or {}).get("date-time")) or "")[:10]
+        date_parts = ((it.get("issued") or {}).get("date-parts") or [[]])[0]
+        year = int(date_parts[0]) if date_parts and isinstance(date_parts[0], int) else today.year
+        authors = []
+        for a in it.get("author") or []:
+            if not isinstance(a, dict):
+                continue
+            full = f"{(a.get('given') or '').strip()} {(a.get('family') or '').strip()}".strip() or (a.get("name") or "").strip()
+            if full:
+                authors.append(full)
+        authors = authors or ["Unknown Author"]
+        out.append(
+            {
+                "source": "crossref",
+                "arxiv_id": arxiv_id,
+                "doi": "" if (arxiv_id and doi.startswith("10.48550/arxiv.")) else doi,
+                "title": title,
+                "authors": authors,
+                "year": year,
+                "published": created_dt,
+                "venue": f"arXiv {year}" if (arxiv_id and is_preprint) else clean_venue_name(venue_raw, year, is_preprint),
+                "pub_track": "preprint" if is_preprint else "peer_reviewed",
+                "abstract": abstract,
+                "url": f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else f"https://doi.org/{doi}",
+            }
+        )
     return out
 
 
@@ -257,19 +476,24 @@ def deduplicate_candidates(
     candidates: list[dict[str, Any]],
     existing_arxiv: set[str],
     existing_titles: set[str],
+    existing_dois: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
     unique: list[dict[str, Any]] = []
     seen_arx = set(existing_arxiv)
+    seen_dois = set(existing_dois or set())
     seen_titles = set(existing_titles)
     skipped = 0
     for c in candidates:
         arx = strip_arxiv_version(c.get("arxiv_id", ""))
+        doi = clean_doi(c.get("doi", ""))
         nt = norm_title(c.get("title", ""))
-        if (arx and arx in seen_arx) or (nt and nt in seen_titles):
+        if (arx and arx in seen_arx) or (doi and doi in seen_dois) or (nt and nt in seen_titles):
             skipped += 1
             continue
         if arx:
             seen_arx.add(arx)
+        if doi:
+            seen_dois.add(doi)
         if nt:
             seen_titles.add(nt)
         unique.append(c)
@@ -509,19 +733,37 @@ def build_verified_entry(verified_meta: dict[str, Any], verdict: dict[str, Any],
         return None
 
     short_name = re.sub(r"\s+", " ", str(verdict.get("short_name") or "").replace("|", "/")).strip()[:28]
-    arxiv_id = strip_arxiv_version(verified_meta["arxiv_id"])
+    arxiv_id = strip_arxiv_version(verified_meta.get("arxiv_id") or "")
+    doi = clean_doi(verified_meta.get("doi") or "")
+    year = int(verified_meta["year"])
+
+    if arxiv_id:
+        canonical_id = f"arxiv:{arxiv_id}"
+        canonical_url = f"https://arxiv.org/abs/{arxiv_id}"
+        pub_track = verified_meta.get("pub_track") or "preprint"
+        venue = verified_meta.get("venue") or f"arXiv {year}"
+    elif doi and doi.startswith("10."):
+        canonical_id = f"doi:{doi}"
+        canonical_url = f"https://doi.org/{doi}"
+        pub_track = verified_meta.get("pub_track") or "peer_reviewed"
+        venue = verified_meta.get("venue") or (f"Preprint {year}" if pub_track == "preprint" else f"Published {year}")
+    else:
+        return None
+
+    if pub_track not in {"peer_reviewed", "preprint"}:
+        pub_track = "preprint"
 
     return {
-        "id": f"arxiv:{arxiv_id}",
+        "id": canonical_id,
         "title": verified_meta["title"],
         "short_name": short_name,
         "authors": verified_meta["authors"],
-        "year": int(verified_meta["year"]),
-        "venue": f"arXiv {verified_meta['year']}",
-        "pub_track": "preprint",
-        "url": f"https://arxiv.org/abs/{arxiv_id}",
+        "year": year,
+        "venue": venue[:120],
+        "pub_track": pub_track,
+        "url": canonical_url,
         "arxiv_id": arxiv_id,
-        "doi": "",
+        "doi": doi,
         "scope_group": scope_group,
         "cited_in_survey": False,
         "bib_key": None,
@@ -583,7 +825,8 @@ def run_dry_run_self_test(papers_path: Path, provider: str, model: str, reasonin
         },
         {
             "source": "dry_run_fixture",
-            "arxiv_id": "2612.99999",  # Novel fixture -> must pass dedup & schema builder
+            "arxiv_id": "2612.99999",  # Novel arXiv fixture -> must pass dedup & schema builder
+            "doi": "",
             "title": "DryRunWM: Deterministic Verification Fixture for LLM Agent World Models",
             "authors": ["Test Researcher"],
             "year": 2026,
@@ -591,9 +834,22 @@ def run_dry_run_self_test(papers_path: Path, provider: str, model: str, reasonin
             "abstract": "Fixture abstract testing schema binding.",
             "url": "https://arxiv.org/abs/2612.99999",
         },
+        {
+            "source": "openalex",
+            "arxiv_id": "",
+            "doi": "10.1145/9999999.9999999",  # Novel DOI-only peer-reviewed fixture
+            "title": "DryRunDOI: Peer-Reviewed Non-arXiv World Model Fixture for Agent Control",
+            "authors": ["Jane Doe"],
+            "year": 2026,
+            "published": "2026-12-10",
+            "venue": "ACM Test Conf 2026",
+            "pub_track": "peer_reviewed",
+            "abstract": "Fixture testing keyless OpenAlex/Crossref DOI-only peer-reviewed ingestion.",
+            "url": "https://doi.org/10.1145/9999999.9999999",
+        },
     ]
-    deduped, skipped = deduplicate_candidates(mock_candidates, existing_arxiv, existing_titles)
-    assert skipped == 1 and len(deduped) == 1, f"Dedup self-test failed: skipped={skipped}, kept={len(deduped)}"
+    deduped, skipped = deduplicate_candidates(mock_candidates, existing_arxiv, existing_titles, existing_dois)
+    assert skipped == 1 and len(deduped) == 2, f"Dedup self-test failed: skipped={skipped}, kept={len(deduped)}"
 
     mock_verdict = {
         "decision": "accept",
@@ -610,24 +866,26 @@ def run_dry_run_self_test(papers_path: Path, provider: str, model: str, reasonin
         "summary": "Validates deterministic metadata binding and schema-compliant entry construction without modifying repository files.",
     }
     built = build_verified_entry(deduped[0], mock_verdict, dt.date.today().isoformat())
+    built_doi = build_verified_entry(deduped[1], {**mock_verdict, "short_name": "DryRunDOI"}, dt.date.today().isoformat())
     assert built is not None and built["id"] == "arxiv:2612.99999", "Schema entry builder self-test failed"
-    assert built.get("review_status") == "auto_pending", "Expected auto_pending review_status on staged entry"
+    assert built_doi is not None and built_doi["id"] == "doi:10.1145/9999999.9999999" and built_doi["pub_track"] == "peer_reviewed", "DOI builder self-test failed"
+    assert built.get("review_status") == "auto_pending" and built_doi.get("review_status") == "auto_pending", "Expected auto_pending review_status"
 
     # Verify reasoning variant fallback chain for all 3 providers
     for prov, mdl in (("openai", "o3"), ("gemini", "gemini-2.5-flash"), ("gemini", "gemini-3-pro"), ("anthropic", "claude-sonnet-4-5")):
         vs = _build_reasoning_variants(prov, mdl, "max")
         assert len(vs) >= 2 and vs[-1]["mode"] == "standard", f"Bad reasoning fallback chain for {prov}/{mdl}"
 
-    # Verify in-memory README rendering of auto_pending gray entries
+    # Verify in-memory README rendering of auto_pending gray entries (both arXiv & DOI)
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
     import build_readme  # noqa: E402
 
-    sim_data = {"metadata": dict(data["metadata"]), "papers": list(data["papers"]) + [built]}
+    sim_data = {"metadata": dict(data["metadata"]), "papers": list(data["papers"]) + [built, built_doi]}
     refresh_metadata_counts(sim_data, dt.date.today().isoformat())
     surveys = json.loads((REPO_ROOT / "data" / "surveys.json").read_text(encoding="utf-8"))
     rendered = build_readme.generate_all(sim_data, surveys)
     readme_txt = rendered[REPO_ROOT / "README.md"]
-    assert "[Auto-Pending]" in readme_txt and "#8b949e" in readme_txt, "Missing muted gray rendering for auto_pending entry"
+    assert "[Auto-Pending]" in readme_txt and "#8b949e" in readme_txt and "DryRunDOI" in readme_txt, "Missing muted gray rendering for auto_pending entry"
 
     print("Deduplication test: PASS (existing WebDreamer arXiv:2411.06559v2 cleanly filtered)")
     print("Deterministic metadata, schema & auto_pending gray-render test: PASS")
@@ -658,15 +916,18 @@ def main() -> int:
     if args.dry_run:
         return run_dry_run_self_test(args.papers, args.provider, args.model, args.reasoning_effort)
 
-    data, existing_arxiv, _, existing_titles = load_existing_index(args.papers)
+    data, existing_arxiv, existing_dois, existing_titles = load_existing_index(args.papers)
     raw_candidates = fetch_arxiv_candidates(DEFAULT_ARXIV_QUERY, args.max_results, args.days)
     raw_candidates.extend(fetch_hf_daily_candidates())
-    candidates, skipped = deduplicate_candidates(raw_candidates, existing_arxiv, existing_titles)
-    print(f"Fetched {len(raw_candidates)} raw candidates -> {len(candidates)} novel ({skipped} duplicates skipped).")
+    raw_candidates.extend(fetch_openalex_candidates(args.days))
+    raw_candidates.extend(fetch_crossref_candidates(args.days))
+    candidates, skipped = deduplicate_candidates(raw_candidates, existing_arxiv, existing_titles, existing_dois)
+    print(f"Fetched {len(raw_candidates)} raw candidates (arXiv+HF+OpenAlex+Crossref) -> {len(candidates)} novel ({skipped} duplicates skipped).")
 
     if args.fetch_only or not candidates:
-        for c in candidates[:15]:
-            print(f"  [{c['source']}] arXiv:{c['arxiv_id']} ({c['published']}) {c['title']}")
+        for c in candidates[:25]:
+            cid = f"arXiv:{c['arxiv_id']}" if c.get("arxiv_id") else f"DOI:{c.get('doi','')}"
+            print(f"  [{c['source']}] {cid} ({c['published']}) {c['title']}")
         return 0
 
     accepted_records: list[tuple[dict[str, Any], dict[str, Any]]] = []
@@ -674,9 +935,10 @@ def main() -> int:
     today_iso = dt.date.today().isoformat()
 
     for c in candidates:
+        cid_line = f"arXiv ID: {c['arxiv_id']}" if c.get("arxiv_id") else f"DOI: {c.get('doi', '')} | Venue: {c.get('venue', '')}"
         user_prompt = (
             f"Title: {c['title']}\n"
-            f"arXiv ID: {c['arxiv_id']}\n"
+            f"{cid_line}\n"
             f"Published: {c['published']}\n"
             f"Abstract: {c['abstract']}\n"
         )
@@ -690,8 +952,12 @@ def main() -> int:
             rejected_log.append((c, f"Rejected (conf={verdict.get('confidence')}): {verdict.get('rationale', '')}"))
             continue
 
-        # Anti-hallucination verification directly against arXiv Atom API
-        verified_meta = verify_arxiv_metadata(c["arxiv_id"]) or c
+        # Anti-hallucination deterministic metadata verification (arXiv Atom API for arXiv IDs; official API payload for DOI works)
+        verified_meta = (verify_arxiv_metadata(c["arxiv_id"]) or c) if c.get("arxiv_id") else c
+        if c.get("arxiv_id") and verified_meta is not c:
+            verified_meta.setdefault("doi", c.get("doi", ""))
+            verified_meta.setdefault("venue", c.get("venue", f"arXiv {verified_meta['year']}"))
+            verified_meta.setdefault("pub_track", c.get("pub_track", "preprint"))
         entry = build_verified_entry(verified_meta, verdict, today_iso)
         if not entry:
             rejected_log.append((c, "Schema constraint check failed on LLM taxonomy output."))
