@@ -58,6 +58,13 @@ jobs:
               --report-out triage_report.md
           fi
 
+      - name: Publish Triage Summary to Actions Run Page
+        if: always()
+        run: |
+          if [ -f triage_report.md ]; then
+            cat triage_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Check for staged corpus updates
         id: diff_check
         run: |

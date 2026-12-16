@@ -559,14 +559,24 @@ def _build_reasoning_variants(provider: str, model: str, effort: str) -> list[di
     return [{"mode": "standard"}]
 
 
+def _http_err_detail(err: urllib.error.HTTPError) -> str:
+    try:
+        raw = err.read().decode("utf-8", errors="replace")
+    except Exception:
+        raw = ""
+    raw = re.sub(r"\s+", " ", raw).strip()
+    return f"HTTP {err.code} {err.reason}" + (f": {raw[:220]}" if raw else "")
+
+
 def call_llm_json(
     provider: str,
     model: str,
     user_prompt: str,
     reasoning_effort: str = "max",
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], str]:
     provider = provider.lower().strip()
     variants = _build_reasoning_variants(provider, model, reasoning_effort)
+    used_mode = "standard"
 
     if provider == "openai":
         api_key = os.environ.get("OPENAI_API_KEY", "").strip()
@@ -578,6 +588,7 @@ def call_llm_json(
             "Authorization": f"Bearer {api_key}",
         }
         last_err: Exception | None = None
+        last_detail = ""
         content = ""
         for v in variants:
             payload: dict[str, Any] = {
@@ -590,21 +601,23 @@ def call_llm_json(
             }
             if v["mode"] == "reasoning":
                 payload["reasoning_effort"] = v["reasoning_effort"]
+                cand_mode = f"reasoning_effort={v['reasoning_effort']}"
             else:
                 payload["temperature"] = 0.0
+                cand_mode = "standard"
             try:
                 body = _post_json(f"{base_url}/chat/completions", payload, headers)
                 content = body["choices"][0]["message"]["content"]
+                used_mode = cand_mode
                 last_err = None
                 break
             except urllib.error.HTTPError as err:
                 last_err = err
+                last_detail = _http_err_detail(err)
                 if err.code in {400, 422}:
-                    # Retry next fallback variant (e.g., model does not support reasoning_effort)
                     continue
-                raise
+                raise RuntimeError(last_detail) from err
         if last_err is not None:
-            # Final attempt without response_format for strict third-party compatible endpoints
             fallback_payload = {
                 "model": model,
                 "temperature": 0.0,
@@ -613,8 +626,12 @@ def call_llm_json(
                     {"role": "user", "content": user_prompt},
                 ],
             }
-            body = _post_json(f"{base_url}/chat/completions", fallback_payload, headers)
-            content = body["choices"][0]["message"]["content"]
+            try:
+                body = _post_json(f"{base_url}/chat/completions", fallback_payload, headers)
+                content = body["choices"][0]["message"]["content"]
+                used_mode = "standard(no_json_mode)"
+            except urllib.error.HTTPError as err:
+                raise RuntimeError(_http_err_detail(err)) from err
 
     elif provider == "gemini":
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -623,6 +640,7 @@ def call_llm_json(
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
         headers = {"Content-Type": "application/json"}
         last_err = None
+        last_detail = ""
         body = {}
         for v in variants:
             gen_cfg: dict[str, Any] = {
@@ -631,8 +649,12 @@ def call_llm_json(
             }
             if v["mode"] == "thinking_level":
                 gen_cfg["thinkingConfig"] = {"thinkingLevel": v["thinkingLevel"]}
+                cand_mode = f"thinkingLevel={v['thinkingLevel']}"
             elif v["mode"] == "thinking_budget":
                 gen_cfg["thinkingConfig"] = {"thinkingBudget": v["thinkingBudget"]}
+                cand_mode = f"thinkingBudget={v['thinkingBudget']}"
+            else:
+                cand_mode = "standard"
             payload = {
                 "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -640,15 +662,17 @@ def call_llm_json(
             }
             try:
                 body = _post_json(url, payload, headers)
+                used_mode = cand_mode
                 last_err = None
                 break
             except urllib.error.HTTPError as err:
                 last_err = err
+                last_detail = _http_err_detail(err)
                 if err.code in {400, 422}:
                     continue
-                raise
+                raise RuntimeError(last_detail) from err
         if last_err is not None:
-            raise last_err
+            raise RuntimeError(last_detail or str(last_err)) from last_err
         parts = body["candidates"][0]["content"]["parts"]
         text_parts = [p["text"] for p in parts if isinstance(p, dict) and "text" in p and not p.get("thought")]
         content = text_parts[-1] if text_parts else parts[-1]["text"]
@@ -663,6 +687,7 @@ def call_llm_json(
             "anthropic-version": "2023-06-01",
         }
         last_err = None
+        last_detail = ""
         body = {}
         for v in variants:
             payload = {
@@ -674,20 +699,24 @@ def call_llm_json(
                 b = int(v["budget_tokens"])
                 payload["max_tokens"] = b + 2048
                 payload["thinking"] = {"type": "enabled", "budget_tokens": b}
+                cand_mode = f"extended_thinking={b}"
             else:
                 payload["max_tokens"] = 1024
                 payload["temperature"] = 0.0
+                cand_mode = "standard"
             try:
                 body = _post_json("https://api.anthropic.com/v1/messages", payload, headers)
+                used_mode = cand_mode
                 last_err = None
                 break
             except urllib.error.HTTPError as err:
                 last_err = err
+                last_detail = _http_err_detail(err)
                 if err.code in {400, 422}:
                     continue
-                raise
+                raise RuntimeError(last_detail) from err
         if last_err is not None:
-            raise last_err
+            raise RuntimeError(last_detail or str(last_err)) from last_err
         blocks = body.get("content") or []
         text_blocks = [b["text"] for b in blocks if isinstance(b, dict) and b.get("type") == "text" and "text" in b]
         content = text_blocks[-1] if text_blocks else blocks[-1]["text"]
@@ -695,7 +724,7 @@ def call_llm_json(
         raise ValueError(f"Unsupported provider '{provider}'. Choose openai, gemini, or anthropic.")
 
     cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip(), flags=re.S)
-    return json.loads(cleaned)
+    return json.loads(cleaned), used_mode
 
 
 def build_verified_entry(verified_meta: dict[str, Any], verdict: dict[str, Any], today_iso: str) -> dict[str, Any] | None:
@@ -932,9 +961,13 @@ def main() -> int:
 
     accepted_records: list[tuple[dict[str, Any], dict[str, Any]]] = []
     rejected_log: list[tuple[dict[str, Any], str]] = []
+    error_log: list[tuple[dict[str, Any], str]] = []
+    active_modes: set[str] = set()
     today_iso = dt.date.today().isoformat()
 
+    print(f"Screening {len(candidates)} novel candidates with provider={args.provider}, model={args.model}, reasoning={args.reasoning_effort}...")
     for c in candidates:
+        cid = f"arXiv:{c['arxiv_id']}" if c.get("arxiv_id") else f"DOI:{c.get('doi', '')}"
         cid_line = f"arXiv ID: {c['arxiv_id']}" if c.get("arxiv_id") else f"DOI: {c.get('doi', '')} | Venue: {c.get('venue', '')}"
         user_prompt = (
             f"Title: {c['title']}\n"
@@ -943,13 +976,20 @@ def main() -> int:
             f"Abstract: {c['abstract']}\n"
         )
         try:
-            verdict = call_llm_json(args.provider, args.model, user_prompt, args.reasoning_effort)
+            verdict, used_mode = call_llm_json(args.provider, args.model, user_prompt, args.reasoning_effort)
+            active_modes.add(used_mode)
         except Exception as exc:
-            rejected_log.append((c, f"LLM call/parse error: {exc}"))
+            msg = f"LLM call/parse error: {exc}"
+            error_log.append((c, msg))
+            print(f"  [ERROR]  {cid} ({c['source']}) — {msg}", file=sys.stderr)
             continue
 
-        if verdict.get("decision") != "accept" or float(verdict.get("confidence", 0.0)) < args.min_confidence:
-            rejected_log.append((c, f"Rejected (conf={verdict.get('confidence')}): {verdict.get('rationale', '')}"))
+        conf = float(verdict.get("confidence", 0.0))
+        rat = re.sub(r"\s+", " ", str(verdict.get("rationale", ""))).strip()
+        if verdict.get("decision") != "accept" or conf < args.min_confidence:
+            msg = f"Rejected (conf={conf:.2f}, {used_mode}): {rat}"
+            rejected_log.append((c, msg))
+            print(f"  [REJECT {conf:.2f} | {used_mode}] {cid} — {c['title'][:75]} | {rat[:140]}")
             continue
 
         # Anti-hallucination deterministic metadata verification (arXiv Atom API for arXiv IDs; official API payload for DOI works)
@@ -960,11 +1000,18 @@ def main() -> int:
             verified_meta.setdefault("pub_track", c.get("pub_track", "preprint"))
         entry = build_verified_entry(verified_meta, verdict, today_iso)
         if not entry:
-            rejected_log.append((c, "Schema constraint check failed on LLM taxonomy output."))
+            msg = f"Schema constraint check failed on LLM taxonomy output ({used_mode})."
+            error_log.append((c, msg))
+            print(f"  [SCHEMA_ERR] {cid} — {msg}", file=sys.stderr)
             continue
         accepted_records.append((entry, verdict))
+        print(f"  [ACCEPT {conf:.2f} | {used_mode}] {cid} — {entry['title'][:75]} ({entry['axis1_substrate']} / {entry['domain']})")
 
-    print(f"Triage complete: {len(accepted_records)} accepted, {len(rejected_log)} rejected.")
+    modes_str = ", ".join(sorted(active_modes)) if active_modes else "none (all failed)"
+    print(
+        f"Triage complete: {len(accepted_records)} accepted, {len(rejected_log)} rejected, "
+        f"{len(error_log)} API/schema errors | active_mode={modes_str}."
+    )
 
     if accepted_records:
         for entry, _ in accepted_records:
@@ -979,11 +1026,12 @@ def main() -> int:
         lines = [
             f"## Automated LLM Paper Radar Report ({today_iso})",
             "",
-            f"- **Provider / Model / Reasoning:** `{args.provider}` / `{args.model}` / `{args.reasoning_effort}`",
+            f"- **Provider / Model / Reasoning:** `{args.provider}` / `{args.model}` / requested=`{args.reasoning_effort}`, active=`{modes_str}`",
             "- **Scope:** Paper list only (`data/papers.json` + Markdown views); newly staged entries are tagged `review_status: auto_pending` (muted gray) pending maintainer full-text check.",
             f"- **Candidates Screened:** {len(candidates)} novel ({skipped} existing corpus duplicates skipped)",
             f"- **Accepted into Draft PR:** {len(accepted_records)}",
             f"- **Rejected / Below Confidence Threshold:** {len(rejected_log)}",
+            f"- **API / Parse / Schema Errors:** {len(error_log)}",
             "",
         ]
         if accepted_records:
@@ -999,7 +1047,34 @@ def main() -> int:
                     f"{entry['axis2_coupling']} | {pws} | {verdict.get('confidence', 0):.2f} | {rat} |"
                 )
             lines.append("")
+        if error_log:
+            lines.append("### API / Schema Errors")
+            lines.append("")
+            lines.append("| Candidate | Source | Error |")
+            lines.append("| :--- | :--- | :--- |")
+            for c, msg in error_log[:30]:
+                t_esc = c["title"].replace("|", "/")[:90]
+                m_esc = msg.replace("|", "/")[:200]
+                lines.append(f"| [{t_esc}]({c['url']}) | {c['source']} | {m_esc} |")
+            lines.append("")
+        if rejected_log:
+            lines.append("<details>")
+            lines.append(f"<summary><strong>Rejected Candidates ({len(rejected_log)})</strong></summary>")
+            lines.append("")
+            lines.append("| Candidate | Source | Decision & Rationale |")
+            lines.append("| :--- | :--- | :--- |")
+            for c, msg in rejected_log[:60]:
+                t_esc = c["title"].replace("|", "/")[:90]
+                m_esc = msg.replace("|", "/")[:220]
+                lines.append(f"| [{t_esc}]({c['url']}) | {c['source']} | {m_esc} |")
+            lines.append("")
+            lines.append("</details>")
+            lines.append("")
         args.report_out.write_text("\n".join(lines), encoding="utf-8")
+
+    if candidates and len(error_log) == len(candidates):
+        print("FATAL: Every LLM screening call failed — failing workflow so API configuration errors are not hidden.", file=sys.stderr)
+        return 1
 
     return 0
 
