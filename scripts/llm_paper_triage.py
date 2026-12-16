@@ -961,8 +961,8 @@ def main() -> int:
     parser.add_argument(
         "--request-interval",
         type=float,
-        default=float(os.environ.get("LLM_REQUEST_INTERVAL", "5.0")),
-        help="Seconds to pause between consecutive LLM API calls to stay under RPM/TPM limits.",
+        default=float(os.environ.get("LLM_REQUEST_INTERVAL", "0")),
+        help="Optional seconds to pause between consecutive LLM API calls (default 0).",
     )
     parser.add_argument("--report-out", type=Path, default=None, help="Optional Markdown audit report path for Draft PR body.")
     parser.add_argument("--fetch-only", action="store_true", help="Fetch and deduplicate live candidates without calling an LLM.")
