@@ -6,7 +6,7 @@ This document explains why naive keyword scrapers break down on *"world model"* 
 
 ## 1. Why Pure Keyword Scrapers Fail
 
-In our screening protocol (adapted from PRISMA 2020), broad bibliographic queries for `"world model" + "LLM / agent"` returned **18,263 initial records**, from which **477 full texts** were assessed and **441 empirical studies (2.4%)** survived deduplication and full-text eligibility screening. Pure keyword rules fail along four systematic axes:
+In our screening protocol (adapted from PRISMA 2020), broad bibliographic queries for `"world model" + "LLM / agent"` returned **18,765 initial records** through the manuscript cutoff (`2026-12-09`, yielding **441** full-text verified empirical studies — expanded to **460** through `2026-12-16` after full-text screening 39 additional candidates). Pure keyword rules fail along four systematic axes:
 
 | False-Positive Category | Why Keyword Matching Triggers | Why Our Survey Excludes It |
 | :--- | :--- | :--- |

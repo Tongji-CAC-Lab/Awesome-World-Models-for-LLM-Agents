@@ -116,7 +116,7 @@
         "scope_group": {
           "type": "string",
           "enum": ["method_system", "evaluation_study"],
-          "description": "Distinguishes the 365 Axis-III method systems from the 68 dedicated in-domain evaluation/probing studies."
+          "description": "Distinguishes Axis-III method systems from dedicated in-domain evaluation/probing studies."
         },
         "cited_in_survey": {
           "type": "boolean",

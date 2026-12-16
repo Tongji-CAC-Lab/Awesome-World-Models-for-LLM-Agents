@@ -60,7 +60,7 @@ Open a new issue using the **[Submit a Paper](.github/ISSUE_TEMPLATE/submit-pape
    python -X utf8 scripts/build_readme.py
    python -X utf8 scripts/validate_data.py
    ```
-5. **Open a Pull Request** targeting `main`. CI (`.github/workflows/ci-validate.yml`) will automatically verify schema compliance, zero duplicates, valid URLs, companion table/audit integrity (`data/surveys.json` and `data/transfer_audit_145.json`), and README sync.
+5. **Open a Pull Request** targeting `main`. CI (`.github/workflows/ci-validate.yml`) will automatically verify schema compliance, zero duplicates, valid URLs, companion table/audit integrity (`data/surveys.json` and `data/transfer_audit_151.json`), and README sync.
 
 > **Do not edit `README.md` or auto-generated `docs/*.md` views manually** — CI fails if generated Markdown diverges from `data/papers.json`.
 
@@ -92,7 +92,7 @@ This workspace is intentionally maintained without nested `.git` metadata inside
 
 ```bash
 git init -b main
-git add . && git commit -m "feat: initial 433-paper companion release for ACM CSUR world models survey"
+git add . && git commit -m "feat: companion corpus release for ACM CSUR world models survey"
 git remote add origin https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents.git && git push -u origin main
 ```
 

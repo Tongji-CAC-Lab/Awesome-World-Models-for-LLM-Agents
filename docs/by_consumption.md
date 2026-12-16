@@ -2,26 +2,30 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of all **371 method systems** plus the **70 dedicated evaluation & probing studies** (cutoff `2026-12-09`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of all **388 method systems** plus the **72 dedicated evaluation & probing studies** (cutoff `2026-12-16`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (72 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (241 active papers)
-- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (55 active papers)
-- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (152 active papers)
-- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (70 dedicated studies)
+- [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 active papers)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 active papers)
+- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 active papers)
+- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (163 active papers)
+- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 dedicated studies)
 
 <a id="epistemic-grounding-and-retrieval"></a>
 
-## Epistemic Grounding & Retrieval (72 papers)
+## Epistemic Grounding & Retrieval (76 papers)
 
 > Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
+| 2026.12 | **CoMind**: A world-modelling account of long-term theory of mind in humans and machines | arXiv | Belief (H=0) | External | Social / User | [arXiv](https://arxiv.org/abs/2612.22006) |
+| 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.20708) |
 | 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
 | 2026.12 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.03548) |
+| 2026.12 | **Social-JEPA / LID-Bench**: Imagine, Don't Narrate: The Generative Bottleneck in World Models of Interaction Dynamics | NeurIPS 2026 | Latent | External | Social / User | [arXiv](https://arxiv.org/abs/2612.01242) |
 | 2026.12 | **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents | arXiv | Struct. Text | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.00802) |
 | 2026.11 | Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models | arXiv | Struct. Text | Shared Loop | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41017) |
 | 2026.11 | Beyond Future Views: Exploring Future-State World Models for Vision-Language Navigation | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.27418) |
@@ -95,17 +99,31 @@ Multi-label view of all **371 method systems** plus the **70 dedicated evaluatio
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (241 papers)
+## Deliberative Foresight & Search (255 papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
+| 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.23083) |
+| 2026.12 | **WORLDEDIT**: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them | arXiv | State Delta | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.21440) |
+| 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.20708) |
+| 2026.12 | **Bri4Dge**: Bridging Agent Reasoning with World Model Prediction through 4D Point Steering | arXiv | 3D / Physics | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19475) |
+| 2026.12 | **Robotic Reward-R1**: RL-Based Reward Model Training for World-Model-Driven VLA Policy | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19314) |
+| 2026.12 | **VTA**: Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19032) |
+| 2026.12 | **CoWISE**: Jointly Training LLM Agents and World Models to Express and Use World Information | arXiv | Struct. Text | Co-Evolution | Benchmarks | [arXiv](https://arxiv.org/abs/2612.18226) |
+| 2026.12 | **EquationsNotNetworks**: Equations, Not Networks: LLM-Written Robot Models for Data-Efficient Control from One Video | arXiv | Code / PDDL | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.16265) |
+| 2026.12 | **BodyHarness**: An Efficient Path Toward General-Purpose Humanoid Autonomy | arXiv | 3D / Physics | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.16041) |
+| 2026.12 | **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv | Latent | Internalized | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.15943) |
+| 2026.12 | **Steer-S1**: Scaling World-Action Models via Steerability Pretraining | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.15277) |
+| 2026.12 | **HarnessWorld**: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses | arXiv | Struct. Text | Co-Evolution | Code / Tools | [arXiv](https://arxiv.org/abs/2612.15249) |
 | 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
 | 2026.12 | **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning | arXiv | 3D / Physics | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13006) |
 | 2026.12 | **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents | arXiv | Struct. Text | Internalized | Code / Tools | [arXiv](https://arxiv.org/abs/2612.04946) |
 | 2026.12 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.03548) |
 | 2026.12 | **WASD**: Writing Agents Steer Dreams | arXiv | Pixel / Video | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.02446) |
+| 2026.12 | **Social-JEPA / LID-Bench**: Imagine, Don't Narrate: The Generative Bottleneck in World Models of Interaction Dynamics | NeurIPS 2026 | Latent | External | Social / User | [arXiv](https://arxiv.org/abs/2612.01242) |
 | 2026.12 | **FaB-Fly**: Foresight and Backtracking for Aerial Vision-and-Language Navigation | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.01211) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Internalized | Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
 | 2026.11 | **ForeSay**: Reading World-Model Predictions with Language | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
@@ -345,20 +363,30 @@ Multi-label view of all **371 method systems** plus the **70 dedicated evaluatio
 
 <a id="safety-guardrails-and-recovery"></a>
 
-## Safety Guardrails & Recovery (55 papers)
+## Safety Guardrails & Recovery (65 papers)
 
 > Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.23083) |
+| 2026.12 | **CoMind**: A world-modelling account of long-term theory of mind in humans and machines | arXiv | Belief (H=0) | External | Social / User | [arXiv](https://arxiv.org/abs/2612.22006) |
+| 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.20708) |
+| 2026.12 | **Robotic Reward-R1**: RL-Based Reward Model Training for World-Model-Driven VLA Policy | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19314) |
+| 2026.12 | **VTA**: Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19032) |
+| 2026.12 | **DriveVerse**: Agentic Driving World Modeling for Generation, Simulation and Evaluation | arXiv | Pixel / Video | External | Driving | [arXiv](https://arxiv.org/abs/2612.17071) |
+| 2026.12 | **EquationsNotNetworks**: Equations, Not Networks: LLM-Written Robot Models for Data-Efficient Control from One Video | arXiv | Code / PDDL | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.16265) |
+| 2026.12 | **HarnessWorld**: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses | arXiv | Struct. Text | Co-Evolution | Code / Tools | [arXiv](https://arxiv.org/abs/2612.15249) |
 | 2026.12 | **AgentBlackBox**: Learning Counterfactual World Models for Debugging and Repairing Language Agents | arXiv | Struct. Text | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.13437) |
 | 2026.12 | **GraphGit**: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling | arXiv | Symbolic Graph | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13192) |
 | 2026.12 | **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs | arXiv | Code / PDDL | External | Sci. / Clinical | [arXiv](https://arxiv.org/abs/2612.06157) |
+| 2026.12 | **Social-JEPA / LID-Bench**: Imagine, Don't Narrate: The Generative Bottleneck in World Models of Interaction Dynamics | NeurIPS 2026 | Latent | External | Social / User | [arXiv](https://arxiv.org/abs/2612.01242) |
 | 2026.12 | **World Decision Model**: Decision-Aware World Modeling for Reliable Long-Horizon Agents | arXiv | Struct. Text | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.00802) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Internalized | Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
 | 2026.11 | **ForeSay**: Reading World-Model Predictions with Language | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
 | 2026.11 | Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models | arXiv | Struct. Text | Shared Loop | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41017) |
 | 2026.11 | **AWAM-0**: Agentic World Action Model for Embodied Intelligence | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.39553) |
+| 2026.11 | **Advantage-Change Querying**: Which World-Model Errors Matter for Training Language Agents? | arXiv | Struct. Text | External | Web / GUI | [arXiv](https://arxiv.org/abs/2611.36982) |
 | 2026.11 | **PlaySmith**: From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model | arXiv | Code / PDDL | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2611.35702) |
 | 2026.11 | **Verify2Act**: Critic-Guided Latent World Models for Verifying Language-Conditioned Manipulation Plans | arXiv | Latent | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.25243) |
 | 2026.11 | Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness | arXiv | Code / PDDL | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2611.22432) |
@@ -409,18 +437,29 @@ Multi-label view of all **371 method systems** plus the **70 dedicated evaluatio
 
 <a id="training-surrogate-rl-and-co-evolution"></a>
 
-## Training, Surrogate RL & Co-Evolution (152 papers)
+## Training, Surrogate RL & Co-Evolution (163 papers)
 
 > Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
+| 2026.12 | **WORLDEDIT**: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them | arXiv | State Delta | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.21440) |
+| 2026.12 | **Robotic Reward-R1**: RL-Based Reward Model Training for World-Model-Driven VLA Policy | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19314) |
+| 2026.12 | **VTA**: Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19032) |
+| 2026.12 | **CoWISE**: Jointly Training LLM Agents and World Models to Express and Use World Information | arXiv | Struct. Text | Co-Evolution | Benchmarks | [arXiv](https://arxiv.org/abs/2612.18226) |
+| 2026.12 | **DriveVerse**: Agentic Driving World Modeling for Generation, Simulation and Evaluation | arXiv | Pixel / Video | External | Driving | [arXiv](https://arxiv.org/abs/2612.17071) |
+| 2026.12 | **EquationsNotNetworks**: Equations, Not Networks: LLM-Written Robot Models for Data-Efficient Control from One Video | arXiv | Code / PDDL | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.16265) |
+| 2026.12 | **BodyHarness**: An Efficient Path Toward General-Purpose Humanoid Autonomy | arXiv | 3D / Physics | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.16041) |
+| 2026.12 | **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv | Latent | Internalized | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.15943) |
+| 2026.12 | **Steer-S1**: Scaling World-Action Models via Steerability Pretraining | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.15277) |
 | 2026.12 | **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | State Delta | Internalized | Benchmarks | [arXiv](https://arxiv.org/abs/2612.13675) |
 | 2026.12 | **WebLinker**: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents | arXiv | Symbolic Graph | External | Web / GUI | [arXiv](https://arxiv.org/abs/2612.13085) |
 | 2026.12 | **PreVision**: Predict the Product, Not the Observation: Product-Level World Models for Coding Agents | arXiv | Struct. Text | Internalized | Code / Tools | [arXiv](https://arxiv.org/abs/2612.04946) |
 | 2026.11 | **RoMA**: VLM as Universal Robot Policy via Environment Scaling | arXiv | Code / PDDL | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41797) |
 | 2026.11 | **WMem**: Learning to Remember by Modeling Memory Dynamics with World Models | arXiv | State Delta | Internalized | Social / User | [arXiv](https://arxiv.org/abs/2611.41270) |
 | 2026.11 | **PAN 2**: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.38268) |
+| 2026.11 | **Advantage-Change Querying**: Which World-Model Errors Matter for Training Language Agents? | arXiv | Struct. Text | External | Web / GUI | [arXiv](https://arxiv.org/abs/2611.36982) |
 | 2026.11 | **PlaySmith**: From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model | arXiv | Code / PDDL | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2611.35702) |
 | 2026.11 | Do We Still Need Reinforcement Learning When We Can Read the World Model? | arXiv | Code / PDDL | External | Benchmarks | [arXiv](https://arxiv.org/abs/2611.34656) |
 | 2026.11 | Economic World Model | arXiv | State Delta | External | Social / User | [arXiv](https://arxiv.org/abs/2611.32663) |
@@ -570,12 +609,14 @@ Multi-label view of all **371 method systems** plus the **70 dedicated evaluatio
 
 <a id="evaluation-benchmarks-and-probes"></a>
 
-## Evaluation, Benchmarks & Probes (70 dedicated studies)
+## Evaluation, Benchmarks & Probes (72 dedicated studies)
 
 > Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.
 
 | Date | Paper | Venue | Eval Role | Key Finding | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| 2026.12 | **4DCodeArena**: Benchmarking Coding Agents for Executable 4D World Modeling | arXiv | Intrinsic Probe | Benchmarks 8 frontier coding agents on 158 executable Blender 4D world-modeling tasks with 4,233 hybrid checks, revealing universal physical-causality bottlenecks and negative token scaling. | [arXiv](https://arxiv.org/abs/2612.22564) |
+| 2026.12 | **DASHWORLD**: Benchmarking Visual World Modeling on Dashboards | arXiv | Intrinsic Probe | Benchmarks visual world modeling on 188 multilingual Tableau dashboards across 33 VLMs and 29 image editors, exposing a sharp gap between 98.6% recognition and 53.2% free-form prediction. | [arXiv](https://arxiv.org/abs/2612.17885) |
 | 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | WM-as-Testbed | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
 | 2026.12 | **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | Safety / Failure Audit | Single-change failure-replay audit on ARC-AGI-3 showing offered world-model tools yield no gain over unchanged agents, whereas an exact engine simulator solves 9/22 idea-missing levels alone and 16/22 with the key idea. | [arXiv](https://arxiv.org/abs/2612.08999) |
 | 2026.12 | **CONMAN**: Steering LLM Agent Actions via Contrastive World Model Manipulation | arXiv | Closed-Loop Utility | Demonstrates that 2% contrastive poisoning of outsourced world-model training data achieves 43.6-70.0% targeted action hijacking while preserving benign utility. | [arXiv](https://arxiv.org/abs/2612.03051) |

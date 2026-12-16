@@ -2,7 +2,7 @@
 
 # Quantitative Corpus Audit, Failure Regimes & Transferability
 
-Detailed figures and empirical findings accompanying our **441-paper corpus** (`371` method systems + `70` evaluation studies, cutoff `2026-12-09`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).
+Detailed figures and empirical findings accompanying our **460-paper full-text living corpus** (`388` method systems + `72` evaluation studies, cutoff `2026-12-16`; frozen manuscript snapshot: `N = 441` through `2026-12-09`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).
 
 ---
 
@@ -13,59 +13,61 @@ Detailed figures and empirical findings accompanying our **441-paper corpus** (`
 </p>
 <p align="center"><em>Three orthogonal mechanism axes (left), cross-axis routing of WebDreamer, MENSA, VLMPC, WorldVLA, and PaW/AAWM (right), and separated evaluation and world-regime audits (bottom).</em></p>
 
-- **Non-Text Substrates vs. Conservative Method Tag:** Table 3 counts **`77`** studies whose primary substrate is non-text (`27` Pixel/Video + `11` 3D/Physics + `37` Latent). Within those, **`50`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).
-- **Trained World Models:** **`207 / 441` (`46.9%`)** train a dedicated world model or auxiliary dynamics objective.
+- **Non-Text Substrates vs. Conservative Method Tag:** The living corpus counts **`86`** studies whose primary substrate is non-text (`33` Pixel/Video + `14` 3D/Physics + `39` Latent). Within those, **`57`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).
+- **Trained World Models:** **`218 / 460` (`47.4%`)** train a dedicated world model or auxiliary dynamics objective.
 
 ---
 
 ## 2. Four-Stage Attribution Chain & Failure Regimes
 
-`Stage 1: Intrinsic Fidelity (61.7%)` → `Stage 2: Consumer Utilization (Report–Action Gap)` → `Stage 3: Compute-Matched Utility (90.0%)` → `Stage 4: Cross-Dynamics Transfer (65.5% OOD splits)`
+`Stage 1: Intrinsic Fidelity (62.0%)` → `Stage 2: Consumer Utilization (Report–Action Gap)` → `Stage 3: Compute-Matched Utility (89.8%)` → `Stage 4: Cross-Dynamics Transfer (66.3% OOD splits)`
 
 <p align="center">
   <img src="../assets/attribution_failures.png" alt="Attribution chain, rigor score distribution, and empirical failure modes" width="96%"/>
 </p>
+<p align="center"><em>Figure reflects the frozen manuscript snapshot (<code>N = 441</code> through <code>2026-12-09</code>); tables below reflect the live <code>N = 460</code> full-text corpus through <code>2026-12-16</code>.</em></p>
 
 ### Four-Check Methodological Rigor Audit
 
-| Rigor Check (`0–4` Score) | Method Systems (`n = 371`) | Full Corpus (`N = 441`) |
+| Rigor Check (`0–4` Score) | Method Systems (`n = 388`) | Full Corpus (`N = 460`) |
 | :--- | :---: | :---: |
-| Paired intrinsic fidelity + downstream utility (`both_layers`) | 206 (55.5%) | 232 (52.6%) |
-| Oracle upper-bound control (`oracle_upper_bound`) | 90 (24.3%) | 113 (25.6%) |
-| Compute / cost accounting mention (`cost_accounting`) | 241 (65.0%) | 277 (62.8%) |
-| Multi-seed variance or significance test (`stats_rigor`) | 164 (44.2%) | 203 (46.0%) |
-| **Passes all 4 checks (`4 / 4`)** | **31 (8.4%)** | **39 (8.8%)** |
+| Paired intrinsic fidelity + downstream utility (`both_layers`) | 216 (55.7%) | 242 (52.6%) |
+| Oracle upper-bound control (`oracle_upper_bound`) | 98 (25.3%) | 122 (26.5%) |
+| Compute / cost accounting mention (`cost_accounting`) | 256 (66.0%) | 294 (63.9%) |
+| Multi-seed variance or significance test (`stats_rigor`) | 173 (44.6%) | 213 (46.3%) |
+| **Passes all 4 checks (`4 / 4`)** | **35 (9.0%)** | **43 (9.3%)** |
 
-Peer-reviewed (`n = 181`, mean `1.78/4`) vs. preprints (`n = 260`, mean `1.93/4`): Mann–Whitney `U = 21,963.0, p = 0.220` (within 2026: `1.99` vs. `2.01`, `p = 0.866`; all yearly `p >= 0.58`).
+Peer-reviewed (`n = 183`, mean `1.80/4`) vs. preprints (`n = 277`, mean `1.95/4`): Mann–Whitney `U = 23,624.5, p = 0.204` (within 2026: `2.02` vs. `2.03`, `p = 0.963`; all yearly `p >= 0.59`).
 
-### Five Recurring Degradation Regimes (Multi-Label, `N = 441`)
+### Five Recurring Degradation Regimes (Multi-Label, `N = 460`)
 
-Across the corpus, **418 papers (`94.8%`)** report empirical negative results and **22** note qualitative caveats (**440** overall):
+Across the living corpus, **436 papers (`94.8%`)** report empirical negative results and **23** note qualitative caveats (**459** overall):
 
 | Degradation Regime | Multi-Label Counts | Core Failure Mechanism |
 | :--- | :--- | :--- |
-| **Compute, Latency, and Context Overhead** | `95` (21.5%) | Branching lookahead & verbose rollouts saturate budgets; single most frequent failure |
-| **Hallucination, Illegal Transitions, and Coverage Gaps** | Halluc.: `82` (18.6%); Low cov.: `38` (8.6%) | Fabricated UI widgets, error-path optimism bias, omitted rare rules |
-| **Rollout Drift, Decay, OOD Shift, and Staleness** | Drift: `86` (19.5%); Decay: `72` (16.3%); OOD: `71` (16.1%); Staleness: `10` (2.3%) | Recursive rollout compounding, belief inertia, non-stationary shift |
-| **Counter-Intuitive Degradation and Training Collapse** | Perf. drop: `74` (16.8%); Collapse: `73` (16.6%) | Reward hacking, under-budgeted latent refinement, host forecast misuse |
-| **Judge Bias and Oracle Reliance** | Judge bias: `55` (12.5%); Oracle: `52` (11.8%) | Fragile LLM-as-Judge compliance bias, privileged resets, ground-truth state leaks |
+| **Compute, Latency, and Context Overhead** | `102` (22.2%) | Branching lookahead & verbose rollouts saturate budgets; single most frequent failure |
+| **Hallucination, Illegal Transitions, and Coverage Gaps** | Halluc.: `83` (18.0%); Low cov.: `39` (8.5%) | Fabricated UI widgets, error-path optimism bias, omitted rare rules |
+| **Rollout Drift, Decay, OOD Shift, and Staleness** | Drift: `89` (19.3%); OOD: `80` (17.4%); Decay: `76` (16.5%); Staleness: `11` (2.4%) | Recursive rollout compounding, belief inertia, non-stationary shift |
+| **Counter-Intuitive Degradation and Training Collapse** | Collapse: `78` (17.0%); Perf. drop: `75` (16.3%) | Reward hacking, under-budgeted latent refinement, host forecast misuse |
+| **Judge Bias and Oracle Reliance** | Judge bias: `59` (12.8%); Oracle: `56` (12.2%) | Fragile LLM-as-Judge compliance bias, privileged resets, ground-truth state leaks |
 
 ---
 
-## 3. Domain Profiles & 147-Configuration Transferability Audit
+## 3. Domain Profiles & 151-Configuration Transferability Audit
 
 <p align="center">
-  <img src="../assets/domains_transfer.png" alt="Domain structural profile and 147-configuration transferability audit" width="96%"/>
+  <img src="../assets/domains_transfer.png" alt="Domain structural profile and transferability audit" width="96%"/>
 </p>
+<p align="center"><em>Figure reflects the frozen manuscript snapshot (<code>N = 441</code>, 147 configs); live 151-configuration table below is generated directly from <code>data/transfer_audit_151.json</code>.</em></p>
 
-Released in [`data/transfer_audit_147.json`](../data/transfer_audit_147.json), aggregating **`580` role placements** (`503` method + `77` eval) across **`28` mechanism families** into **`147` deduplicated configurations**:
+Released in [`data/transfer_audit_151.json`](../data/transfer_audit_151.json), aggregating **`618` role placements** (`538` method + `80` eval) across **`28` mechanism families** into **`151` deduplicated configurations**:
 
 | Audit Dimension | Category | Count | Share | Interpretation |
 | :--- | :--- | :---: | :---: | :--- |
-| **Interface Generality** | General (`G`) | **82** | 55.8% | Reusable role schema (ranking, VoC gating, risk vetting) |
-| **Interface Generality** | Conditional (`C`) | **65** | 44.2% | Depends on domain-specific substrate/physics structure |
+| **Interface Generality** | General (`G`) | **85** | 56.3% | Reusable role schema (ranking, VoC gating, risk vetting) |
+| **Interface Generality** | Conditional (`C`) | **66** | 43.7% | Depends on domain-specific substrate/physics structure |
 | **Cross-Backend Binding** | Single-Backend Locked | **3** | 2.0% | Explicitly bound to one simulator or domain engine |
-| **Cross-Backend Binding** | Cross-Backend Untested | **144** | 98.0% | No certified evaluation under altered transition dynamics/engines |
+| **Cross-Backend Binding** | Cross-Backend Untested | **148** | 98.0% | No certified evaluation under altered transition dynamics/engines |
 | **Cross-Backend Binding** | Certified Cross-Engine | **0** | 0.0% | Interface reuse remains conflated with dynamics generalization |
 
 ---

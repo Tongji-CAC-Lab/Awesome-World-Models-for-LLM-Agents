@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible corpus ingestion script for Awesome-World-Models-for-LLM-Agents.
 
-Builds data/papers.json from the verified 441-paper empirical corpus underlying:
+Builds data/papers.json from the verified 460-paper empirical corpus underlying:
   "World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence"
   (Yishuo Li, Qi Zhang*, Cong Wang, Liang Hu, Yunfan Ren, Lei Zhu, Heng Tao Shen — Tongji University).
 
@@ -30,13 +30,13 @@ DEFAULT_BIB = Path(os.environ.get("WM_BIB_PATH", "./inputs/draft_references.bib"
 DEFAULT_METADATA = Path(os.environ.get("WM_METADATA_PATH", "./inputs/papers_metadata.json"))
 DEFAULT_OUT = REPO_ROOT / "data" / "papers.json"
 
-CORPUS_CUTOFF = "2026-12-09"
+CORPUS_CUTOFF = "2026-12-16"
 
-# Verified split of full_observation (97) into:
-# - Pixel / Video Rollouts (27)
-# - 3D / Active-View / Physics (11)
+# Verified split of full_observation (106) into:
+# - Pixel / Video Rollouts (33)
+# - 3D / Active-View / Physics (14)
 # - Natural Language & DOM Observations (59)
-# Total visual/3D = 38; total NL/DOM = 59 (plus 37 Latent = 75 non-text; matches Table 3).
+# Total visual/3D = 47; total NL/DOM = 59 (plus 39 Latent = 86 non-text).
 PIXEL_VIDEO_IDS = {
     "arxiv:2309.08587",  # Compositional Foundation Models for Hierarchical Planning
     "arxiv:2310.10625",  # Video Language Planning
@@ -66,6 +66,11 @@ PIXEL_VIDEO_IDS = {
     "arxiv:2611.38268",  # PAN 2
     "arxiv:2612.01211",  # FaB-Fly
     "arxiv:2612.02446",  # WASD
+    "arxiv:2612.17885",  # DashWorld (eval)
+    "arxiv:2612.15277",  # Steer-S1
+    "arxiv:2612.17071",  # DriveVerse
+    "arxiv:2612.19032",  # VTA
+    "arxiv:2612.19314",  # Robotic Reward-R1
 }
 
 SPATIAL_3D_PHYSICS_IDS = {
@@ -81,6 +86,8 @@ SPATIAL_3D_PHYSICS_IDS = {
     "arxiv:2610.24676",  # From Views to Worlds
     "arxiv:2604.26934",  # WorldVLM (ACM MM 2026)
     "arxiv:2612.13006",  # HS-CVR
+    "arxiv:2612.19475",  # Bri4Dge
+    "arxiv:2612.16041",  # BodyHarness
 }
 
 # Evaluation/probing studies whose substrate is video/visual but are diagnostic benchmarks
@@ -92,7 +99,7 @@ NONTEXT_BENCHMARK_EXCLUDE_IDS = {
 
 # Verified visual/embodied/GUI latent method systems.
 # Together with mapped method systems in PIXEL_VIDEO_IDS | SPATIAL_3D_PHYSICS_IDS,
-# these form the 48 conservative full-text verified non-text method studies (within 75 total non-text studies).
+# these form the 57 conservative full-text verified non-text method studies (within 86 total non-text studies).
 LATENT_VISUAL_NONTEXT_IDS = {
     "arxiv:2404.18202",  # WorldGPT
     "arxiv:2406.00765",  # Embodied WM with Visual Information
@@ -112,6 +119,7 @@ LATENT_VISUAL_NONTEXT_IDS = {
     "arxiv:2611.39553",  # AWAM-0
     "arxiv:2611.41120",  # ForeSay
     "arxiv:2612.03548",  # W2P
+    "arxiv:2612.15943",  # PLAR (visual puzzle latent WM)
 }
 
 # Curated flagship entries directly aligned with Tables 2-6 of the manuscript.
@@ -606,6 +614,7 @@ def parse_bibtex(bib_path: Path) -> list[dict[str, Any]]:
 def normalize_venue(meta_venue: dict[str, Any] | None, bib_entry: dict[str, Any] | None, year: int, pub_track: str) -> str:
     # Prefer clean venue abbreviations from peer-reviewed venues
     abbr_patterns = [
+        (r"\bNeurIPS\b.*Workshop", "NeurIPS Workshop"),
         (r"\bNeurIPS\b|Neural Information Processing Systems", "NeurIPS"),
         (r"\bICLR\b|International Conference on Learning Representations", "ICLR"),
         (r"\bICML\b|International Conference on Machine Learning", "ICML"),
@@ -1120,7 +1129,7 @@ def ingest(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Ingest verified 433-paper corpus into data/papers.json.")
+    parser = argparse.ArgumentParser(description="Ingest verified living corpus into data/papers.json.")
     parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
     parser.add_argument("--library", type=Path, default=DEFAULT_LIBRARY)
     parser.add_argument("--audit", type=Path, default=DEFAULT_AUDIT)
