@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -56,14 +58,14 @@ jobs:
             python -X utf8 scripts/llm_paper_triage.py \
               --days "${{ github.event.inputs.days || '3' }}" \
               --max-results "${{ github.event.inputs.max_results || '60' }}" \
-              --report-out triage_report.md
+              --report-out "${{ runner.temp }}/triage_report.md"
           fi
 
       - name: Publish Triage Summary to Actions Run Page
         if: always()
         run: |
-          if [ -f triage_report.md ]; then
-            cat triage_report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "${{ runner.temp }}/triage_report.md" ]; then
+            cat "${{ runner.temp }}/triage_report.md" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Check for staged corpus updates
@@ -82,9 +84,13 @@ jobs:
           branch: radar/automated-paper-update
           delete-branch: true
           draft: true
+          add-paths: |
+            data/papers.json
+            README.md
+            docs/
           commit-message: "chore(radar): stage newly triaged LLM-agent world model papers"
           title: "[Paper Radar] Newly Triaged LLM-Agent World Model Papers"
-          body-path: triage_report.md
+          body-path: ${{ runner.temp }}/triage_report.md
           labels: |
             paper-radar
             needs-maintainer-review
