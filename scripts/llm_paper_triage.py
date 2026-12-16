@@ -934,8 +934,8 @@ def main() -> int:
         choices=["max", "high", "medium", "low", "none"],
         help="Thinking/reasoning strength for supported models (auto-falls back cleanly on non-reasoning models).",
     )
-    parser.add_argument("--days", type=int, default=14, help="Lookback window in days for arXiv query.")
-    parser.add_argument("--max-results", type=int, default=120, help="Maximum arXiv records to fetch per run.")
+    parser.add_argument("--days", type=int, default=3, help="Lookback window in days for arXiv/OpenAlex/Crossref queries.")
+    parser.add_argument("--max-results", type=int, default=60, help="Maximum arXiv records to fetch per run.")
     parser.add_argument("--min-confidence", type=float, default=0.75, help="Minimum LLM confidence to auto-stage in Draft PR.")
     parser.add_argument("--report-out", type=Path, default=None, help="Optional Markdown audit report path for Draft PR body.")
     parser.add_argument("--fetch-only", action="store_true", help="Fetch and deduplicate live candidates without calling an LLM.")
