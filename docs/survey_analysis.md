@@ -2,7 +2,7 @@
 
 # Quantitative Corpus Audit, Failure Regimes & Transferability
 
-Detailed figures and empirical findings accompanying our **460-paper full-text living corpus** (`388` method systems + `72` evaluation studies, cutoff `2026-12-16`; frozen manuscript snapshot: `N = 441` through `2026-12-09`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).
+Detailed figures and empirical findings accompanying our **460-paper full-text audited corpus** (`388` method systems + `72` evaluation studies; frozen manuscript snapshot: `N = 441` through `2026-12-09`). Automated Paper Radar additions (`auto_pending`) update only the paper listings and are folded into this full-text audit during periodic maintainer verification. For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).
 
 ---
 
@@ -13,7 +13,7 @@ Detailed figures and empirical findings accompanying our **460-paper full-text l
 </p>
 <p align="center"><em>Three orthogonal mechanism axes (left), cross-axis routing of WebDreamer, MENSA, VLMPC, WorldVLA, and PaW/AAWM (right), and separated evaluation and world-regime audits (bottom).</em></p>
 
-- **Non-Text Substrates vs. Conservative Method Tag:** The living corpus counts **`86`** studies whose primary substrate is non-text (`33` Pixel/Video + `14` 3D/Physics + `39` Latent). Within those, **`57`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).
+- **Non-Text Substrates vs. Conservative Method Tag:** The full-text audited corpus counts **`86`** studies whose primary substrate is non-text (`33` Pixel/Video + `14` 3D/Physics + `39` Latent). Within those, **`57`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).
 - **Trained World Models:** **`218 / 460` (`47.4%`)** train a dedicated world model or auxiliary dynamics objective.
 
 ---

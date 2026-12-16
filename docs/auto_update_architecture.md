@@ -78,9 +78,11 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
 
 ---
 
-## 5. Governance: Draft PRs Only
+## 5. Governance: Draft PRs Only & Pending-Review Gray Styling
 
 In [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml):
-- The workflow checks out `main`, runs `scripts/llm_paper_triage.py`, and exits cleanly with zero commits if no novel high-confidence papers are found.
+- The workflow runs **daily at 01:00 UTC (09:00 Beijing Time, UTC+8)** with `LLM_REASONING_EFFORT=max` (auto-falling back gracefully on non-reasoning endpoints) and exits cleanly with zero commits if no novel high-confidence papers are found.
+- It updates **only the paper list** (`data/papers.json` and auto-generated Markdown views) without modifying full-text audit artifacts (`data/transfer_audit_151.json`, `data/surveys.json`, or figures).
+- Every newly staged paper is tagged `"review_status": "auto_pending"`, rendering in **muted gray** in both `README.md` / `docs/by_*.md` and the Web Paper Explorer (`docs/index.html`) until maintainers complete a full-text check and promote it to `"verified"`.
 - When new papers pass verification and `validate_data.py`, `peter-evans/create-pull-request@v7` creates or updates a **Draft Pull Request** (`draft: true`) containing a Markdown audit table showing each paper's link, assigned 3-axis codes, confidence score, and LLM rationale.
 - Maintainers inspect the diff, adjust any nuanced taxonomy labels or promote venue metadata if needed, and merge only after `ci-validate.yml` passes green.

@@ -359,7 +359,52 @@ def fmt_domain_short(domain: str) -> str:
     }.get(domain, domain)
 
 
+def is_pending(p: dict[str, Any]) -> bool:
+    return p.get("review_status") == "auto_pending"
+
+
+def tex_escape(text: str) -> str:
+    s = md_escape(text)
+    repl = [
+        ("\\", r"\textbackslash "),
+        ("{", r"\{"),
+        ("}", r"\}"),
+        ("$", r"\$"),
+        ("%", r"\%"),
+        ("&", r"\&"),
+        ("#", r"\#"),
+        ("_", r"\_"),
+        ("^", r"\^{}"),
+        ("~", r"\~{}"),
+    ]
+    for a, b in repl:
+        s = s.replace(a, b)
+    return s
+
+
+def fmt_muted_md(text: str, words_per_chunk: int = 4) -> str:
+    """Render muted gray text in GitHub Markdown (light/dark safe) with clean word wrapping."""
+    words = md_escape(text).split()
+    if not words:
+        return ""
+    chunks = [
+        " ".join(words[i : i + words_per_chunk])
+        for i in range(0, len(words), words_per_chunk)
+    ]
+    return " ".join(rf"$\color{{#8b949e}}{{\textsf{{{tex_escape(c)}}}}}$" for c in chunks)
+
+
+def fmt_title_plain(p: dict[str, Any]) -> str:
+    title = md_escape(p["title"])
+    short = md_escape(p.get("short_name") or "")
+    if short and not title.lower().startswith(short.lower()):
+        return f"{short}: {title}"
+    return title
+
+
 def fmt_title_bold(p: dict[str, Any]) -> str:
+    if is_pending(p):
+        return r"$\color{#8b949e}{\textsf{[Auto-Pending]}}$ " + fmt_muted_md(fmt_title_plain(p))
     title = md_escape(p["title"])
     short = md_escape(p.get("short_name") or "")
     if short and not title.lower().startswith(short.lower()):
@@ -404,9 +449,14 @@ def render_chrono_lines(papers: list[dict[str, Any]], start_idx: int = 1) -> lis
         d_str = fmt_date(p)
         v_str = fmt_venue_short(p["venue"])
         prefix = f"[{d_str}, {v_str}]" if v_str != "arXiv" else f"[arXiv {d_str}]"
-        lines.append(
-            f"{idx}. `{prefix}` {fmt_title_bold(p)} [[paper]]({p['url']})"
-        )
+        if is_pending(p):
+            lines.append(
+                f"{idx}. > `{prefix}` {fmt_title_bold(p)} <sub>[[paper]]({p['url']})</sub>"
+            )
+        else:
+            lines.append(
+                f"{idx}. `{prefix}` {fmt_title_bold(p)} [[paper]]({p['url']})"
+            )
     return lines
 
 
@@ -416,10 +466,17 @@ def render_category_table(papers: list[dict[str, Any]]) -> list[str]:
         "| :--- | :--- | :---: | :--- | :---: |",
     ]
     for p in papers:
-        tag = f"<kbd>{fmt_coupling_short(p['axis2_coupling'])}</kbd> {fmt_domain_short(p['domain'])}"
-        lines.append(
-            f"| {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | {fmt_date(p)} | {tag} | {fmt_link_short(p)} |"
-        )
+        if is_pending(p):
+            tag = fmt_muted_md(f"{fmt_coupling_short(p['axis2_coupling'])} / {fmt_domain_short(p['domain'])}")
+            lines.append(
+                f"| {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
+                f"{fmt_muted_md(fmt_date(p))} | {tag} | <sub>{fmt_link_short(p)}</sub> |"
+            )
+        else:
+            tag = f"<kbd>{fmt_coupling_short(p['axis2_coupling'])}</kbd> {fmt_domain_short(p['domain'])}"
+            lines.append(
+                f"| {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | {fmt_date(p)} | {tag} | {fmt_link_short(p)} |"
+            )
     return lines
 
 
@@ -432,33 +489,54 @@ def render_detailed_table(
             "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
         ]
         for p in papers:
-            lines.append(
-                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
-                f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
-                f"{md_escape(p['summary'])} | {fmt_link_short(p)} |"
-            )
+            if is_pending(p):
+                lines.append(
+                    f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
+                    f"{fmt_muted_md(fmt_substrate_short(p['axis1_substrate']))} | {fmt_muted_md(fmt_coupling_short(p['axis2_coupling']))} | "
+                    f"{fmt_muted_md(p['summary'])} | <sub>{fmt_link_short(p)}</sub> |"
+                )
+            else:
+                lines.append(
+                    f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                    f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
+                    f"{md_escape(p['summary'])} | {fmt_link_short(p)} |"
+                )
     elif mode == "coupling":
         lines = [
             "| Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |",
             "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
         ]
         for p in papers:
-            lines.append(
-                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
-                f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_domain_short(p['domain'])} | "
-                f"{md_escape(p['summary'])} | {fmt_link_short(p)} |"
-            )
+            if is_pending(p):
+                lines.append(
+                    f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
+                    f"{fmt_muted_md(fmt_substrate_short(p['axis1_substrate']))} | {fmt_muted_md(fmt_domain_short(p['domain']))} | "
+                    f"{fmt_muted_md(p['summary'])} | <sub>{fmt_link_short(p)}</sub> |"
+                )
+            else:
+                lines.append(
+                    f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                    f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_domain_short(p['domain'])} | "
+                    f"{md_escape(p['summary'])} | {fmt_link_short(p)} |"
+                )
     else:  # consumption / eval
         lines = [
             "| Date | Paper | Venue | Substrate | Coupling | Domain | Link |",
             "| :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
         ]
         for p in papers:
-            lines.append(
-                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
-                f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
-                f"{fmt_domain_short(p['domain'])} | {fmt_link_short(p)} |"
-            )
+            if is_pending(p):
+                lines.append(
+                    f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
+                    f"{fmt_muted_md(fmt_substrate_short(p['axis1_substrate']))} | {fmt_muted_md(fmt_coupling_short(p['axis2_coupling']))} | "
+                    f"{fmt_muted_md(fmt_domain_short(p['domain']))} | <sub>{fmt_link_short(p)}</sub> |"
+                )
+            else:
+                lines.append(
+                    f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                    f"{fmt_substrate_short(p['axis1_substrate'])} | {fmt_coupling_short(p['axis2_coupling'])} | "
+                    f"{fmt_domain_short(p['domain'])} | {fmt_link_short(p)} |"
+                )
     return lines
 
 
@@ -528,13 +606,16 @@ def generate_readme(
     meta = data["metadata"]
 
     total = len(papers)
+    n_pending = sum(1 for p in papers if is_pending(p))
+    n_verified = total - n_pending
     n_method = sum(1 for p in papers if p["scope_group"] == "method_system")
     n_eval = sum(1 for p in papers if p["scope_group"] == "evaluation_study")
     n_peer = sum(1 for p in papers if p["pub_track"] == "peer_reviewed")
     n_pre = sum(1 for p in papers if p["pub_track"] == "preprint")
     n_nontext_sub = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
     n_trained = int(meta.get("trained_world_models", 218))
-    trained_pct = (100.0 * n_trained / total) if total else 0.0
+    audit_denom = n_verified if n_verified > 0 else total
+    trained_pct = (100.0 * n_trained / audit_denom) if audit_denom else 0.0
     n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 151
 
     by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -576,9 +657,14 @@ def generate_readme(
         "[![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) "
         f"[![GitHub Stars](https://img.shields.io/github/stars/{REPO_SLUG}?style=social)](https://github.com/{REPO_SLUG}/stargazers)",
         "",
-        f"**{total} audited papers** (`{n_method}` method systems + `{n_eval}` evaluation studies) | "
-        f"**{n_peer}** peer-reviewed, **{n_pre}** preprints | "
-        f"**Last updated:** `{meta['corpus_cutoff']}`",
+        (
+            f"**{n_verified} full-text audited** + **{n_pending} auto-triaged (pending review)** "
+            f"(`{n_method}` method systems + `{n_eval}` evaluation studies) | "
+            if n_pending > 0
+            else f"**{total} audited papers** (`{n_method}` method systems + `{n_eval}` evaluation studies) | "
+        )
+        + f"**{n_peer}** peer-reviewed, **{n_pre}** preprints | "
+        + f"**Last updated:** `{meta['corpus_cutoff']}`",
         "",
         "</div>",
         "",
@@ -595,8 +681,8 @@ def generate_readme(
         f"2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and {n_configs}-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:",
         "",
         f"- **Substrates (`N = {total}`):** `{n_symb}` symbolic/programmatic, `{n_nontext_sub}` non-text (`{n_pix}` pixel/video, `{n_3d}` 3D/physics, `{n_lat}` latent), and `{len(by_substrate['Prompt-Only Implicit Probes'])}` prompt-only implicit probes.",
-        f"- **Training & Coupling:** `{n_trained} / {total}` (`{trained_pct:.1f}%`) train a world model; across all `{total}` full-text audited papers, `{len(by_coupling['Decoupled External Engine'])}` use external engines, `{len(by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
-        f"- **Evaluation Reality (`N = {total}` full-text corpus):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / {total}` (`9.3%`) satisfy all four methodological rigor checks.",
+        f"- **Training & Coupling:** `{n_trained} / {audit_denom}` (`{trained_pct:.1f}%`) in the full-text audited core train a world model; across all `{total}` tracked papers, `{len(by_coupling['Decoupled External Engine'])}` use external engines, `{len(by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
+        f"- **Evaluation Reality (`N = {audit_denom}` full-text audited corpus):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / {audit_denom}` (`9.3%`) satisfy all four methodological rigor checks.",
         "",
         '<p align="center">',
         '  <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>',
@@ -608,7 +694,7 @@ def generate_readme(
         f"- **`[2026-12-16]`** Living full-text corpus update (**`N = {total}` full-text verified papers**: `{n_method}` method systems + `{n_eval}` evaluation studies; `{n_peer}` peer-reviewed + `{n_pre}` preprints): screened 39 new arXiv/OpenAlex/Crossref/WisPaper candidates from full PDFs, admitting **19 verified papers** (`17` methods + `2` evaluation benchmarks, including *CoWISE*, *HarnessWorld*, *Closure*, *CoMind*, *PLAR*, *WorldEdit*, *EquationsNotNetworks*, *Bri4Dge*, *Steer-S1*, *VTA*, *Advantage-Change Querying*, and NeurIPS 2026 *Social-JEPA / LID-Bench*) and updating the transfer audit to **`151` deduplicated configurations** (`data/transfer_audit_151.json`, `618` placements). Survey manuscript snapshot remains frozen at `N = 441` (`2026-12-09`).",
         "- **`[2026-12-09]`** Full-text corpus update synced with the revised manuscript (**`N = 441` full-text verified papers**: `371` method systems + `70` evaluation studies; `181` peer-reviewed + `260` preprints; 8 new full-text additions after excluding abstract-triage candidates *HAWM* and *GridWorld-VLM* under C1), updated **`147`-configuration transfer audit** (`580` placements), refreshed all figures, and upgraded Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.",
         f"- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.",
-        "- **`[Automation]`** Enabled a weekly GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs.",
+        "- **`[Automation]`** Enabled a daily (09:00 BJT / 01:00 UTC) GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs (paper list only; auto-added entries appear in muted gray as `[Auto-Pending]` until full-text verified).",
         "- **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).",
         "",
         "## Citation",
@@ -657,7 +743,12 @@ def generate_readme(
             "",
             "# Latest Papers",
             "",
-            f"All **{total} papers** sorted chronologically (newest first by `YYYY.MM`). Recent papers are expanded by default; click any collapsible bar to view earlier entries from that year.",
+            f"All **{total} papers** sorted chronologically (newest first by `YYYY.MM`). Recent papers are expanded by default; click any collapsible bar to view earlier entries from that year."
+            + (
+                f"\n\n> *Notice:* **`{n_pending}`** entries rendered in muted gray (`[Auto-Pending]`) were added by the automated Paper Radar (abstract triage) and await maintainer full-text verification."
+                if n_pending > 0
+                else ""
+            ),
             "",
         ]
     )
@@ -724,7 +815,7 @@ def generate_readme(
     out.extend(
         [
             "",
-            f"<sub><sup>&#42;</sup>Within-row share of papers training a world model (overall `{n_trained} / {total} = {trained_pct:.1f}%`).</sub>",
+            f"<sub><sup>&#42;</sup>Within-row share of papers training a world model across the full-text audited core (`{n_trained} / {audit_denom} = {trained_pct:.1f}%`).</sub>",
             "",
         ]
     )
@@ -828,10 +919,17 @@ def generate_readme(
         ]
     )
     for p in latest_evals:
-        out.append(
-            f"| {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
-            f"{fmt_date(p)} | {ROLE_LABELS.get(p['eval_role'], p['eval_role'])} | {fmt_link_short(p)} |"
-        )
+        role_txt = ROLE_LABELS.get(p["eval_role"], p["eval_role"])
+        if is_pending(p):
+            out.append(
+                f"| {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
+                f"{fmt_muted_md(fmt_date(p))} | {fmt_muted_md(role_txt)} | <sub>{fmt_link_short(p)}</sub> |"
+            )
+        else:
+            out.append(
+                f"| {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                f"{fmt_date(p)} | {role_txt} | {fmt_link_short(p)} |"
+            )
     out.append("")
 
     # --- 6. Related Surveys ---
@@ -874,7 +972,7 @@ def generate_readme(
             "",
             "- **No-Code Submission:** Open a [Paper Submission Issue](.github/ISSUE_TEMPLATE/submit-paper.yml).",
             "- **Pull Request:** Add one entry to [`data/papers.json`](data/papers.json), then run `python -X utf8 scripts/build_readme.py` and `python -X utf8 scripts/validate_data.py`. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.",
-            "- **Weekly LLM Paper Radar:** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), opening reviewable **Draft PRs** automatically (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).",
+            "- **Daily LLM Paper Radar (09:00 BJT):** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), opening reviewable **Draft PRs** automatically with `[Auto-Pending]` muted gray styling until full-text verification (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).",
             "",
             "## Star History",
             "",
@@ -1030,10 +1128,17 @@ def generate_by_consumption(data: dict[str, Any]) -> str:
         ]
     )
     for p in eval_only:
-        out.append(
-            f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
-            f"{ROLE_LABELS.get(p['eval_role'], p['eval_role'])} | {md_escape(p['summary'])} | {fmt_link_short(p)} |"
-        )
+        role_txt = ROLE_LABELS.get(p["eval_role"], p["eval_role"])
+        if is_pending(p):
+            out.append(
+                f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
+                f"{fmt_muted_md(role_txt)} | {fmt_muted_md(p['summary'])} | <sub>{fmt_link_short(p)}</sub> |"
+            )
+        else:
+            out.append(
+                f"| {fmt_date(p)} | {fmt_title_bold(p)} | {fmt_venue_short(p['venue'])} | "
+                f"{role_txt} | {md_escape(p['summary'])} | {fmt_link_short(p)} |"
+            )
     out.append("")
 
     return "\n".join(out)
@@ -1047,23 +1152,24 @@ def generate_survey_analysis(
     if transfer_data is None and TRANSFER_PATH.exists():
         transfer_data = json.loads(TRANSFER_PATH.read_text(encoding="utf-8"))
 
-    papers = data["papers"]
+    papers = [p for p in data["papers"] if not is_pending(p)]
     meta = data["metadata"]
     total = len(papers)
-    n_method = meta["method_systems"]
-    n_eval = meta["evaluation_studies"]
+    n_method = sum(1 for p in papers if p["scope_group"] == "method_system")
+    n_eval = sum(1 for p in papers if p["scope_group"] == "evaluation_study")
     n_trained = int(meta.get("trained_world_models", 218))
     n_nontext = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
     n_pix = sum(1 for p in papers if p["axis1_substrate"] == "Pixel / Video Rollouts")
     n_3d = sum(1 for p in papers if p["axis1_substrate"] == "3D / Active-View / Physics")
     n_lat = sum(1 for p in papers if p["axis1_substrate"] == "Latent & Visual Features")
+    n_verified_nt = sum(1 for p in papers if p.get("non_text_verified"))
 
     out: list[str] = [
         "<!-- AUTO-GENERATED FILE: Do not edit docs/survey_analysis.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
         "",
         "# Quantitative Corpus Audit, Failure Regimes & Transferability",
         "",
-        f"Detailed figures and empirical findings accompanying our **{total}-paper full-text living corpus** (`{n_method}` method systems + `{n_eval}` evaluation studies, cutoff `{meta['corpus_cutoff']}`; frozen manuscript snapshot: `N = 441` through `2026-12-09`). For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).",
+        f"Detailed figures and empirical findings accompanying our **{total}-paper full-text audited corpus** (`{n_method}` method systems + `{n_eval}` evaluation studies; frozen manuscript snapshot: `N = 441` through `2026-12-09`). Automated Paper Radar additions (`auto_pending`) update only the paper listings and are folded into this full-text audit during periodic maintainer verification. For formal POMDP definitions and equations, see [taxonomy.md](taxonomy.md). Return to [README.md](../README.md).",
         "",
         "---",
         "",
@@ -1074,7 +1180,7 @@ def generate_survey_analysis(
         "</p>",
         '<p align="center"><em>Three orthogonal mechanism axes (left), cross-axis routing of WebDreamer, MENSA, VLMPC, WorldVLA, and PaW/AAWM (right), and separated evaluation and world-regime audits (bottom).</em></p>',
         "",
-        f"- **Non-Text Substrates vs. Conservative Method Tag:** The living corpus counts **`{n_nontext}`** studies whose primary substrate is non-text (`{n_pix}` Pixel/Video + `{n_3d}` 3D/Physics + `{n_lat}` Latent). Within those, **`{meta['verified_non_text_studies']}`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).",
+        f"- **Non-Text Substrates vs. Conservative Method Tag:** The full-text audited corpus counts **`{n_nontext}`** studies whose primary substrate is non-text (`{n_pix}` Pixel/Video + `{n_3d}` 3D/Physics + `{n_lat}` Latent). Within those, **`{n_verified_nt}`** carry the conservative `non_text_verified` method tag in `data/papers.json` (excluding diagnostic video benchmarks and non-visual text latents).",
         f"- **Trained World Models:** **`{n_trained} / {total}` (`{100.0 * n_trained / total:.1f}%`)** train a dedicated world model or auxiliary dynamics objective.",
         "",
         "---",

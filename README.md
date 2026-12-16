@@ -28,8 +28,8 @@ A continuously updated reading list of empirical research on **world models for 
 2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and 151-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:
 
 - **Substrates (`N = 460`):** `369` symbolic/programmatic, `86` non-text (`33` pixel/video, `14` 3D/physics, `39` latent), and `5` prompt-only implicit probes.
-- **Training & Coupling:** `218 / 460` (`47.4%`) train a world model; across all `460` full-text audited papers, `287` use external engines, `102` share the backbone, `50` internalize dynamics for zero test-time calls, and `21` co-evolve.
-- **Evaluation Reality (`N = 460` full-text corpus):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / 460` (`9.3%`) satisfy all four methodological rigor checks.
+- **Training & Coupling:** `218 / 460` (`47.4%`) in the full-text audited core train a world model; across all `460` tracked papers, `287` use external engines, `102` share the backbone, `50` internalize dynamics for zero test-time calls, and `21` co-evolve.
+- **Evaluation Reality (`N = 460` full-text audited corpus):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / 460` (`9.3%`) satisfy all four methodological rigor checks.
 
 <p align="center">
   <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>
@@ -41,7 +41,7 @@ A continuously updated reading list of empirical research on **world models for 
 - **`[2026-12-16]`** Living full-text corpus update (**`N = 460` full-text verified papers**: `388` method systems + `72` evaluation studies; `183` peer-reviewed + `277` preprints): screened 39 new arXiv/OpenAlex/Crossref/WisPaper candidates from full PDFs, admitting **19 verified papers** (`17` methods + `2` evaluation benchmarks, including *CoWISE*, *HarnessWorld*, *Closure*, *CoMind*, *PLAR*, *WorldEdit*, *EquationsNotNetworks*, *Bri4Dge*, *Steer-S1*, *VTA*, *Advantage-Change Querying*, and NeurIPS 2026 *Social-JEPA / LID-Bench*) and updating the transfer audit to **`151` deduplicated configurations** (`data/transfer_audit_151.json`, `618` placements). Survey manuscript snapshot remains frozen at `N = 441` (`2026-12-09`).
 - **`[2026-12-09]`** Full-text corpus update synced with the revised manuscript (**`N = 441` full-text verified papers**: `371` method systems + `70` evaluation studies; `181` peer-reviewed + `260` preprints; 8 new full-text additions after excluding abstract-triage candidates *HAWM* and *GridWorld-VLM* under C1), updated **`147`-configuration transfer audit** (`580` placements), refreshed all figures, and upgraded Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.
 - **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.
-- **`[Automation]`** Enabled a weekly GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs.
+- **`[Automation]`** Enabled a daily (09:00 BJT / 01:00 UTC) GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv & HuggingFace Daily Papers into human-reviewed Draft PRs (paper list only; auto-added entries appear in muted gray as `[Auto-Pending]` until full-text verified).
 - **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).
 
 ## Citation
@@ -603,7 +603,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | 1.9 | **Latent & Visual Features** | 39 | 30 (77%) | 11 | [Browse](#substrate-latent-visual-features) |
 | 1.10 | **Prompt-Only Implicit Probes** | 5 | 0 (0%) | 2 | [Browse](#substrate-prompt-only-implicit-probes) |
 
-<sub><sup>&#42;</sup>Within-row share of papers training a world model (overall `218 / 460 = 47.4%`).</sub>
+<sub><sup>&#42;</sup>Within-row share of papers training a world model across the full-text audited core (`218 / 460 = 47.4%`).</sub>
 
 <a id="substrate-natural-language-dom"></a>
 
@@ -1336,7 +1336,7 @@ Contributions of new empirical papers, missing links, or peer-reviewed venue upd
 
 - **No-Code Submission:** Open a [Paper Submission Issue](.github/ISSUE_TEMPLATE/submit-paper.yml).
 - **Pull Request:** Add one entry to [`data/papers.json`](data/papers.json), then run `python -X utf8 scripts/build_readme.py` and `python -X utf8 scripts/validate_data.py`. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
-- **Weekly LLM Paper Radar:** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), opening reviewable **Draft PRs** automatically (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).
+- **Daily LLM Paper Radar (09:00 BJT):** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), opening reviewable **Draft PRs** automatically with `[Auto-Pending]` muted gray styling until full-text verification (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).
 
 ## Star History
 

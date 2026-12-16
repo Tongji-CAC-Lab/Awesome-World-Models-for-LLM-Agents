@@ -2,8 +2,8 @@ name: Agent Paper Radar (Draft PR)
 
 on:
   schedule:
-    # Runs every Monday at 06:00 UTC (adjust to daily '0 6 * * *' if preferred)
-    - cron: "0 6 * * 1"
+    # Runs daily at 01:00 UTC = 09:00 Beijing Time (UTC+8)
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       days:
@@ -13,7 +13,7 @@ on:
       max_results:
         description: "Max arXiv records to screen"
         required: false
-        default: "40"
+        default: "120"
       dry_run:
         description: "Run offline dry-run self-test only (true/false)"
         required: false
@@ -43,6 +43,7 @@ jobs:
         env:
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT || 'max' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -53,7 +54,7 @@ jobs:
           else
             python -X utf8 scripts/llm_paper_triage.py \
               --days "${{ github.event.inputs.days || '14' }}" \
-              --max-results "${{ github.event.inputs.max_results || '40' }}" \
+              --max-results "${{ github.event.inputs.max_results || '120' }}" \
               --report-out triage_report.md
           fi
 

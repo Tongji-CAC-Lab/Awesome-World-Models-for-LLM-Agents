@@ -39,8 +39,8 @@ HF_DAILY_URL = "https://huggingface.co/api/daily_papers"
 # Broad recall query (precision is enforced downstream by the criteria-grounded LLM)
 DEFAULT_ARXIV_QUERY = (
     '(cat:cs.AI OR cat:cs.CL OR cat:cs.CV OR cat:cs.RO OR cat:cs.LG) AND '
-    '("world model" OR "world models" OR "world modeling" OR "environment simulator" '
-    'OR "mental simulation" OR "predictive guardrail") AND '
+    '("world model" OR "world models" OR "world-model" OR "world-models" OR "world modeling" '
+    'OR "environment simulator" OR "mental simulation" OR "predictive guardrail") AND '
     '("LLM" OR "VLM" OR "language model" OR "vision-language" OR "agent" OR "agents")'
 )
 
@@ -210,7 +210,10 @@ def fetch_hf_daily_candidates() -> list[dict[str, Any]]:
         raw = json.loads(http_get_text(HF_DAILY_URL))
     except (urllib.error.URLError, json.JSONDecodeError):
         return []
-    wm_pat = re.compile(r"\b(world model|world modeling|environment simulator|mental simulation|predictive guardrail)\b", re.I)
+    wm_pat = re.compile(
+        r"\b(world[- ]models?|world[- ]modeling|environment simulator|mental simulation|predictive guardrail)\b",
+        re.I,
+    )
     agent_pat = re.compile(r"\b(llm|vlm|language model|vision-language|agent|agents)\b", re.I)
     out: list[dict[str, Any]] = []
     for row in raw if isinstance(raw, list) else []:
@@ -273,76 +276,197 @@ def deduplicate_candidates(
     return unique, skipped
 
 
-def call_llm_json(provider: str, model: str, user_prompt: str) -> dict[str, Any]:
+def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: int = 180) -> dict[str, Any]:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _build_reasoning_variants(provider: str, model: str, effort: str) -> list[dict[str, Any]]:
+    """Return ordered payload option dicts from highest requested thinking/reasoning down to safe standard fallback."""
+    eff = (effort or "max").lower().strip()
+    if eff in {"none", "off", "0", "false", ""}:
+        return [{"mode": "standard"}]
+
+    if provider == "openai":
+        ml = model.lower()
+        # Try xhigh only on GPT-5.2+ / codex models or explicit xhigh; always fallback cleanly to high -> standard.
+        efforts: list[str] = []
+        if eff == "xhigh" or (eff == "max" and re.search(r"gpt-5\.[2-9]|codex", ml)):
+            efforts.extend(["xhigh", "high"])
+        elif eff in {"max", "high"}:
+            efforts.append("high")
+        elif eff in {"medium", "low"}:
+            efforts.append(eff)
+        else:
+            efforts.append("high")
+        variants = [{"mode": "reasoning", "reasoning_effort": e} for e in dict.fromkeys(efforts)]
+        variants.append({"mode": "standard"})
+        return variants
+
+    if provider == "gemini":
+        ml = model.lower()
+        if re.search(r"gemini-3", ml):
+            lvl = {"max": "HIGH", "high": "HIGH", "medium": "MEDIUM", "low": "LOW"}.get(eff, "HIGH")
+            return [
+                {"mode": "thinking_level", "thinkingLevel": lvl},
+                {"mode": "standard"},
+            ]
+        # Gemini 2.5 Flash (max 24576) / Gemini 2.5 Pro (max 32768)
+        cap = 32768 if "pro" in ml else 24576
+        budget = {"max": cap, "high": min(16384, cap), "medium": 8192, "low": 2048}.get(eff, cap)
+        return [
+            {"mode": "thinking_budget", "thinkingBudget": budget},
+            {"mode": "thinking_budget", "thinkingBudget": -1},
+            {"mode": "standard"},
+        ]
+
+    if provider == "anthropic":
+        budget = {"max": 16000, "high": 10000, "medium": 4096, "low": 1024}.get(eff, 16000)
+        return [
+            {"mode": "extended_thinking", "budget_tokens": budget},
+            {"mode": "standard"},
+        ]
+
+    return [{"mode": "standard"}]
+
+
+def call_llm_json(
+    provider: str,
+    model: str,
+    user_prompt: str,
+    reasoning_effort: str = "max",
+) -> dict[str, Any]:
     provider = provider.lower().strip()
+    variants = _build_reasoning_variants(provider, model, reasoning_effort)
+
     if provider == "openai":
         api_key = os.environ.get("OPENAI_API_KEY", "").strip()
         if not api_key:
             raise RuntimeError("Missing OPENAI_API_KEY environment variable.")
         base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-        payload = {
-            "model": model,
-            "temperature": 0.0,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_prompt},
-            ],
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
         }
-        req = urllib.request.Request(
-            f"{base_url}/chat/completions",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        content = body["choices"][0]["message"]["content"]
+        last_err: Exception | None = None
+        content = ""
+        for v in variants:
+            payload: dict[str, Any] = {
+                "model": model,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            if v["mode"] == "reasoning":
+                payload["reasoning_effort"] = v["reasoning_effort"]
+            else:
+                payload["temperature"] = 0.0
+            try:
+                body = _post_json(f"{base_url}/chat/completions", payload, headers)
+                content = body["choices"][0]["message"]["content"]
+                last_err = None
+                break
+            except urllib.error.HTTPError as err:
+                last_err = err
+                if err.code in {400, 422}:
+                    # Retry next fallback variant (e.g., model does not support reasoning_effort)
+                    continue
+                raise
+        if last_err is not None:
+            # Final attempt without response_format for strict third-party compatible endpoints
+            fallback_payload = {
+                "model": model,
+                "temperature": 0.0,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            body = _post_json(f"{base_url}/chat/completions", fallback_payload, headers)
+            content = body["choices"][0]["message"]["content"]
 
     elif provider == "gemini":
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
         if not api_key:
             raise RuntimeError("Missing GEMINI_API_KEY environment variable.")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
-        payload = {
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"},
-        }
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        content = body["candidates"][0]["content"]["parts"][0]["text"]
+        headers = {"Content-Type": "application/json"}
+        last_err = None
+        body = {}
+        for v in variants:
+            gen_cfg: dict[str, Any] = {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+            }
+            if v["mode"] == "thinking_level":
+                gen_cfg["thinkingConfig"] = {"thinkingLevel": v["thinkingLevel"]}
+            elif v["mode"] == "thinking_budget":
+                gen_cfg["thinkingConfig"] = {"thinkingBudget": v["thinkingBudget"]}
+            payload = {
+                "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                "generationConfig": gen_cfg,
+            }
+            try:
+                body = _post_json(url, payload, headers)
+                last_err = None
+                break
+            except urllib.error.HTTPError as err:
+                last_err = err
+                if err.code in {400, 422}:
+                    continue
+                raise
+        if last_err is not None:
+            raise last_err
+        parts = body["candidates"][0]["content"]["parts"]
+        text_parts = [p["text"] for p in parts if isinstance(p, dict) and "text" in p and not p.get("thought")]
+        content = text_parts[-1] if text_parts else parts[-1]["text"]
 
     elif provider == "anthropic":
         api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
         if not api_key:
             raise RuntimeError("Missing ANTHROPIC_API_KEY environment variable.")
-        payload = {
-            "model": model,
-            "max_tokens": 1024,
-            "temperature": 0.0,
-            "system": SYSTEM_PROMPT,
-            "messages": [{"role": "user", "content": user_prompt}],
+        headers = {
+            "Content-Type": "application/json",
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
         }
-        req = urllib.request.Request(
-            "https://api.anthropic.com/v1/messages",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "x-api-key": api_key,
-                "anthropic-version": "2023-06-01",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        content = body["content"][0]["text"]
+        last_err = None
+        body = {}
+        for v in variants:
+            payload = {
+                "model": model,
+                "system": SYSTEM_PROMPT,
+                "messages": [{"role": "user", "content": user_prompt}],
+            }
+            if v["mode"] == "extended_thinking":
+                b = int(v["budget_tokens"])
+                payload["max_tokens"] = b + 2048
+                payload["thinking"] = {"type": "enabled", "budget_tokens": b}
+            else:
+                payload["max_tokens"] = 1024
+                payload["temperature"] = 0.0
+            try:
+                body = _post_json("https://api.anthropic.com/v1/messages", payload, headers)
+                last_err = None
+                break
+            except urllib.error.HTTPError as err:
+                last_err = err
+                if err.code in {400, 422}:
+                    continue
+                raise
+        if last_err is not None:
+            raise last_err
+        blocks = body.get("content") or []
+        text_blocks = [b["text"] for b in blocks if isinstance(b, dict) and b.get("type") == "text" and "text" in b]
+        content = text_blocks[-1] if text_blocks else blocks[-1]["text"]
     else:
         raise ValueError(f"Unsupported provider '{provider}'. Choose openai, gemini, or anthropic.")
 
@@ -413,12 +537,15 @@ def build_verified_entry(verified_meta: dict[str, Any], verdict: dict[str, Any],
         "eval_role": eval_role,
         "summary": summary,
         "added_date": today_iso,
+        "review_status": "auto_pending",
     }
 
 
-def refresh_metadata_counts(data: dict[str, Any]) -> None:
+def refresh_metadata_counts(data: dict[str, Any], today_iso: str | None = None) -> None:
     papers = data["papers"]
     m = data["metadata"]
+    if today_iso:
+        m["corpus_cutoff"] = today_iso
     m["total_papers"] = len(papers)
     m["method_systems"] = sum(1 for p in papers if p["scope_group"] == "method_system")
     m["evaluation_studies"] = sum(1 for p in papers if p["scope_group"] == "evaluation_study")
@@ -435,11 +562,11 @@ def refresh_metadata_counts(data: dict[str, Any]) -> None:
     m["flagship_count"] = sum(1 for p in papers if p.get("flagship"))
 
 
-def run_dry_run_self_test(papers_path: Path, provider: str, model: str) -> int:
+def run_dry_run_self_test(papers_path: Path, provider: str, model: str, reasoning_effort: str) -> int:
     data, existing_arxiv, existing_dois, existing_titles = load_existing_index(papers_path)
     print("=== LLM Paper Radar: --dry-run Self-Test ===")
     print(f"Loaded corpus index: {len(data['papers'])} papers ({len(existing_arxiv)} arXiv IDs, {len(existing_dois)} DOIs)")
-    print(f"Configured provider: {provider} | model: {model}")
+    print(f"Configured provider: {provider} | model: {model} | reasoning_effort: {reasoning_effort}")
     print(f"System prompt length: {len(SYSTEM_PROMPT)} chars (encodes 2 inclusion criteria + 3-axis enum schema)")
 
     # Synthetic local test exercising deduplication + deterministic schema assembly
@@ -484,9 +611,27 @@ def run_dry_run_self_test(papers_path: Path, provider: str, model: str) -> int:
     }
     built = build_verified_entry(deduped[0], mock_verdict, dt.date.today().isoformat())
     assert built is not None and built["id"] == "arxiv:2612.99999", "Schema entry builder self-test failed"
+    assert built.get("review_status") == "auto_pending", "Expected auto_pending review_status on staged entry"
+
+    # Verify reasoning variant fallback chain for all 3 providers
+    for prov, mdl in (("openai", "o3"), ("gemini", "gemini-2.5-flash"), ("gemini", "gemini-3-pro"), ("anthropic", "claude-sonnet-4-5")):
+        vs = _build_reasoning_variants(prov, mdl, "max")
+        assert len(vs) >= 2 and vs[-1]["mode"] == "standard", f"Bad reasoning fallback chain for {prov}/{mdl}"
+
+    # Verify in-memory README rendering of auto_pending gray entries
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import build_readme  # noqa: E402
+
+    sim_data = {"metadata": dict(data["metadata"]), "papers": list(data["papers"]) + [built]}
+    refresh_metadata_counts(sim_data, dt.date.today().isoformat())
+    surveys = json.loads((REPO_ROOT / "data" / "surveys.json").read_text(encoding="utf-8"))
+    rendered = build_readme.generate_all(sim_data, surveys)
+    readme_txt = rendered[REPO_ROOT / "README.md"]
+    assert "[Auto-Pending]" in readme_txt and "#8b949e" in readme_txt, "Missing muted gray rendering for auto_pending entry"
 
     print("Deduplication test: PASS (existing WebDreamer arXiv:2411.06559v2 cleanly filtered)")
-    print("Deterministic metadata & schema binding test: PASS")
+    print("Deterministic metadata, schema & auto_pending gray-render test: PASS")
+    print("Reasoning-effort fallback chain test (openai/gemini/anthropic): PASS")
     print("Dry-run complete: zero external API calls made, data/papers.json untouched.")
     return 0
 
@@ -496,8 +641,14 @@ def main() -> int:
     parser.add_argument("--papers", type=Path, default=PAPERS_PATH)
     parser.add_argument("--provider", default=os.environ.get("LLM_PROVIDER", "openai"), choices=["openai", "gemini", "anthropic"])
     parser.add_argument("--model", default=os.environ.get("LLM_MODEL", "gpt-4o-mini"))
+    parser.add_argument(
+        "--reasoning-effort",
+        default=os.environ.get("LLM_REASONING_EFFORT", "max"),
+        choices=["max", "high", "medium", "low", "none"],
+        help="Thinking/reasoning strength for supported models (auto-falls back cleanly on non-reasoning models).",
+    )
     parser.add_argument("--days", type=int, default=14, help="Lookback window in days for arXiv query.")
-    parser.add_argument("--max-results", type=int, default=40, help="Maximum arXiv records to fetch per run.")
+    parser.add_argument("--max-results", type=int, default=120, help="Maximum arXiv records to fetch per run.")
     parser.add_argument("--min-confidence", type=float, default=0.75, help="Minimum LLM confidence to auto-stage in Draft PR.")
     parser.add_argument("--report-out", type=Path, default=None, help="Optional Markdown audit report path for Draft PR body.")
     parser.add_argument("--fetch-only", action="store_true", help="Fetch and deduplicate live candidates without calling an LLM.")
@@ -505,7 +656,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.dry_run:
-        return run_dry_run_self_test(args.papers, args.provider, args.model)
+        return run_dry_run_self_test(args.papers, args.provider, args.model, args.reasoning_effort)
 
     data, existing_arxiv, _, existing_titles = load_existing_index(args.papers)
     raw_candidates = fetch_arxiv_candidates(DEFAULT_ARXIV_QUERY, args.max_results, args.days)
@@ -530,7 +681,7 @@ def main() -> int:
             f"Abstract: {c['abstract']}\n"
         )
         try:
-            verdict = call_llm_json(args.provider, args.model, user_prompt)
+            verdict = call_llm_json(args.provider, args.model, user_prompt, args.reasoning_effort)
         except Exception as exc:
             rejected_log.append((c, f"LLM call/parse error: {exc}"))
             continue
@@ -552,7 +703,7 @@ def main() -> int:
     if accepted_records:
         for entry, _ in accepted_records:
             data["papers"].append(entry)
-        refresh_metadata_counts(data)
+        refresh_metadata_counts(data, today_iso)
         args.papers.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
         subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "build_readme.py")], check=True)
@@ -562,7 +713,8 @@ def main() -> int:
         lines = [
             f"## Automated LLM Paper Radar Report ({today_iso})",
             "",
-            f"- **Provider / Model:** `{args.provider}` / `{args.model}`",
+            f"- **Provider / Model / Reasoning:** `{args.provider}` / `{args.model}` / `{args.reasoning_effort}`",
+            "- **Scope:** Paper list only (`data/papers.json` + Markdown views); newly staged entries are tagged `review_status: auto_pending` (muted gray) pending maintainer full-text check.",
             f"- **Candidates Screened:** {len(candidates)} novel ({skipped} existing corpus duplicates skipped)",
             f"- **Accepted into Draft PR:** {len(accepted_records)}",
             f"- **Rejected / Below Confidence Threshold:** {len(rejected_log)}",

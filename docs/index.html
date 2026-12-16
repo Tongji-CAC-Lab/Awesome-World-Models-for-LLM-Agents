@@ -485,6 +485,23 @@
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.03em;
       color: var(--primary);
     }
+    .meta-pending {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.03em;
+      color: var(--ink-3); border: 1px dashed var(--rule-strong);
+      padding: 0 5px; border-radius: 3px;
+    }
+    /* Auto-triaged papers awaiting full-text verification render in muted gray */
+    .bib-row.is-pending { opacity: 0.68; }
+    .bib-row.is-pending:hover, .bib-row.is-pending.open { opacity: 0.90; }
+    .bib-row.is-pending .bib-title,
+    .bib-row.is-pending .bib-title .acronym,
+    .bib-row.is-pending .bib-date,
+    .bib-row.is-pending .venue-pr,
+    .bib-row.is-pending .bib-tldr { color: var(--ink-3); }
+    table.booktabs tr.is-pending td,
+    table.booktabs tr.is-pending .td-title,
+    table.booktabs tr.is-pending .acronym,
+    table.booktabs tr.is-pending a { color: var(--ink-3); opacity: 0.78; }
 
     .bib-actions {
       display: inline-flex; align-items: center; gap: 2px;
@@ -934,6 +951,13 @@
               </span>
               <span class="facet-cnt" id="cnt-cited">0</span>
             </button>
+            <button class="check-row" id="chk-pending" type="button" title="Automated Paper Radar additions awaiting full-text verification">
+              <span class="check-left">
+                <span class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3"/></svg></span>
+                <span>Auto-triaged (pending)</span>
+              </span>
+              <span class="facet-cnt" id="cnt-pending">0</span>
+            </button>
           </div>
 
           <div class="facet-group">
@@ -1216,6 +1240,7 @@
       nt: false,
       evalOnly: false,
       cited: false,
+      pendingOnly: false,
       expandAll: false,
       sort: "newest",
       view: "timeline",
@@ -1306,12 +1331,13 @@
       if (omit !== "nt" && state.nt && !NON_TEXT.has(p.axis1_substrate)) return false;
       if (omit !== "eval" && state.evalOnly && p.scope_group !== "evaluation_study") return false;
       if (omit !== "cited" && state.cited && !p.cited_in_survey) return false;
+      if (omit !== "pending" && state.pendingOnly && p.review_status !== "auto_pending") return false;
       if (state._terms.length && !state._terms.every(t => p._hay.includes(t))) return false;
       return true;
     }
 
     function activeFilterCount() {
-      return [state.q.trim(), state.year, state.sub, state.coup, state.cons, state.dom, state.pr, state.nt, state.evalOnly, state.cited].filter(Boolean).length;
+      return [state.q.trim(), state.year, state.sub, state.coup, state.cons, state.dom, state.pr, state.nt, state.evalOnly, state.cited, state.pendingOnly].filter(Boolean).length;
     }
 
     function syncUrl() {
@@ -1327,6 +1353,7 @@
       if (state.nt) sp.set("nt", "1");
       if (state.evalOnly) sp.set("eval", "1");
       if (state.cited) sp.set("cited", "1");
+      if (state.pendingOnly) sp.set("pending", "1");
       if (state.sort !== "newest") sp.set("sort", state.sort);
       if (state.view !== "timeline") sp.set("view", state.view);
       const qs = sp.toString();
@@ -1346,6 +1373,7 @@
       state.nt = sp.get("nt") === "1" || sp.get("nontext") === "1";
       state.evalOnly = sp.get("eval") === "1";
       state.cited = sp.get("cited") === "1";
+      state.pendingOnly = sp.get("pending") === "1";
       state.sort = sp.get("sort") || "newest";
       state.view = sp.get("view") || "timeline";
     }
@@ -1364,15 +1392,18 @@
       const cntNt = state.papers.filter(p => matches(p, "nt") && NON_TEXT.has(p.axis1_substrate)).length;
       const cntEv = state.papers.filter(p => matches(p, "eval") && p.scope_group === "evaluation_study").length;
       const cntCi = state.papers.filter(p => matches(p, "cited") && p.cited_in_survey).length;
+      const cntPe = state.papers.filter(p => matches(p, "pending") && p.review_status === "auto_pending").length;
       document.getElementById("cnt-pr").textContent = cntPr;
       document.getElementById("cnt-nt").textContent = cntNt;
       document.getElementById("cnt-eval").textContent = cntEv;
       document.getElementById("cnt-cited").textContent = cntCi;
+      document.getElementById("cnt-pending").textContent = cntPe;
 
       document.getElementById("chk-pr").classList.toggle("on", state.pr);
       document.getElementById("chk-nt").classList.toggle("on", state.nt);
       document.getElementById("chk-eval").classList.toggle("on", state.evalOnly);
       document.getElementById("chk-cited").classList.toggle("on", state.cited);
+      document.getElementById("chk-pending").classList.toggle("on", state.pendingOnly);
 
       document.querySelectorAll(".year-btn").forEach(b => b.classList.toggle("on", b.dataset.year === state.year));
       document.querySelector('[data-clear="year"]').classList.toggle("show", Boolean(state.year));
@@ -1426,6 +1457,7 @@
       if (state.nt) pills.push(["Modality", "Non-text", "nt"]);
       if (state.evalOnly) pills.push(["Scope", "Evaluation", "evalOnly"]);
       if (state.cited) pills.push(["Survey", "Cited", "cited"]);
+      if (state.pendingOnly) pills.push(["Review", "Auto-Pending", "pendingOnly"]);
       if (state.sub) pills.push(["Axis I", SUB_SHORT[state.sub] || state.sub, "sub"]);
       if (state.coup) pills.push(["Axis II", COUP_SHORT[state.coup] || state.coup, "coup"]);
       if (state.cons) pills.push(["Axis III", state.cons.split(" & ")[0], "cons"]);
@@ -1453,17 +1485,19 @@
 
     function rowMarkup(p, idx) {
       const isPr = p.pub_track === "peer_reviewed";
+      const isPend = p.review_status === "auto_pending";
       const venueTxt = fmtVenue(p.venue);
       const linkLbl = p.arxiv_id ? "arXiv" : (p.doi ? "DOI" : "Paper");
       const authors = (p.authors || []).slice(0, 8).join(", ") + ((p.authors || []).length > 8 ? ` et al. (${p.authors.length})` : "");
       const openCls = state.expandAll ? " open" : "";
       return `
-        <article class="bib-row${openCls}" data-id="${esc(p.id)}" data-idx="${idx}">
+        <article class="bib-row${openCls}${isPend ? " is-pending" : ""}" data-id="${esc(p.id)}" data-idx="${idx}">
           <div class="bib-summary" role="button" tabindex="0" aria-expanded="${state.expandAll}">
             <div class="bib-date">${esc(fmtDate(p))}</div>
             <div class="bib-main">
               <div class="bib-title">${titleMarkup(p)}</div>
               <div class="bib-meta">
+                ${isPend ? '<span class="meta-seg"><span class="meta-pending">Auto / Pending Review</span></span>' : ""}
                 <span class="meta-seg${isPr ? " venue-pr" : ""}">${isPr ? '<span class="pr-dot" aria-hidden="true"></span>' : ""}${esc(venueTxt)}</span>
                 <span class="meta-seg">${esc(SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)}</span>
                 <span class="meta-seg">${esc(COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)}</span>
@@ -1484,6 +1518,7 @@
                 <dt>Authors</dt><dd>${esc(authors)}</dd>
                 <dt>Consumption</dt><dd>${esc((p.axis3_consumption || []).join(" / "))}</dd>
                 ${p.eval_role && p.eval_role !== "none" ? `<dt>Eval Role</dt><dd>${esc(ROLE_LABELS[p.eval_role] || p.eval_role)}</dd>` : ""}
+                ${isPend ? '<dt>Review</dt><dd>Auto-triaged by Paper Radar (abstract screening) — pending maintainer full-text verification.</dd>' : ""}
                 <dt>Identifier</dt><dd style="font-family:var(--font-mono);font-size:11.5px;">${esc(p.id)}</dd>
               </dl>
               <div class="bibtex-box">
@@ -1529,9 +1564,10 @@
               <tbody>
                 ${shown.map(p => {
                   const isPr = p.pub_track === "peer_reviewed";
-                  return `<tr>
+                  const isPend = p.review_status === "auto_pending";
+                  return `<tr class="${isPend ? "is-pending" : ""}">
                     <td class="td-mono">${esc(fmtDate(p))}</td>
-                    <td class="td-title">${titleMarkup(p)}${state.expandAll ? `<div style="font-size:12px;color:var(--ink-3);margin-top:3px;">${esc(p.summary)}</div>` : ""}</td>
+                    <td class="td-title">${isPend ? '<span class="meta-pending" style="margin-right:6px;">Auto</span>' : ""}${titleMarkup(p)}${state.expandAll ? `<div style="font-size:12px;color:var(--ink-3);margin-top:3px;">${esc(p.summary)}</div>` : ""}</td>
                     <td style="white-space:nowrap;" class="${isPr ? "venue-pr" : ""}">${isPr ? '<span class="pr-dot" style="margin-right:5px;"></span>' : ""}${esc(fmtVenue(p.venue))}</td>
                     <td style="white-space:nowrap;">${esc(SUB_SHORT[p.axis1_substrate] || p.axis1_substrate)}</td>
                     <td style="white-space:nowrap;">${esc(COUP_SHORT[p.axis2_coupling] || p.axis2_coupling)}</td>
@@ -1788,7 +1824,7 @@
     function resetAll() {
       Object.assign(state, {
         q: "", year: "", sub: "", coup: "", cons: "", dom: "",
-        pr: false, nt: false, evalOnly: false, cited: false, sort: "newest",
+        pr: false, nt: false, evalOnly: false, cited: false, pendingOnly: false, sort: "newest",
       });
       document.getElementById("q").value = "";
       document.getElementById("sort-by").value = "newest";
@@ -1891,6 +1927,7 @@
       toggleBool("chk-nt", "nt");
       toggleBool("chk-eval", "evalOnly");
       toggleBool("chk-cited", "cited");
+      toggleBool("chk-pending", "pendingOnly");
 
       document.getElementById("filter-rail").addEventListener("click", e => {
         const clr = e.target.closest(".facet-clear");
