@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -500,14 +501,34 @@ def deduplicate_candidates(
     return unique, skipped
 
 
-def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: int = 180) -> dict[str, Any]:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers=headers,
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def _post_json(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout: int = 180,
+    max_retries: int = 4,
+) -> dict[str, Any]:
+    backoffs = (15, 30, 60, 90)
+    data_bytes = json.dumps(payload).encode("utf-8")
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, data=data_bytes, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            if err.code in {429, 500, 502, 503, 504} and attempt < max_retries:
+                ra = (err.headers or {}).get("Retry-After") if hasattr(err, "headers") else None
+                wait_s = backoffs[min(attempt, len(backoffs) - 1)]
+                if ra and str(ra).strip().isdigit():
+                    wait_s = max(5, min(int(str(ra).strip()), 120))
+                print(
+                    f"    [RETRY {attempt + 1}/{max_retries}] HTTP {err.code} rate/server limit — sleeping {wait_s}s...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+                continue
+            raise
+    raise RuntimeError("Unreachable retry loop termination")
 
 
 def _build_reasoning_variants(provider: str, model: str, effort: str) -> list[dict[str, Any]]:
@@ -937,6 +958,12 @@ def main() -> int:
     parser.add_argument("--days", type=int, default=3, help="Lookback window in days for arXiv/OpenAlex/Crossref queries.")
     parser.add_argument("--max-results", type=int, default=60, help="Maximum arXiv records to fetch per run.")
     parser.add_argument("--min-confidence", type=float, default=0.75, help="Minimum LLM confidence to auto-stage in Draft PR.")
+    parser.add_argument(
+        "--request-interval",
+        type=float,
+        default=float(os.environ.get("LLM_REQUEST_INTERVAL", "5.0")),
+        help="Seconds to pause between consecutive LLM API calls to stay under RPM/TPM limits.",
+    )
     parser.add_argument("--report-out", type=Path, default=None, help="Optional Markdown audit report path for Draft PR body.")
     parser.add_argument("--fetch-only", action="store_true", help="Fetch and deduplicate live candidates without calling an LLM.")
     parser.add_argument("--dry-run", action="store_true", help="Run offline self-test of prompt, deduplication, and schema binding.")
@@ -965,8 +992,10 @@ def main() -> int:
     active_modes: set[str] = set()
     today_iso = dt.date.today().isoformat()
 
-    print(f"Screening {len(candidates)} novel candidates with provider={args.provider}, model={args.model}, reasoning={args.reasoning_effort}...")
-    for c in candidates:
+    print(f"Screening {len(candidates)} novel candidates with provider={args.provider}, model={args.model}, reasoning={args.reasoning_effort}, interval={args.request_interval}s...")
+    for idx_c, c in enumerate(candidates):
+        if idx_c > 0 and args.request_interval > 0:
+            time.sleep(args.request_interval)
         cid = f"arXiv:{c['arxiv_id']}" if c.get("arxiv_id") else f"DOI:{c.get('doi', '')}"
         cid_line = f"arXiv ID: {c['arxiv_id']}" if c.get("arxiv_id") else f"DOI: {c.get('doi', '')} | Venue: {c.get('venue', '')}"
         user_prompt = (
