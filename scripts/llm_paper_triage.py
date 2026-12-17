@@ -977,7 +977,7 @@ def run_dry_run_self_test(papers_path: Path, provider: str, model: str, reasonin
     surveys = json.loads((REPO_ROOT / "data" / "surveys.json").read_text(encoding="utf-8"))
     rendered = build_readme.generate_all(sim_data, surveys)
     readme_txt = rendered[REPO_ROOT / "README.md"]
-    assert "[Auto-Pending]" in readme_txt and "#8b949e" in readme_txt and "DryRunDOI" in readme_txt, "Missing muted gray rendering for auto_pending entry"
+    assert "[Auto-Pending]" in readme_txt and "#656d76" in readme_txt and "DryRunDOI" in readme_txt, "Missing muted gray rendering for auto_pending entry"
 
     print("Deduplication test: PASS (existing WebDreamer arXiv:2411.06559v2 cleanly filtered)")
     print("Deterministic metadata, schema & auto_pending gray-render test: PASS")

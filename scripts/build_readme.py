@@ -403,7 +403,7 @@ def fmt_muted_md(text: str, words_per_chunk: int = 4) -> str:
         " ".join(words[i : i + words_per_chunk])
         for i in range(0, len(words), words_per_chunk)
     ]
-    return " ".join(rf"$\color{{#8b949e}}{{\textsf{{{tex_escape(c)}}}}}$" for c in chunks)
+    return " ".join(rf"$\color{{#656d76}}{{\textsf{{{tex_escape(c)}}}}}$" for c in chunks)
 
 
 def fmt_title_plain(p: dict[str, Any]) -> str:
@@ -416,7 +416,7 @@ def fmt_title_plain(p: dict[str, Any]) -> str:
 
 def fmt_title_bold(p: dict[str, Any]) -> str:
     if is_pending(p):
-        return r"$\color{#8b949e}{\textsf{[Auto-Pending]}}$ " + fmt_muted_md(fmt_title_plain(p))
+        return r"$\color{#656d76}{\textsf{[Auto-Pending]}}$ " + fmt_muted_md(fmt_title_plain(p))
     title = md_escape(p["title"])
     short = md_escape(p.get("short_name") or "")
     if short and not title.lower().startswith(short.lower()):
@@ -463,14 +463,9 @@ def render_chrono_lines(papers: list[dict[str, Any]], start_idx: int = 1) -> lis
         d_str = fmt_date(p)
         v_str = fmt_venue_short(p["venue"])
         prefix = f"[{d_str}, {v_str}]" if v_str != "arXiv" else f"[arXiv {d_str}]"
-        if is_pending(p):
-            lines.append(
-                f"{idx}. <sub>`{prefix}`</sub> {fmt_title_bold(p)} <sub>[[paper]]({p['url']})</sub>"
-            )
-        else:
-            lines.append(
-                f"{idx}. `{prefix}` {fmt_title_bold(p)} [[paper]]({p['url']})"
-            )
+        lines.append(
+            f"{idx}. `{prefix}` {fmt_title_bold(p)} [[paper]]({p['url']})"
+        )
     return lines
 
 
@@ -484,7 +479,7 @@ def render_category_table(papers: list[dict[str, Any]]) -> list[str]:
             tag = fmt_muted_md(f"{fmt_coupling_short(p['axis2_coupling'])} / {fmt_domain_short(p['domain'])}")
             lines.append(
                 f"| {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
-                f"{fmt_muted_md(fmt_date(p))} | {tag} | <sub>{fmt_link_short(p)}</sub> |"
+                f"{fmt_muted_md(fmt_date(p))} | {tag} | {fmt_link_short(p)} |"
             )
         else:
             tag = f"<kbd>{fmt_coupling_short(p['axis2_coupling'])}</kbd> {fmt_domain_short(p['domain'])}"
@@ -507,7 +502,7 @@ def render_detailed_table(
                 lines.append(
                     f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
                     f"{fmt_muted_md(fmt_substrate_short(p['axis1_substrate']))} | {fmt_muted_md(fmt_coupling_short(p['axis2_coupling']))} | "
-                    f"{fmt_muted_md(p['summary'])} | <sub>{fmt_link_short(p)}</sub> |"
+                    f"{fmt_muted_md(p['summary'])} | {fmt_link_short(p)} |"
                 )
             else:
                 lines.append(
@@ -525,7 +520,7 @@ def render_detailed_table(
                 lines.append(
                     f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
                     f"{fmt_muted_md(fmt_substrate_short(p['axis1_substrate']))} | {fmt_muted_md(fmt_domain_short(p['domain']))} | "
-                    f"{fmt_muted_md(p['summary'])} | <sub>{fmt_link_short(p)}</sub> |"
+                    f"{fmt_muted_md(p['summary'])} | {fmt_link_short(p)} |"
                 )
             else:
                 lines.append(
@@ -543,7 +538,7 @@ def render_detailed_table(
                 lines.append(
                     f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
                     f"{fmt_muted_md(fmt_substrate_short(p['axis1_substrate']))} | {fmt_muted_md(fmt_coupling_short(p['axis2_coupling']))} | "
-                    f"{fmt_muted_md(fmt_domain_short(p['domain']))} | <sub>{fmt_link_short(p)}</sub> |"
+                    f"{fmt_muted_md(fmt_domain_short(p['domain']))} | {fmt_link_short(p)} |"
                 )
             else:
                 lines.append(
@@ -955,7 +950,7 @@ def generate_readme(
         if is_pending(p):
             out.append(
                 f"| {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
-                f"{fmt_muted_md(fmt_date(p))} | {fmt_muted_md(role_txt)} | <sub>{fmt_link_short(p)}</sub> |"
+                f"{fmt_muted_md(fmt_date(p))} | {fmt_muted_md(role_txt)} | {fmt_link_short(p)} |"
             )
         else:
             out.append(
@@ -1166,7 +1161,7 @@ def generate_by_consumption(data: dict[str, Any]) -> str:
         if is_pending(p):
             out.append(
                 f"| {fmt_muted_md(fmt_date(p))} | {fmt_title_bold(p)} | {fmt_muted_md(fmt_venue_short(p['venue']))} | "
-                f"{fmt_muted_md(role_txt)} | {fmt_muted_md(p['summary'])} | <sub>{fmt_link_short(p)}</sub> |"
+                f"{fmt_muted_md(role_txt)} | {fmt_muted_md(p['summary'])} | {fmt_link_short(p)} |"
             )
         else:
             out.append(
