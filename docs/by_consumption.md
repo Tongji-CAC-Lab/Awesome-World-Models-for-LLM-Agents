@@ -2,15 +2,15 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of all **388 method systems** plus the **72 dedicated evaluation & probing studies** (cutoff `2026-12-16`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of all **393 method systems** plus the **73 dedicated evaluation & probing studies** (cutoff `2026-12-17`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
 - [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 active papers)
-- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 active papers)
-- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (163 active papers)
-- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 dedicated studies)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (258 active papers)
+- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (66 active papers)
+- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (165 active papers)
+- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (73 dedicated studies)
 
 <a id="epistemic-grounding-and-retrieval"></a>
 
@@ -99,12 +99,15 @@ Multi-label view of all **388 method systems** plus the **72 dedicated evaluatio
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (255 papers)
+## Deliberative Foresight & Search (258 papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#8b949e}{\textsf{Robot Learning through Unified}}$ $\color{#8b949e}{\textsf{World Modeling}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Pixel / Video}}$ | $\color{#8b949e}{\textsf{Internalized}}$ | $\color{#8b949e}{\textsf{Embodied / VLN}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.24933)</sub> |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#8b949e}{\textsf{Is Not Knowing Which}}$ $\color{#8b949e}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#8b949e}{\textsf{Model for Test-Time Steering}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Latent}}$ | $\color{#8b949e}{\textsf{External}}$ | $\color{#8b949e}{\textsf{Embodied / VLN}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.23627)</sub> |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{JiT-World: Just-in-Time Worlds: An}}$ $\color{#8b949e}{\textsf{Agentic World Model That}}$ $\color{#8b949e}{\textsf{Grows Where You Go}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Pixel / Video}}$ | $\color{#8b949e}{\textsf{Co-Evolution}}$ | $\color{#8b949e}{\textsf{Games / Plan.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.22951)</sub> |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
 | 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.23083) |
 | 2026.12 | **WORLDEDIT**: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them | arXiv | State Delta | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.21440) |
@@ -363,12 +366,13 @@ Multi-label view of all **388 method systems** plus the **72 dedicated evaluatio
 
 <a id="safety-guardrails-and-recovery"></a>
 
-## Safety Guardrails & Recovery (65 papers)
+## Safety Guardrails & Recovery (66 papers)
 
 > Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{A Declared World as}}$ $\color{#8b949e}{\textsf{a Guard for Self-Driving:}}$ $\color{#8b949e}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#8b949e}{\textsf{Whose Signal Cannot Be}}$ $\color{#8b949e}{\textsf{Read}}$ | $\color{#8b949e}{\textsf{Preprint 2026}}$ | $\color{#8b949e}{\textsf{Code / PDDL}}$ | $\color{#8b949e}{\textsf{External}}$ | $\color{#8b949e}{\textsf{Driving}}$ | <sub>[DOI](https://doi.org/10.20944/preprints202612.1600.v1)</sub> |
 | 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.23083) |
 | 2026.12 | **CoMind**: A world-modelling account of long-term theory of mind in humans and machines | arXiv | Belief (H=0) | External | Social / User | [arXiv](https://arxiv.org/abs/2612.22006) |
 | 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.20708) |
@@ -437,12 +441,14 @@ Multi-label view of all **388 method systems** plus the **72 dedicated evaluatio
 
 <a id="training-surrogate-rl-and-co-evolution"></a>
 
-## Training, Surrogate RL & Co-Evolution (163 papers)
+## Training, Surrogate RL & Co-Evolution (165 papers)
 
 > Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#8b949e}{\textsf{Robot Learning through Unified}}$ $\color{#8b949e}{\textsf{World Modeling}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Pixel / Video}}$ | $\color{#8b949e}{\textsf{Internalized}}$ | $\color{#8b949e}{\textsf{Embodied / VLN}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.24933)</sub> |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#8b949e}{\textsf{is Action Policy Learner}}$ $\color{#8b949e}{\textsf{in Latent Space}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Latent}}$ | $\color{#8b949e}{\textsf{Internalized}}$ | $\color{#8b949e}{\textsf{Embodied / VLN}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.23913)</sub> |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
 | 2026.12 | **WORLDEDIT**: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them | arXiv | State Delta | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.21440) |
 | 2026.12 | **Robotic Reward-R1**: RL-Based Reward Model Training for World-Model-Driven VLA Policy | arXiv | Pixel / Video | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19314) |
@@ -609,12 +615,13 @@ Multi-label view of all **388 method systems** plus the **72 dedicated evaluatio
 
 <a id="evaluation-benchmarks-and-probes"></a>
 
-## Evaluation, Benchmarks & Probes (72 dedicated studies)
+## Evaluation, Benchmarks & Probes (73 dedicated studies)
 
 > Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.
 
 | Date | Paper | Venue | Eval Role | Key Finding | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{Orderbench: A Unified Benchmark}}$ $\color{#8b949e}{\textsf{for Temporal and Causal}}$ $\color{#8b949e}{\textsf{Reasoning Across Multimodal, World-Model,}}$ $\color{#8b949e}{\textsf{and Embodied AI Systems}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Intrinsic Probe}}$ | $\color{#8b949e}{\textsf{Orderbench is a unified}}$ $\color{#8b949e}{\textsf{4,000-sequence benchmark probing temporal}}$ $\color{#8b949e}{\textsf{ordering and event progression}}$ $\color{#8b949e}{\textsf{in MLLMs, VLAs, and}}$ $\color{#8b949e}{\textsf{world models across daily-life}}$ $\color{#8b949e}{\textsf{and robot domains.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.24283)</sub> |
 | 2026.12 | **4DCodeArena**: Benchmarking Coding Agents for Executable 4D World Modeling | arXiv | Intrinsic Probe | Benchmarks 8 frontier coding agents on 158 executable Blender 4D world-modeling tasks with 4,233 hybrid checks, revealing universal physical-causality bottlenecks and negative token scaling. | [arXiv](https://arxiv.org/abs/2612.22564) |
 | 2026.12 | **DASHWORLD**: Benchmarking Visual World Modeling on Dashboards | arXiv | Intrinsic Probe | Benchmarks visual world modeling on 188 multilingual Tableau dashboards across 33 VLMs and 29 image editors, exposing a sharp gap between 98.6% recognition and 53.2% free-form prediction. | [arXiv](https://arxiv.org/abs/2612.17885) |
 | 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | WM-as-Testbed | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |

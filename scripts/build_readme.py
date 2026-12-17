@@ -306,6 +306,18 @@ def extract_date_key(p: dict[str, Any]) -> tuple[int, int, int]:
     dm = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", doi)
     if dm and int(dm.group(1)) == year and 1 <= int(dm.group(2)) <= 12:
         return (year, int(dm.group(2)), int(dm.group(3)))
+    pm = re.search(r"preprints(\d{4})(\d{2})\.(\d+)", doi, re.I)
+    if pm and int(pm.group(1)) == year and 1 <= int(pm.group(2)) <= 12:
+        return (year, int(pm.group(2)), int(pm.group(3)))
+    pub = (p.get("published_date") or "").strip()
+    pub_m = re.match(r"^(\d{4})-(\d{2})(?:-(\d{2}))?$", pub)
+    if pub_m and int(pub_m.group(1)) == year and 1 <= int(pub_m.group(2)) <= 12:
+        return (year, int(pub_m.group(2)), int(pub_m.group(3) or 0))
+    if is_pending(p):
+        ad = (p.get("added_date") or "").strip()
+        ad_m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", ad)
+        if ad_m and int(ad_m.group(1)) == year and 1 <= int(ad_m.group(2)) <= 12:
+            return (year, int(ad_m.group(2)), int(ad_m.group(3)))
     return (year, 0, 0)
 
 
@@ -427,9 +439,11 @@ def fmt_link_short(p: dict[str, Any]) -> str:
 
 
 def sort_chrono(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Pin auto-pending entries at the top for immediate visibility, then newest YYYY.MM first."""
     return sorted(
         papers,
         key=lambda p: (
+            0 if is_pending(p) else 1,
             -extract_date_key(p)[0],
             -extract_date_key(p)[1],
             -extract_date_key(p)[2],
@@ -439,7 +453,7 @@ def sort_chrono(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def sort_category(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Strictly objective reverse-chronological sort (newest YYYY.MM first)."""
+    """Pin auto-pending entries at the top, then reverse-chronological (newest YYYY.MM first)."""
     return sort_chrono(papers)
 
 
@@ -451,7 +465,7 @@ def render_chrono_lines(papers: list[dict[str, Any]], start_idx: int = 1) -> lis
         prefix = f"[{d_str}, {v_str}]" if v_str != "arXiv" else f"[arXiv {d_str}]"
         if is_pending(p):
             lines.append(
-                f"{idx}. > `{prefix}` {fmt_title_bold(p)} <sub>[[paper]]({p['url']})</sub>"
+                f"{idx}. <sub>`{prefix}`</sub> {fmt_title_bold(p)} <sub>[[paper]]({p['url']})</sub>"
             )
         else:
             lines.append(
@@ -618,14 +632,16 @@ def generate_readme(
     trained_pct = (100.0 * n_trained / audit_denom) if audit_denom else 0.0
     n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 151
 
-    by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    pending_papers: list[dict[str, Any]] = sort_chrono([p for p in papers if is_pending(p)])
+    verified_by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
     by_substrate: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_coupling: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_consumption: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_domain: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
     for p in papers:
-        by_year[int(p["year"])].append(p)
+        if not is_pending(p):
+            verified_by_year[int(p["year"])].append(p)
         by_substrate[p["axis1_substrate"]].append(p)
         by_coupling[p["axis2_coupling"]].append(p)
         by_domain[p["domain"]].append(p)
@@ -636,7 +652,7 @@ def generate_readme(
     n_3d = len(by_substrate["3D / Active-View / Physics"])
     n_lat = len(by_substrate["Latent & Visual Features"])
     n_symb = total - n_nontext_sub - len(by_substrate["Prompt-Only Implicit Probes"])
-    years_desc = sorted(by_year.keys(), reverse=True)
+    years_desc = sorted(verified_by_year.keys(), reverse=True)
 
     out: list[str] = [
         "<!-- AUTO-GENERATED FILE: Do not edit README.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
@@ -691,10 +707,10 @@ def generate_readme(
         "",
         "## News",
         "",
-        f"- **`[2026-12-16]`** Living full-text corpus update (**`N = {total}` full-text verified papers**: `{n_method}` method systems + `{n_eval}` evaluation studies; `{n_peer}` peer-reviewed + `{n_pre}` preprints): screened 39 new arXiv/OpenAlex/Crossref/WisPaper candidates from full PDFs, admitting **19 verified papers** (`17` methods + `2` evaluation benchmarks, including *CoWISE*, *HarnessWorld*, *Closure*, *CoMind*, *PLAR*, *WorldEdit*, *EquationsNotNetworks*, *Bri4Dge*, *Steer-S1*, *VTA*, *Advantage-Change Querying*, and NeurIPS 2026 *Social-JEPA / LID-Bench*) and updating the transfer audit to **`151` deduplicated configurations** (`data/transfer_audit_151.json`, `618` placements). Survey manuscript snapshot remains frozen at `N = 441` (`2026-12-09`).",
+        "- **`[2026-12-16]`** Living full-text corpus update (**`N = 460` full-text verified papers**: `388` method systems + `72` evaluation studies; `183` peer-reviewed + `277` preprints): screened 39 new arXiv/OpenAlex/Crossref/WisPaper candidates from full PDFs, admitting **19 verified papers** (`17` methods + `2` evaluation benchmarks, including *CoWISE*, *HarnessWorld*, *Closure*, *CoMind*, *PLAR*, *WorldEdit*, *EquationsNotNetworks*, *Bri4Dge*, *Steer-S1*, *VTA*, *Advantage-Change Querying*, and NeurIPS 2026 *Social-JEPA / LID-Bench*) and updating the transfer audit to **`151` deduplicated configurations** (`data/transfer_audit_151.json`, `618` placements). Survey manuscript snapshot remains frozen at `N = 441` (`2026-12-09`).",
         "- **`[2026-12-09]`** Full-text corpus update synced with the revised manuscript (**`N = 441` full-text verified papers**: `371` method systems + `70` evaluation studies; `181` peer-reviewed + `260` preprints; 8 new full-text additions after excluding abstract-triage candidates *HAWM* and *GridWorld-VLM* under C1), updated **`147`-configuration transfer audit** (`580` placements), refreshed all figures, and upgraded Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.",
-        f"- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.",
-        "- **`[Automation]`** Enabled a daily (09:00 BJT / 01:00 UTC) GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv, HuggingFace Daily, OpenAlex, and Crossref papers (all keyless/free) into human-reviewed Draft PRs (paper list only; auto-added entries appear in muted gray as `[Auto-Pending]` until full-text verified).",
+        "- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.",
+        "- **`[Automation]`** Enabled a daily (`08:47 BJT / 00:47 UTC`) GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv, HuggingFace Daily, OpenAlex, and Crossref papers (all keyless/free) and auto-syncs validated additions to `main` (paper list only; auto-added entries are pinned at the top of each list in muted gray as `[Auto-Pending]` until full-text verified).",
         "- **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).",
         "",
         "## Citation",
@@ -708,8 +724,12 @@ def generate_readme(
         "- [**Latest Papers** *(Chronological, newest first)*](#latest-papers)",
     ]
 
+    if pending_papers:
+        out.append(
+            f"  - [**Auto-Triaged — Pending Review** ({len(pending_papers)})](#auto-pending)"
+        )
     for y in years_desc:
-        out.append(f"  - [**Year {y}** ({len(by_year[y])})](#year-{y})")
+        out.append(f"  - [**Year {y}** ({len(verified_by_year[y])})](#year-{y})")
 
     out.extend(
         [
@@ -743,28 +763,40 @@ def generate_readme(
             "",
             "# Latest Papers",
             "",
-            f"All **{total} papers** sorted chronologically (newest first by `YYYY.MM`). Recent papers are expanded by default; click any collapsible bar to view earlier entries from that year."
-            + (
-                f"\n\n> *Notice:* **`{n_pending}`** entries rendered in muted gray (`[Auto-Pending]`) were added by the automated Paper Radar (abstract triage) and await maintainer full-text verification."
-                if n_pending > 0
-                else ""
-            ),
+            f"All **{total} papers** sorted chronologically (newest first by `YYYY.MM`). Auto-triaged entries awaiting full-text check are pinned at the very top in muted gray (`[Auto-Pending]`); verified papers follow by year with recent entries expanded by default.",
             "",
         ]
     )
 
+    if pending_papers:
+        out.extend(
+            [
+                '<a id="auto-pending"></a>',
+                "",
+                f"## Auto-Triaged — Pending Full-Text Review ({len(pending_papers)} papers)",
+                "",
+                "> Automatically staged by Paper Radar (abstract triage) and rendered in muted gray at the top of every list until maintainers complete full-text PDF verification.",
+                "",
+            ]
+        )
+        out.extend(render_chrono_lines(pending_papers, start_idx=1))
+        out.append("")
+
     for y in years_desc:
-        grp = sort_chrono(by_year[y])
+        grp = sort_chrono(verified_by_year[y])
         out.append(f'<a id="year-{y}"></a>')
         out.append("")
         out.append(f"## Year {y} ({len(grp)} papers)")
         out.append("")
-        if y == 2026:
-            # Show newest 2 months (2026.11 - 2026.12) directly visible
-            visible = [p for p in grp if extract_date_key(p)[1] >= 11]
+        if y == years_desc[0]:
+            # Show newest 2 months directly visible (guaranteed disjoint split)
+            max_m = max((extract_date_key(p)[1] for p in grp), default=0)
+            cutoff_m = max(1, max_m - 1)
+            visible = [p for p in grp if extract_date_key(p)[1] >= cutoff_m]
             if len(visible) < 15:
                 visible = grp[:30]
-            rest = grp[len(visible) :]
+            vis_ids = {p["id"] for p in visible}
+            rest = [p for p in grp if p["id"] not in vis_ids]
         elif len(grp) <= 20:
             visible = grp
             rest = []
@@ -955,8 +987,10 @@ def generate_readme(
             "| Resource | Description |",
             "| :--- | :--- |",
             f"| **[Interactive Web Explorer]({PAGES_URL})** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |",
-            f"| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of all {total} verified papers with 3-axis labels & summaries |",
-            f"| **[`data/transfer_audit_151.json`](data/transfer_audit_151.json)** | {n_configs} deduplicated mechanism configurations (618 placements, 28 families; `N = {total}` corpus) |",
+            f"| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of all {total} tracked papers ({n_verified} full-text verified"
+            + (f" + {n_pending} auto-pending" if n_pending > 0 else "")
+            + ") with 3-axis labels & summaries |",
+            f"| **[`data/transfer_audit_151.json`](data/transfer_audit_151.json)** | {n_configs} deduplicated mechanism configurations (618 placements, 28 families; `N = {audit_denom}` full-text audited corpus) |",
             "| **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |",
             "| **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |",
             "| **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |",
@@ -972,7 +1006,7 @@ def generate_readme(
             "",
             "- **No-Code Submission:** Open a [Paper Submission Issue](.github/ISSUE_TEMPLATE/submit-paper.yml).",
             "- **Pull Request:** Add one entry to [`data/papers.json`](data/papers.json), then run `python -X utf8 scripts/build_readme.py` and `python -X utf8 scripts/validate_data.py`. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.",
-            "- **Daily LLM Paper Radar (09:00 BJT):** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), opening reviewable **Draft PRs** automatically with `[Auto-Pending]` muted gray styling until full-text verification (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).",
+            "- **Daily LLM Paper Radar (08:47 BJT):** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), auto-syncing validated new papers directly to `main` pinned at the top of each list in muted gray (`[Auto-Pending]`) until maintainer full-text verification (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).",
             "",
             "## Star History",
             "",

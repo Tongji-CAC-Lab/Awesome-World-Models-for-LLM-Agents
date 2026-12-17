@@ -1,4 +1,4 @@
-name: Agent Paper Radar (Draft PR)
+name: Agent Paper Radar (Auto-Sync)
 
 on:
   schedule:
@@ -21,11 +21,14 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+
+concurrency:
+  group: agent-paper-radar-main
+  cancel-in-progress: false
 
 jobs:
   paper-radar:
-    name: Screen New Papers & Open Draft PR
+    name: Screen New Papers & Auto-Sync to main
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -68,29 +71,17 @@ jobs:
             cat "${{ runner.temp }}/triage_report.md" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Check for staged corpus updates
-        id: diff_check
+      - name: Validate & Auto-Sync Paper List to main
+        if: github.event.inputs.dry_run != 'true'
         run: |
           if git diff --quiet data/papers.json README.md docs/; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "No new papers accepted — nothing to commit."
+            exit 0
           fi
-
-      - name: Open Draft Pull Request (Never direct-push to main)
-        if: steps.diff_check.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: radar/automated-paper-update
-          delete-branch: true
-          draft: true
-          add-paths: |
-            data/papers.json
-            README.md
-            docs/
-          commit-message: "chore(radar): stage newly triaged LLM-agent world model papers"
-          title: "[Paper Radar] Newly Triaged LLM-Agent World Model Papers"
-          body-path: ${{ runner.temp }}/triage_report.md
-          labels: |
-            paper-radar
-            needs-maintainer-review
+          python -X utf8 scripts/validate_data.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/papers.json README.md docs/
+          git commit -m "chore(radar): auto-sync newly triaged papers [auto_pending]"
+          git pull --rebase origin main
+          git push origin main

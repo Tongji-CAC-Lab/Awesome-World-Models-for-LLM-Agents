@@ -1,4 +1,4 @@
-# Automated Paper Radar Architecture: LLM Triage Agent → Draft Pull Request
+# Automated Paper Radar Architecture: LLM Triage Agent → Validated Auto-Sync to `main`
 
 This document explains why naive keyword scrapers break down on *"world model"* literature and details the production architecture implemented in [`scripts/llm_paper_triage.py`](../scripts/llm_paper_triage.py) and [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml).
 
@@ -49,9 +49,11 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
         - Runs scripts/validate_data.py (0 schema/dup/link/sync errors)
                     |
                     v
-     5. Human-in-the-Loop Draft Pull Request
-        - peter-evans/create-pull-request opens a DRAFT PR with audit table
-        - NEVER direct-pushes unreviewed entries to main
+     5. Validated Auto-Sync to main (Paper List Only)
+        - Runs scripts/validate_data.py strictly before commit (0 errors gate)
+        - Commits ONLY data/papers.json, README.md, and docs/by_*.md to main
+        - Auto-added entries are tagged auto_pending (muted gray, pinned at top)
+        - Full audit table published to GitHub Actions Job Summary
 ```
 
 ---
@@ -79,11 +81,10 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
 
 ---
 
-## 5. Governance: Draft PRs Only & Pending-Review Gray Styling
+## 5. Governance: Validated Auto-Sync & Top-Pinned Pending-Review Gray Styling
 
 In [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml):
 - The workflow runs **daily at 00:47 UTC (08:47 Beijing Time, UTC+8)** — intentionally off the `:00` top-of-hour peak to avoid GitHub Actions cron drops — with `LLM_REASONING_EFFORT=max` (auto-falling back gracefully on non-reasoning endpoints) and exits cleanly with zero commits if no novel high-confidence papers are found.
 - It updates **only the paper list** (`data/papers.json` and auto-generated Markdown views) without modifying full-text audit artifacts (`data/transfer_audit_151.json`, `data/surveys.json`, or figures).
-- Every newly staged paper is tagged `"review_status": "auto_pending"`, rendering in **muted gray** in both `README.md` / `docs/by_*.md` and the Web Paper Explorer (`docs/index.html`) until maintainers complete a full-text check and promote it to `"verified"`.
-- When new papers pass verification and `validate_data.py`, `peter-evans/create-pull-request@v7` creates or updates a **Draft Pull Request** (`draft: true`) containing a Markdown audit table showing each paper's link, assigned 3-axis codes, confidence score, and LLM rationale.
-- Maintainers inspect the diff, adjust any nuanced taxonomy labels or promote venue metadata if needed, and merge only after `ci-validate.yml` passes green.
+- Every newly staged paper is tagged `"review_status": "auto_pending"`, rendered in **muted gray** and **pinned at the very top** of every chronological and category list in both `README.md` / `docs/by_*.md` and the Web Paper Explorer (`docs/index.html`) until maintainers complete a full-text check and promote it to `"verified"`.
+- After `scripts/validate_data.py` passes with 0 errors, the workflow commits and pushes directly to `main` (updating `README.md` and the live Web Explorer immediately) while publishing the full Accepted / Rejected audit table to the GitHub Actions run Summary page.

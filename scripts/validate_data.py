@@ -141,6 +141,8 @@ def validate_against_schema(data: dict[str, Any], schema: dict[str, Any]) -> lis
                 errors.append(f"{tag}: invalid {ef}='{p.get(ef)}'")
         if "review_status" in p and p["review_status"] not in {"verified", "auto_pending"}:
             errors.append(f"{tag}: invalid review_status='{p.get('review_status')}'")
+        if "published_date" in p and not re.match(r"^\d{4}-\d{2}(-\d{2})?$", str(p["published_date"])):
+            errors.append(f"{tag}: invalid published_date='{p.get('published_date')}'")
         a3 = p.get("axis3_consumption")
         if not isinstance(a3, list) or len(a3) == 0 or len(a3) != len(set(a3)):
             errors.append(f"{tag}: axis3_consumption must be a non-empty list of unique strings")

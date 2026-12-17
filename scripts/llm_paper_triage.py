@@ -843,7 +843,7 @@ def build_verified_entry(verified_meta: dict[str, Any], verdict: dict[str, Any],
     if pub_track not in {"peer_reviewed", "preprint"}:
         pub_track = "preprint"
 
-    return {
+    entry: dict[str, Any] = {
         "id": canonical_id,
         "title": verified_meta["title"],
         "short_name": short_name,
@@ -858,9 +858,7 @@ def build_verified_entry(verified_meta: dict[str, Any], verdict: dict[str, Any],
         "cited_in_survey": False,
         "bib_key": None,
         "flagship": False,
-        "non_text_verified": bool(verdict.get("non_text_verified", False))
-        and scope_group == "method_system"
-        and axis1 in {"Pixel / Video Rollouts", "3D / Active-View / Physics", "Latent & Visual Features"},
+        "non_text_verified": False,
         "axis1_substrate": axis1,
         "axis2_coupling": axis2,
         "axis3_consumption": axis3_clean,
@@ -871,6 +869,10 @@ def build_verified_entry(verified_meta: dict[str, Any], verdict: dict[str, Any],
         "added_date": today_iso,
         "review_status": "auto_pending",
     }
+    pub_raw = str(verified_meta.get("published") or "").strip()[:10]
+    if re.match(r"^\d{4}-\d{2}(-\d{2})?$", pub_raw):
+        entry["published_date"] = pub_raw
+    return entry
 
 
 def refresh_metadata_counts(data: dict[str, Any], today_iso: str | None = None) -> None:
@@ -1103,13 +1105,13 @@ def main() -> int:
             f"- **Provider / Model / Reasoning:** `{args.provider}` / `{args.model}` / requested=`{args.reasoning_effort}`, active=`{modes_str}`",
             "- **Scope:** Paper list only (`data/papers.json` + Markdown views); newly staged entries are tagged `review_status: auto_pending` (muted gray) pending maintainer full-text check.",
             f"- **Candidates Screened:** {len(candidates)} novel ({skipped} existing corpus duplicates skipped)",
-            f"- **Accepted into Draft PR:** {len(accepted_records)}",
+            f"- **Auto-Synced to `main` (`auto_pending`):** {len(accepted_records)}",
             f"- **Rejected / Below Confidence Threshold:** {len(rejected_log)}",
             f"- **API / Parse / Schema Errors:** {len(error_log)}",
             "",
         ]
         if accepted_records:
-            lines.append("### Accepted Candidates (Pending Human Maintainer Sign-Off)")
+            lines.append("### Auto-Synced Candidates (Muted Gray — Pending Maintainer Full-Text Check)")
             lines.append("")
             lines.append("| Paper | Substrate | Coupling | Consumption | Confidence | Rationale |")
             lines.append("| :--- | :--- | :--- | :--- | :---: | :--- |")

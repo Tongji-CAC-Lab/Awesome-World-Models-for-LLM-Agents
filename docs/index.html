@@ -1279,8 +1279,23 @@
         const ay = 2000 + Number(m[1]), am = Number(m[2]), seq = Number(m[3]);
         if (ay === y && am >= 1 && am <= 12) return [y, am, seq];
       }
-      const dm = (p.doi || "").match(/(\d{4})\.(\d{2})\.(\d{2})/);
+      const doi = (p.doi || "").trim();
+      const dm = doi.match(/(\d{4})\.(\d{2})\.(\d{2})/);
       if (dm && Number(dm[1]) === y) return [y, Number(dm[2]), Number(dm[3])];
+      const pm = doi.match(/preprints(\d{4})(\d{2})\.(\d+)/i);
+      if (pm && Number(pm[1]) === y && Number(pm[2]) >= 1 && Number(pm[2]) <= 12) {
+        return [y, Number(pm[2]), Number(pm[3])];
+      }
+      const pub = (p.published_date || "").trim().match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+      if (pub && Number(pub[1]) === y && Number(pub[2]) >= 1 && Number(pub[2]) <= 12) {
+        return [y, Number(pub[2]), Number(pub[3] || 0)];
+      }
+      if (p.review_status === "auto_pending") {
+        const ad = (p.added_date || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (ad && Number(ad[1]) === y && Number(ad[2]) >= 1 && Number(ad[2]) <= 12) {
+          return [y, Number(ad[2]), Number(ad[3])];
+        }
+      }
       return [y, 0, 0];
     }
 
@@ -1539,8 +1554,9 @@
       renderActivePills();
 
       const cmpDesc = (a, b) => (b._dk[0] - a._dk[0]) || (b._dk[1] - a._dk[1]) || (b._dk[2] - a._dk[2]);
+      const pendRank = p => (p.review_status === "auto_pending" ? 0 : 1);
       const matched = state.papers.filter(p => matches(p));
-      if (state.sort === "newest") matched.sort((a, b) => cmpDesc(a, b) || a.title.localeCompare(b.title));
+      if (state.sort === "newest") matched.sort((a, b) => (pendRank(a) - pendRank(b)) || cmpDesc(a, b) || a.title.localeCompare(b.title));
       else if (state.sort === "oldest") matched.sort((a, b) => -cmpDesc(a, b) || a.title.localeCompare(b.title));
       else matched.sort((a, b) => a.title.localeCompare(b.title));
 
@@ -1586,8 +1602,9 @@
       const useLimit = state.view === "timeline" && matched.length > state.limit;
       const shown = useLimit ? matched.slice(0, state.limit) : matched;
       const groups = new Map();
+      const PENDING_GRP = "Auto-Triaged — Pending Full-Text Review";
       const groupKey = state.view === "timeline"
-        ? p => String(p.year)
+        ? p => (state.sort === "newest" && p.review_status === "auto_pending" ? PENDING_GRP : String(p.year))
         : state.view === "substrate"
           ? p => p.axis1_substrate
           : p => p.domain;
@@ -1601,7 +1618,11 @@
 
       let keys = [...groups.keys()];
       if (state.view === "timeline") {
-        keys.sort((a, b) => state.sort === "oldest" ? a.localeCompare(b) : b.localeCompare(a));
+        keys.sort((a, b) => {
+          if (a === PENDING_GRP) return -1;
+          if (b === PENDING_GRP) return 1;
+          return state.sort === "oldest" ? a.localeCompare(b) : b.localeCompare(a);
+        });
       } else if (state.view === "substrate") {
         keys.sort((a, b) => SUB_ORDER.indexOf(a) - SUB_ORDER.indexOf(b));
       } else {
@@ -1898,7 +1919,8 @@
         document.getElementById("kpi-pr").textContent = state.papers.filter(p => p.pub_track === "peer_reviewed").length;
         document.getElementById("kpi-nt").textContent = state.papers.filter(p => NON_TEXT.has(p.axis1_substrate)).length;
         const tr = state.meta.trained_world_models || 218;
-        document.getElementById("kpi-tr").textContent = `${(100 * tr / state.papers.length).toFixed(1)}%`;
+        const verifiedCount = state.papers.filter(p => p.review_status !== "auto_pending").length || state.papers.length;
+        document.getElementById("kpi-tr").textContent = `${(100 * tr / verifiedCount).toFixed(1)}%`;
         if (state.meta.corpus_cutoff) document.getElementById("hdr-cutoff").textContent = state.meta.corpus_cutoff;
 
         loadUrl();
