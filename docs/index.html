@@ -867,9 +867,9 @@
         </p>
       </div>
       <div class="figures-strip" aria-label="Corpus summary">
-        <div class="fig-item">
+        <div class="fig-item" title="Full-text audited papers (auto-pending entries shown with +k)">
           <div class="fig-num" id="kpi-total">460</div>
-          <div class="fig-lbl">Papers</div>
+          <div class="fig-lbl">Audited</div>
         </div>
         <div class="fig-item">
           <div class="fig-num" id="kpi-pr">183</div>
@@ -1648,7 +1648,8 @@
     }
 
     function renderAnalytics() {
-      const ps = state.papers;
+      const ps = state.papers.filter(p => p.review_status !== "auto_pending");
+      const nPend = state.papers.length - ps.length;
       const n = ps.length || 1;
 
       // 1. Stacked SVG vertical bar chart: Annual trajectory (PR vs Preprint)
@@ -1685,7 +1686,7 @@
               <span><i class="leg-swatch" style="background:var(--bar-base)"></i>Preprint (${ps.filter(p => p.pub_track === "preprint").length})</span>
             </div>
           </div>
-          <p class="chart-sub">Counted by initial release year across the audited empirical corpus (N = ${n}).</p>
+          <p class="chart-sub">Counted by initial release year across the full-text audited corpus (N = ${n}${nPend > 0 ? `; ${nPend} auto-pending entries excluded until verified` : ""}).</p>
           <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-height:210px;display:block;" role="img" aria-label="Annual release trajectory from 2023 to 2026">
             <line x1="24" y1="${padT + plotH}" x2="${svgW - 24}" y2="${padT + plotH}" stroke="var(--rule-strong)" stroke-width="1"/>
             ${svgBars}
@@ -1915,11 +1916,15 @@
         }));
         state.byId = new Map(state.papers.map(p => [p.id, p]));
 
-        document.getElementById("kpi-total").textContent = state.papers.length;
-        document.getElementById("kpi-pr").textContent = state.papers.filter(p => p.pub_track === "peer_reviewed").length;
-        document.getElementById("kpi-nt").textContent = state.papers.filter(p => NON_TEXT.has(p.axis1_substrate)).length;
+        const verifiedPapers = state.papers.filter(p => p.review_status !== "auto_pending");
+        const nPend = state.papers.length - verifiedPapers.length;
+        const verifiedCount = verifiedPapers.length || state.papers.length;
+        document.getElementById("kpi-total").innerHTML = nPend > 0
+          ? `${verifiedCount}<span style="font-size:12px;color:var(--ink-3);font-weight:400;margin-left:3px;">+${nPend}</span>`
+          : `${verifiedCount}`;
+        document.getElementById("kpi-pr").textContent = verifiedPapers.filter(p => p.pub_track === "peer_reviewed").length;
+        document.getElementById("kpi-nt").textContent = verifiedPapers.filter(p => NON_TEXT.has(p.axis1_substrate)).length;
         const tr = state.meta.trained_world_models || 218;
-        const verifiedCount = state.papers.filter(p => p.review_status !== "auto_pending").length || state.papers.length;
         document.getElementById("kpi-tr").textContent = `${(100 * tr / verifiedCount).toFixed(1)}%`;
         if (state.meta.corpus_cutoff) document.getElementById("hdr-cutoff").textContent = state.meta.corpus_cutoff;
 

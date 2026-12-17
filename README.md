@@ -9,9 +9,9 @@
   </picture>
 </a>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Papers](https://img.shields.io/badge/Papers-466-1d6f72?style=flat-square)](#latest-papers) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Audited Papers](https://img.shields.io/badge/Papers-460-1d6f72?style=flat-square)](#latest-papers) [![Auto-Pending](https://img.shields.io/badge/Auto--Pending-+6-656d76?style=flat-square)](#auto-pending) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
 
-**460 full-text audited** + **6 auto-triaged (pending review)** (`393` method systems + `73` evaluation studies) | **183** peer-reviewed, **283** preprints | **Last updated:** `2026-12-17`
+**460 full-text audited papers** (`388` method systems + `72` evaluation studies | **183** peer-reviewed, **277** preprints) + **6 auto-pending** | **Last updated:** `2026-12-17`
 
 </div>
 
@@ -25,11 +25,11 @@ A continuously updated reading list of empirical research on **world models for 
   <img src="assets/overview.png" alt="Three-axis conceptual overview of world models in LLM-based agents" width="96%"/>
 </p>
 
-2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and 151-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:
+2. **Corpus Trends & Key Takeaways** *(`N = 460` full-text audited corpus; auto-pending items are excluded from audited statistics until full-text verified — full figures, failure audit, and 151-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:
 
-- **Substrates (`N = 466`):** `370` symbolic/programmatic, `91` non-text (`36` pixel/video, `14` 3D/physics, `41` latent), and `5` prompt-only implicit probes.
-- **Training & Coupling:** `218 / 460` (`47.4%`) in the full-text audited core train a world model; across all `466` tracked papers, `290` use external engines, `102` share the backbone, `52` internalize dynamics for zero test-time calls, and `22` co-evolve.
-- **Evaluation Reality (`N = 460` full-text audited corpus):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / 460` (`9.3%`) satisfy all four methodological rigor checks.
+- **Substrates (`N = 460`):** `369` symbolic/programmatic, `86` non-text (`33` pixel/video, `14` 3D/physics, `39` latent), and `5` prompt-only implicit probes.
+- **Training & Coupling (`N = 460`):** `218 / 460` (`47.4%`) train a world model; `287` use external engines, `102` share the backbone, `50` internalize dynamics for zero test-time calls, and `21` co-evolve.
+- **Evaluation Reality (`N = 460`):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / 460` (`9.3%`) satisfy all four methodological rigor checks.
 
 <p align="center">
   <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>
@@ -65,15 +65,15 @@ A continuously updated reading list of empirical research on **world models for 
     - [1.3 State Deltas (37)](#substrate-state-deltas)
     - [1.4 Symbolic Graphs (62)](#substrate-symbolic-graphs)
     - [1.5 Explicit Belief Carriers (55)](#substrate-explicit-belief-carriers)
-    - [1.6 Executable Code & PDDL (70)](#substrate-executable-code-pddl)
-    - [1.7 Pixel / Video Rollouts (36)](#substrate-pixel-video-rollouts)
+    - [1.6 Executable Code & PDDL (69 (+1))](#substrate-executable-code-pddl)
+    - [1.7 Pixel / Video Rollouts (33 (+3))](#substrate-pixel-video-rollouts)
     - [1.8 3D / Active-View / Physics (14)](#substrate-3d-active-view-physics)
-    - [1.9 Latent & Visual Features (41)](#substrate-latent-visual-features)
+    - [1.9 Latent & Visual Features (39 (+2))](#substrate-latent-visual-features)
     - [1.10 Prompt-Only Implicit Probes (5)](#substrate-prompt-only-implicit-probes)
   - [**2. Coupling Topologies (Axis II)**](#2-coupling-topologies-axis-ii) *(full view: [by_coupling.md](docs/by_coupling.md))*
   - [**3. Agent Consumption Roles (Axis III)**](#3-agent-consumption-roles-axis-iii) *(full view: [by_consumption.md](docs/by_consumption.md))*
   - [**4. Interactive World Domains**](#4-interactive-world-domains) *(full view: [by_domain.md](docs/by_domain.md))*
-  - [**5. Evaluation & Benchmarks** (73)](#5-evaluation-and-benchmarks)
+  - [**5. Evaluation & Benchmarks** (72 (+1))](#5-evaluation-and-benchmarks)
   - [**6. Related Surveys**](#6-related-surveys)
 - [**Data, Analysis & Multi-Axis Views**](#data-analysis-and-multi-axis-views)
 - [**Contributing & Auto-Update**](#contributing-and-auto-update)
@@ -83,7 +83,7 @@ A continuously updated reading list of empirical research on **world models for 
 
 # Latest Papers
 
-All **466 papers** sorted chronologically (newest first by `YYYY.MM`). Auto-triaged entries awaiting full-text check are pinned at the very top in muted gray (`[Auto-Pending]`); verified papers follow by year with recent entries expanded by default.
+All **460 full-text audited papers** (+ **6 auto-pending** pinned at top in muted gray) sorted chronologically (newest first by `YYYY.MM`). Verified papers follow by year with recent entries expanded by default.
 
 <a id="auto-pending"></a>
 
@@ -611,13 +611,13 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | 1.3 | **State Deltas** | 37 | 28 (76%) | 14 | [Browse](#substrate-state-deltas) |
 | 1.4 | **Symbolic Graphs** | 62 | 12 (19%) | 29 | [Browse](#substrate-symbolic-graphs) |
 | 1.5 | **Explicit Belief Carriers** | 55 | 20 (36%) | 23 | [Browse](#substrate-explicit-belief-carriers) |
-| 1.6 | **Executable Code & PDDL** | 70 | 17 (25%) | 22 | [Browse](#substrate-executable-code-pddl) |
-| 1.7 | **Pixel / Video Rollouts** | 36 | 19 (58%) | 10 | [Browse](#substrate-pixel-video-rollouts) |
+| 1.6 | **Executable Code & PDDL** | 69 (+1) | 17 (25%) | 22 | [Browse](#substrate-executable-code-pddl) |
+| 1.7 | **Pixel / Video Rollouts** | 33 (+3) | 19 (58%) | 10 | [Browse](#substrate-pixel-video-rollouts) |
 | 1.8 | **3D / Active-View / Physics** | 14 | 7 (50%) | 7 | [Browse](#substrate-3d-active-view-physics) |
-| 1.9 | **Latent & Visual Features** | 41 | 30 (77%) | 11 | [Browse](#substrate-latent-visual-features) |
+| 1.9 | **Latent & Visual Features** | 39 (+2) | 30 (77%) | 11 | [Browse](#substrate-latent-visual-features) |
 | 1.10 | **Prompt-Only Implicit Probes** | 5 | 0 (0%) | 2 | [Browse](#substrate-prompt-only-implicit-probes) |
 
-<sub><sup>&#42;</sup>Within-row share of papers training a world model across the full-text audited core (`218 / 460 = 47.4%`).</sub>
+<sub><sup>&#42;</sup>Within-row share of papers training a world model and peer-reviewed counts strictly reflect the full-text audited core (`218 / 460 = 47.4%`); `(+k)` denotes auto-pending entries pinned at the top of that section.</sub>
 
 <a id="substrate-natural-language-dom"></a>
 
@@ -635,7 +635,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **Model What Matters**: Decision-Guided Selective World Modeling for Language Agents | arXiv | 2026.10 | <kbd>Internalized</kbd> Benchmarks | [arXiv](https://arxiv.org/abs/2610.19642) |
 
 <details>
-<summary><strong>View earlier 53 papers in Natural Language & DOM Observations</strong> (59 total)</summary>
+<summary><strong>View earlier 53 papers in Natural Language & DOM Observations</strong> (59 papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -711,7 +711,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models | arXiv | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41017) |
 
 <details>
-<summary><strong>View earlier 81 papers in Structured Text & Schemas</strong> (87 total)</summary>
+<summary><strong>View earlier 81 papers in Structured Text & Schemas</strong> (87 papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -815,7 +815,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **SCOUT**: Planning under Occlusion via Object-Centric World Model Rollouts | NeurIPS 2026 | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.01600) |
 
 <details>
-<summary><strong>View earlier 31 papers in State Deltas</strong> (37 total)</summary>
+<summary><strong>View earlier 31 papers in State Deltas</strong> (37 papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -869,7 +869,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **WorldSketch**: Sketching World Models for Zero-Shot Mobile Manipulation | arXiv | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.00513) |
 
 <details>
-<summary><strong>View earlier 56 papers in Symbolic Graphs</strong> (62 total)</summary>
+<summary><strong>View earlier 56 papers in Symbolic Graphs</strong> (62 papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -948,7 +948,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | Failure Recovery via Belief Updates and World Modeling for Long-Horizon Agents | arXiv | 2026.10 | <kbd>Shared Loop</kbd> Code / Tools | [arXiv](https://arxiv.org/abs/2610.18082) |
 
 <details>
-<summary><strong>View earlier 49 papers in Explicit Belief Carriers</strong> (55 total)</summary>
+<summary><strong>View earlier 49 papers in Explicit Belief Carriers</strong> (55 papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -1006,7 +1006,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-executable-code-pddl"></a>
 
-### 1.6 Executable Code & PDDL (70)
+### 1.6 Executable Code & PDDL (69 (+1))
 
 *Synthesized Python simulators, SQL/MCP sandboxes, and PDDL planning domain definitions.*
 
@@ -1020,7 +1020,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **MedLean**: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs | arXiv | 2026.12 | <kbd>External</kbd> Sci. / Clinical | [arXiv](https://arxiv.org/abs/2612.06157) |
 
 <details>
-<summary><strong>View earlier 64 papers in Executable Code & PDDL</strong> (70 total)</summary>
+<summary><strong>View earlier 64 papers in Executable Code & PDDL</strong> (69 (+1) papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -1093,7 +1093,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-pixel-video-rollouts"></a>
 
-### 1.7 Pixel / Video Rollouts (36)
+### 1.7 Pixel / Video Rollouts (33 (+3))
 
 *Action-conditioned image/video predictors generating future visual frames or GUI screens.*
 
@@ -1107,7 +1107,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **DASHWORLD**: Benchmarking Visual World Modeling on Dashboards | arXiv | 2026.12 | <kbd>External</kbd> Web / GUI | [arXiv](https://arxiv.org/abs/2612.17885) |
 
 <details>
-<summary><strong>View earlier 30 papers in Pixel / Video Rollouts</strong> (36 total)</summary>
+<summary><strong>View earlier 30 papers in Pixel / Video Rollouts</strong> (33 (+3) papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -1160,7 +1160,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving | arXiv | 2026.06 | <kbd>Internalized</kbd> Driving | [arXiv](https://arxiv.org/abs/2606.29879) |
 
 <details>
-<summary><strong>View earlier 8 papers in 3D / Active-View / Physics</strong> (14 total)</summary>
+<summary><strong>View earlier 8 papers in 3D / Active-View / Physics</strong> (14 papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -1177,7 +1177,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-latent-visual-features"></a>
 
-### 1.9 Latent & Visual Features (41)
+### 1.9 Latent & Visual Features (39 (+2))
 
 *Continuous latent vectors, visual tokens, or compressed thought slots decoded into actions/values.*
 
@@ -1191,7 +1191,7 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | **ForeSay**: Reading World-Model Predictions with Language | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
 
 <details>
-<summary><strong>View earlier 35 papers in Latent & Visual Features</strong> (41 total)</summary>
+<summary><strong>View earlier 35 papers in Latent & Visual Features</strong> (39 (+2) papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -1253,44 +1253,44 @@ How world model `M_phi` and policy `pi_theta` bind during training and inference
 
 | Coupling Topology | Binding | Test-Time WM Cost | Papers | Full List |
 | :--- | :---: | :--- | :---: | :---: |
-| **Decoupled External Engine** | `φ ∩ θ = ∅` | External call / sim. latency | 290 | [View](docs/by_coupling.md#decoupled-external-engine) |
+| **Decoupled External Engine** | `φ ∩ θ = ∅` | External call / sim. latency | 287 (+3) | [View](docs/by_coupling.md#decoupled-external-engine) |
 | **Shared-Backbone Loop** | `φ = θ` | High (in-context tokens) | 102 | [View](docs/by_coupling.md#shared-backbone-loop) |
-| **Deployment-Free Internalized** | `φ → θ` | Zero extra WM calls | 52 | [View](docs/by_coupling.md#deployment-free-internalized) |
-| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Adaptive / gated | 22 | [View](docs/by_coupling.md#hybrid-co-evolution) |
+| **Deployment-Free Internalized** | `φ → θ` | Zero extra WM calls | 50 (+2) | [View](docs/by_coupling.md#deployment-free-internalized) |
+| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Adaptive / gated | 21 (+1) | [View](docs/by_coupling.md#hybrid-co-evolution) |
 
 ## 3. Agent Consumption Roles (Axis III)
 
-Multi-label classification of the **393 method systems** by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.
+Multi-label classification of the **388 audited method systems** (+ 5 auto-pending) by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.
 
 | Consumption Pathway | Active Systems | What Predictions Rewrite | Full List |
 | :--- | :---: | :--- | :---: |
 | **Epistemic Grounding & Retrieval** | 76 | Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval. | [View](docs/by_consumption.md#epistemic-grounding-and-retrieval) |
-| **Deliberative Foresight & Search** | 258 | Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating. | [View](docs/by_consumption.md#deliberative-foresight-and-search) |
-| **Safety Guardrails & Recovery** | 66 | Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery. | [View](docs/by_consumption.md#safety-guardrails-and-recovery) |
-| **Training, Surrogate RL & Co-Evolution** | 165 | Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights. | [View](docs/by_consumption.md#training-surrogate-rl-and-co-evolution) |
+| **Deliberative Foresight & Search** | 255 (+3) | Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating. | [View](docs/by_consumption.md#deliberative-foresight-and-search) |
+| **Safety Guardrails & Recovery** | 65 (+1) | Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery. | [View](docs/by_consumption.md#safety-guardrails-and-recovery) |
+| **Training, Surrogate RL & Co-Evolution** | 163 (+2) | Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights. | [View](docs/by_consumption.md#training-surrogate-rl-and-co-evolution) |
 
 ## 4. Interactive World Domains
 
-Browse all **466 papers** grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.
+Browse all **460 audited papers** (+ 6 auto-pending) grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.
 
 | Macro Regime | Domain | Papers | Trained<sup>&#42;</sup> | `V / I / S` | Full List |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | Digital & Software-Mediated Worlds | **Web / GUI / OS** | 50 | 30 (60%) | ◐ / ◐ / ◐ | [View](docs/by_domain.md#web-gui-os) |
 | Digital & Software-Mediated Worlds | **Code / SWE / Tools** | 50 | 22 (44%) | ● / ◐ / – | [View](docs/by_domain.md#code-swe-tools) |
-| Digital & Software-Mediated Worlds | **Games & Long-Horizon Planning** | 85 | 34 (40%) | ● / – / ◐ | [View](docs/by_domain.md#games-long-horizon-planning) |
-| Physical & Embodied Worlds | **Embodied Robotics & VLN** | 100 | 53 (55%) | – / ● / ● | [View](docs/by_domain.md#embodied-robotics-vln) |
-| Physical & Embodied Worlds | **Autonomous Driving** | 7 | 5 (83%) | – / ● / ● | [View](docs/by_domain.md#autonomous-driving) |
+| Digital & Software-Mediated Worlds | **Games & Long-Horizon Planning** | 84 (+1) | 34 (40%) | ● / – / ◐ | [View](docs/by_domain.md#games-long-horizon-planning) |
+| Physical & Embodied Worlds | **Embodied Robotics & VLN** | 97 (+3) | 53 (55%) | – / ● / ● | [View](docs/by_domain.md#embodied-robotics-vln) |
+| Physical & Embodied Worlds | **Autonomous Driving** | 6 (+1) | 5 (83%) | – / ● / ● | [View](docs/by_domain.md#autonomous-driving) |
 | Social, Interactive-User & Scientific Worlds | **Social & User Simulation** | 55 | 24 (44%) | – / ◐ / ● | [View](docs/by_domain.md#social-user-simulation) |
 | Social, Interactive-User & Scientific Worlds | **Scientific & Clinical** | 22 | 7 (32%) | ◐ / ◐† / ● | [View](docs/by_domain.md#scientific-clinical) |
-| General Benchmarks & Cross-Domain | **General Benchmarks & Cross-Domain** | 97 | 43 (45%) | mixed | [View](docs/by_domain.md#general-benchmarks-cross-domain) |
+| General Benchmarks & Cross-Domain | **General Benchmarks & Cross-Domain** | 96 (+1) | 43 (45%) | mixed | [View](docs/by_domain.md#general-benchmarks-cross-domain) |
 
-<sub><sup>&#42;</sup>Within-row trained-WM share. `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low; <sup>†</sup>clinical/wet-lab irreversible, offline ML routing reversible).</sub>
+<sub><sup>&#42;</sup>Within-row trained-WM share strictly reflects the full-text audited core (`(+k)` = auto-pending). `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low; <sup>†</sup>clinical/wet-lab irreversible, offline ML routing reversible).</sub>
 
 <a id="5-evaluation-and-benchmarks"></a>
 
 ## 5. Evaluation and Benchmarks
 
-Latest 10 of **73 dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.
+Latest 10 of **72 (+1) dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.
 
 | Benchmark / Audit | Venue | Date | Eval Role | Link |
 | :--- | :--- | :---: | :--- | :---: |
@@ -1339,14 +1339,14 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | Resource | Description |
 | :--- | :--- |
 | **[Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/)** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |
-| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of all 466 tracked papers (460 full-text verified + 6 auto-pending) with 3-axis labels & summaries |
+| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of 460 full-text verified (+ 6 auto-pending) papers with 3-axis labels & summaries |
 | **[`data/transfer_audit_151.json`](data/transfer_audit_151.json)** | 151 deduplicated mechanism configurations (618 placements, 28 families; `N = 460` full-text audited corpus) |
 | **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |
 | **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |
 | **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |
-| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 466-paper tables with summaries grouped by application domain |
-| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 466-paper tables with summaries grouped by coupling topology |
-| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways (393) + all 73 dedicated evaluation studies |
+| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 460 (+6)-paper tables with summaries grouped by application domain |
+| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 460 (+6)-paper tables with summaries grouped by coupling topology |
+| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways (388 (+5)) + 72 (+1) dedicated evaluation studies |
 
 <a id="contributing-and-auto-update"></a>
 

@@ -375,6 +375,13 @@ def is_pending(p: dict[str, Any]) -> bool:
     return p.get("review_status") == "auto_pending"
 
 
+def fmt_cnt(grp: list[dict[str, Any]]) -> str:
+    """Display audited count with optional '(+k)' suffix for auto-pending entries."""
+    n_p = sum(1 for p in grp if is_pending(p))
+    n_v = len(grp) - n_p
+    return f"{n_v} (+{n_p})" if n_p > 0 else f"{n_v}"
+
+
 def tex_escape(text: str) -> str:
     s = md_escape(text)
     repl = [
@@ -614,40 +621,53 @@ def generate_readme(
     papers: list[dict[str, Any]] = data["papers"]
     meta = data["metadata"]
 
-    total = len(papers)
-    n_pending = sum(1 for p in papers if is_pending(p))
-    n_verified = total - n_pending
-    n_method = sum(1 for p in papers if p["scope_group"] == "method_system")
-    n_eval = sum(1 for p in papers if p["scope_group"] == "evaluation_study")
-    n_peer = sum(1 for p in papers if p["pub_track"] == "peer_reviewed")
-    n_pre = sum(1 for p in papers if p["pub_track"] == "preprint")
-    n_nontext_sub = sum(1 for p in papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
+    pending_papers: list[dict[str, Any]] = sort_chrono([p for p in papers if is_pending(p)])
+    verified_papers: list[dict[str, Any]] = [p for p in papers if not is_pending(p)]
+    n_pending = len(pending_papers)
+    n_verified = len(verified_papers)
+    # All audited corpus metrics strictly use full-text verified papers (auto_pending never distorts headline stats)
+    n_v_method = sum(1 for p in verified_papers if p["scope_group"] == "method_system")
+    n_v_eval = sum(1 for p in verified_papers if p["scope_group"] == "evaluation_study")
+    n_v_peer = sum(1 for p in verified_papers if p["pub_track"] == "peer_reviewed")
+    n_v_pre = sum(1 for p in verified_papers if p["pub_track"] == "preprint")
+    n_v_nontext_sub = sum(1 for p in verified_papers if p["axis1_substrate"] in NON_TEXT_SUBSTRATES)
     n_trained = int(meta.get("trained_world_models", 218))
-    audit_denom = n_verified if n_verified > 0 else total
+    audit_denom = n_verified if n_verified > 0 else len(papers)
     trained_pct = (100.0 * n_trained / audit_denom) if audit_denom else 0.0
     n_configs = int(transfer_data["deduplicated_configurations"]) if transfer_data else 151
 
-    pending_papers: list[dict[str, Any]] = sort_chrono([p for p in papers if is_pending(p)])
     verified_by_year: dict[int, list[dict[str, Any]]] = defaultdict(list)
     by_substrate: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_coupling: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_consumption: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_domain: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    v_by_substrate: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    v_by_coupling: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
     for p in papers:
-        if not is_pending(p):
-            verified_by_year[int(p["year"])].append(p)
         by_substrate[p["axis1_substrate"]].append(p)
         by_coupling[p["axis2_coupling"]].append(p)
         by_domain[p["domain"]].append(p)
         for c in p["axis3_consumption"]:
             by_consumption[c].append(p)
+        if not is_pending(p):
+            verified_by_year[int(p["year"])].append(p)
+            v_by_substrate[p["axis1_substrate"]].append(p)
+            v_by_coupling[p["axis2_coupling"]].append(p)
 
-    n_pix = len(by_substrate["Pixel / Video Rollouts"])
-    n_3d = len(by_substrate["3D / Active-View / Physics"])
-    n_lat = len(by_substrate["Latent & Visual Features"])
-    n_symb = total - n_nontext_sub - len(by_substrate["Prompt-Only Implicit Probes"])
+    n_pix = len(v_by_substrate["Pixel / Video Rollouts"])
+    n_3d = len(v_by_substrate["3D / Active-View / Physics"])
+    n_lat = len(v_by_substrate["Latent & Visual Features"])
+    n_probes = len(v_by_substrate["Prompt-Only Implicit Probes"])
+    n_symb = n_verified - n_v_nontext_sub - n_probes
     years_desc = sorted(verified_by_year.keys(), reverse=True)
+
+    eval_all = [p for p in papers if p["scope_group"] == "evaluation_study"]
+    pending_badge = (
+        f"[![Auto-Pending](https://img.shields.io/badge/Auto--Pending-+{n_pending}-656d76?style=flat-square)](#auto-pending) "
+        if n_pending > 0
+        else ""
+    )
 
     out: list[str] = [
         "<!-- AUTO-GENERATED FILE: Do not edit README.md manually. Edit data/papers.json and run `python scripts/build_readme.py`. -->",
@@ -662,20 +682,16 @@ def generate_readme(
         "</a>",
         "",
         "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) "
-        f"[![Papers](https://img.shields.io/badge/Papers-{total}-1d6f72?style=flat-square)](#latest-papers) "
-        f"[![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)]({PAGES_URL}) "
+        f"[![Audited Papers](https://img.shields.io/badge/Papers-{n_verified}-1d6f72?style=flat-square)](#latest-papers) "
+        + pending_badge
+        + f"[![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)]({PAGES_URL}) "
         f"[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) "
         "[![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) "
         f"[![GitHub Stars](https://img.shields.io/github/stars/{REPO_SLUG}?style=social)](https://github.com/{REPO_SLUG}/stargazers)",
         "",
-        (
-            f"**{n_verified} full-text audited** + **{n_pending} auto-triaged (pending review)** "
-            f"(`{n_method}` method systems + `{n_eval}` evaluation studies) | "
-            if n_pending > 0
-            else f"**{total} audited papers** (`{n_method}` method systems + `{n_eval}` evaluation studies) | "
-        )
-        + f"**{n_peer}** peer-reviewed, **{n_pre}** preprints | "
-        + f"**Last updated:** `{meta['corpus_cutoff']}`",
+        f"**{n_verified} full-text audited papers** (`{n_v_method}` method systems + `{n_v_eval}` evaluation studies | **{n_v_peer}** peer-reviewed, **{n_v_pre}** preprints)"
+        + (f" + **{n_pending} auto-pending**" if n_pending > 0 else "")
+        + f" | **Last updated:** `{meta['corpus_cutoff']}`",
         "",
         "</div>",
         "",
@@ -689,11 +705,11 @@ def generate_readme(
         '  <img src="assets/overview.png" alt="Three-axis conceptual overview of world models in LLM-based agents" width="96%"/>',
         "</p>",
         "",
-        f"2. **Corpus Trends & Key Takeaways** *(full figures, failure audit, and {n_configs}-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:",
+        f"2. **Corpus Trends & Key Takeaways** *(`N = {audit_denom}` full-text audited corpus; auto-pending items are excluded from audited statistics until full-text verified — full figures, failure audit, and {n_configs}-config transferability tables in [docs/survey_analysis.md](docs/survey_analysis.md))*:",
         "",
-        f"- **Substrates (`N = {total}`):** `{n_symb}` symbolic/programmatic, `{n_nontext_sub}` non-text (`{n_pix}` pixel/video, `{n_3d}` 3D/physics, `{n_lat}` latent), and `{len(by_substrate['Prompt-Only Implicit Probes'])}` prompt-only implicit probes.",
-        f"- **Training & Coupling:** `{n_trained} / {audit_denom}` (`{trained_pct:.1f}%`) in the full-text audited core train a world model; across all `{total}` tracked papers, `{len(by_coupling['Decoupled External Engine'])}` use external engines, `{len(by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
-        f"- **Evaluation Reality (`N = {audit_denom}` full-text audited corpus):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / {audit_denom}` (`9.3%`) satisfy all four methodological rigor checks.",
+        f"- **Substrates (`N = {audit_denom}`):** `{n_symb}` symbolic/programmatic, `{n_v_nontext_sub}` non-text (`{n_pix}` pixel/video, `{n_3d}` 3D/physics, `{n_lat}` latent), and `{n_probes}` prompt-only implicit probes.",
+        f"- **Training & Coupling (`N = {audit_denom}`):** `{n_trained} / {audit_denom}` (`{trained_pct:.1f}%`) train a world model; `{len(v_by_coupling['Decoupled External Engine'])}` use external engines, `{len(v_by_coupling['Shared-Backbone Loop'])}` share the backbone, `{len(v_by_coupling['Deployment-Free Internalized'])}` internalize dynamics for zero test-time calls, and `{len(v_by_coupling['Hybrid / Co-Evolution'])}` co-evolve.",
+        f"- **Evaluation Reality (`N = {audit_denom}`):** `436` papers (`94.8%`) report empirical negative results (top failure: compute/latency overhead at `22.2%`), and only `43 / {audit_denom}` (`9.3%`) satisfy all four methodological rigor checks.",
         "",
         '<p align="center">',
         '  <img src="assets/corpus_stats.png" alt="Screening funnel, publication growth, and paradigm timeline" width="96%"/>',
@@ -733,14 +749,14 @@ def generate_readme(
         ]
     )
     for num, sub_name, sub_anchor, _, _ in SUBSTRATE_ORDER:
-        out.append(f"    - [{num} {sub_name} ({len(by_substrate[sub_name])})](#{sub_anchor})")
+        out.append(f"    - [{num} {sub_name} ({fmt_cnt(by_substrate[sub_name])})](#{sub_anchor})")
 
     out.extend(
         [
             "  - [**2. Coupling Topologies (Axis II)**](#2-coupling-topologies-axis-ii) *(full view: [by_coupling.md](docs/by_coupling.md))*",
             "  - [**3. Agent Consumption Roles (Axis III)**](#3-agent-consumption-roles-axis-iii) *(full view: [by_consumption.md](docs/by_consumption.md))*",
             "  - [**4. Interactive World Domains**](#4-interactive-world-domains) *(full view: [by_domain.md](docs/by_domain.md))*",
-            f"  - [**5. Evaluation & Benchmarks** ({n_eval})](#5-evaluation-and-benchmarks)",
+            f"  - [**5. Evaluation & Benchmarks** ({fmt_cnt(eval_all)})](#5-evaluation-and-benchmarks)",
             "  - [**6. Related Surveys**](#6-related-surveys)",
             "- [**Data, Analysis & Multi-Axis Views**](#data-analysis-and-multi-axis-views)",
             "- [**Contributing & Auto-Update**](#contributing-and-auto-update)",
@@ -758,7 +774,9 @@ def generate_readme(
             "",
             "# Latest Papers",
             "",
-            f"All **{total} papers** sorted chronologically (newest first by `YYYY.MM`). Auto-triaged entries awaiting full-text check are pinned at the very top in muted gray (`[Auto-Pending]`); verified papers follow by year with recent entries expanded by default.",
+            f"All **{n_verified} full-text audited papers**"
+            + (f" (+ **{n_pending} auto-pending** pinned at top in muted gray)" if n_pending > 0 else "")
+            + " sorted chronologically (newest first by `YYYY.MM`). Verified papers follow by year with recent entries expanded by default.",
             "",
         ]
     )
@@ -834,15 +852,15 @@ def generate_readme(
     )
     for num, sub_name, sub_anchor, _, _ in SUBSTRATE_ORDER:
         grp = by_substrate[sub_name]
-        pr = sum(1 for p in grp if p["pub_track"] == "peer_reviewed")
+        pr = sum(1 for p in grp if not is_pending(p) and p["pub_track"] == "peer_reviewed")
         tr_cnt, tr_pct = SUBSTRATE_TRAINED[sub_name]
         out.append(
-            f"| {num} | **{sub_name}** | {len(grp)} | {tr_cnt} ({tr_pct}) | {pr} | [Browse](#{sub_anchor}) |"
+            f"| {num} | **{sub_name}** | {fmt_cnt(grp)} | {tr_cnt} ({tr_pct}) | {pr} | [Browse](#{sub_anchor}) |"
         )
     out.extend(
         [
             "",
-            f"<sub><sup>&#42;</sup>Within-row share of papers training a world model across the full-text audited core (`{n_trained} / {audit_denom} = {trained_pct:.1f}%`).</sub>",
+            f"<sub><sup>&#42;</sup>Within-row share of papers training a world model and peer-reviewed counts strictly reflect the full-text audited core (`{n_trained} / {audit_denom} = {trained_pct:.1f}%`); `(+k)` denotes auto-pending entries pinned at the top of that section.</sub>",
             "",
         ]
     )
@@ -855,7 +873,7 @@ def generate_readme(
 
         out.append(f'<a id="{sub_anchor}"></a>')
         out.append("")
-        out.append(f"### {num} {sub_name} ({len(grp)})")
+        out.append(f"### {num} {sub_name} ({fmt_cnt(grp)})")
         out.append("")
         out.append(f"*{desc}*")
         out.append("")
@@ -864,7 +882,7 @@ def generate_readme(
         if remaining:
             out.append("<details>")
             out.append(
-                f"<summary><strong>View earlier {len(remaining)} papers in {sub_name}</strong> ({len(grp)} total)</summary>"
+                f"<summary><strong>View earlier {len(remaining)} papers in {sub_name}</strong> ({fmt_cnt(grp)} papers)</summary>"
             )
             out.append("")
             out.extend(render_category_table(remaining))
@@ -885,7 +903,7 @@ def generate_readme(
     )
     for cname, canchor, binding, _, lat, _, _ in COUPLING_SPECS:
         out.append(
-            f"| **{cname}** | {binding} | {lat} | {len(by_coupling[cname])} | [View](docs/by_coupling.md#{canchor}) |"
+            f"| **{cname}** | {binding} | {lat} | {fmt_cnt(by_coupling[cname])} | [View](docs/by_coupling.md#{canchor}) |"
         )
     out.append("")
 
@@ -894,7 +912,9 @@ def generate_readme(
         [
             "## 3. Agent Consumption Roles (Axis III)",
             "",
-            f"Multi-label classification of the **{n_method} method systems** by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.",
+            f"Multi-label classification of the **{n_v_method} audited method systems**"
+            + (f" (+ {sum(1 for p in pending_papers if p['scope_group'] == 'method_system')} auto-pending)" if any(p["scope_group"] == "method_system" for p in pending_papers) else "")
+            + " by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.",
             "",
             "| Consumption Pathway | Active Systems | What Predictions Rewrite | Full List |",
             "| :--- | :---: | :--- | :---: |",
@@ -902,7 +922,7 @@ def generate_readme(
     )
     for pname, panchor, pdesc in CONSUMPTION_SPECS:
         out.append(
-            f"| **{pname}** | {len(by_consumption[pname])} | {pdesc} | [View](docs/by_consumption.md#{panchor}) |"
+            f"| **{pname}** | {fmt_cnt(by_consumption[pname])} | {pdesc} | [View](docs/by_consumption.md#{panchor}) |"
         )
     out.append("")
 
@@ -911,7 +931,9 @@ def generate_readme(
         [
             "## 4. Interactive World Domains",
             "",
-            f"Browse all **{total} papers** grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.",
+            f"Browse all **{n_verified} audited papers**"
+            + (f" (+ {n_pending} auto-pending)" if n_pending > 0 else "")
+            + " grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.",
             "",
             "| Macro Regime | Domain | Papers | Trained<sup>&#42;</sup> | `V / I / S` | Full List |",
             "| :--- | :--- | :---: | :---: | :---: | :---: |",
@@ -921,25 +943,25 @@ def generate_readme(
         grp = by_domain[dom_name]
         tr_cnt, tr_pct, vis = DOMAIN_TRAINED_AND_VIS[dom_name]
         out.append(
-            f"| {dgroup} | **{dom_name}** | {len(grp)} | {tr_cnt} ({tr_pct}) | {vis} | [View](docs/by_domain.md#{slugify_anchor(dom_name)}) |"
+            f"| {dgroup} | **{dom_name}** | {fmt_cnt(grp)} | {tr_cnt} ({tr_pct}) | {vis} | [View](docs/by_domain.md#{slugify_anchor(dom_name)}) |"
         )
     out.extend(
         [
             "",
-            "<sub><sup>&#42;</sup>Within-row trained-WM share. `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low; <sup>†</sup>clinical/wet-lab irreversible, offline ML routing reversible).</sub>",
+            "<sub><sup>&#42;</sup>Within-row trained-WM share strictly reflects the full-text audited core (`(+k)` = auto-pending). `V / I / S` = Verifiability / Irreversibility / Stochasticity (`●` high, `◐` moderate, `–` low; <sup>†</sup>clinical/wet-lab irreversible, offline ML routing reversible).</sub>",
             "",
         ]
     )
 
     # --- 5. Evaluation & Benchmarks ---
-    latest_evals = sort_chrono([p for p in papers if p["scope_group"] == "evaluation_study"])[:10]
+    latest_evals = sort_chrono(eval_all)[:10]
     out.extend(
         [
             '<a id="5-evaluation-and-benchmarks"></a>',
             "",
             "## 5. Evaluation and Benchmarks",
             "",
-            f"Latest 10 of **{n_eval} dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.",
+            f"Latest 10 of **{fmt_cnt(eval_all)} dedicated evaluation & probing studies** (testing open-loop fidelity, consumer utilization, compute-matched utility, and OOD transfer). See the full list in **[docs/by_consumption.md](docs/by_consumption.md#evaluation-benchmarks-and-probes)** and failure/rigor audits in **[docs/survey_analysis.md](docs/survey_analysis.md)**.",
             "",
             "| Benchmark / Audit | Venue | Date | Eval Role | Link |",
             "| :--- | :--- | :---: | :--- | :---: |",
@@ -982,16 +1004,16 @@ def generate_readme(
             "| Resource | Description |",
             "| :--- | :--- |",
             f"| **[Interactive Web Explorer]({PAGES_URL})** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |",
-            f"| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of all {total} tracked papers ({n_verified} full-text verified"
-            + (f" + {n_pending} auto-pending" if n_pending > 0 else "")
-            + ") with 3-axis labels & summaries |",
+            f"| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of {n_verified} full-text verified"
+            + (f" (+ {n_pending} auto-pending)" if n_pending > 0 else "")
+            + " papers with 3-axis labels & summaries |",
             f"| **[`data/transfer_audit_151.json`](data/transfer_audit_151.json)** | {n_configs} deduplicated mechanism configurations (618 placements, 28 families; `N = {audit_denom}` full-text audited corpus) |",
             "| **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |",
             "| **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |",
             "| **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |",
-            f"| **[`docs/by_domain.md`](docs/by_domain.md)** | Full {total}-paper tables with summaries grouped by application domain |",
-            f"| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full {total}-paper tables with summaries grouped by coupling topology |",
-            f"| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways ({n_method}) + all {n_eval} dedicated evaluation studies |",
+            f"| **[`docs/by_domain.md`](docs/by_domain.md)** | Full {fmt_cnt(papers)}-paper tables with summaries grouped by application domain |",
+            f"| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full {fmt_cnt(papers)}-paper tables with summaries grouped by coupling topology |",
+            f"| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways ({fmt_cnt([p for p in papers if p['scope_group'] == 'method_system'])}) + {fmt_cnt(eval_all)} dedicated evaluation studies |",
             "",
             '<a id="contributing-and-auto-update"></a>',
             "",
@@ -1037,7 +1059,7 @@ def generate_by_domain(data: dict[str, Any]) -> str:
         "",
         "# Papers by Interactive World Domain",
         "",
-        f"Complete **{len(papers)}-paper catalog** grouped by application domain (cutoff `{meta['corpus_cutoff']}`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer]({PAGES_URL}).",
+        f"Complete **{fmt_cnt(papers)}-paper catalog** grouped by application domain (cutoff `{meta['corpus_cutoff']}`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer]({PAGES_URL}).",
         "",
         "## Quick Navigation",
         "",
@@ -1045,14 +1067,14 @@ def generate_by_domain(data: dict[str, Any]) -> str:
 
     for dgroup in DOMAIN_GROUP_ORDER:
         doms = [d for d, (g, _, _) in DOMAIN_META.items() if g == dgroup]
-        items = " | ".join(f"[{d}](#{slugify_anchor(d)}) ({len(by_domain[d])})" for d in doms)
+        items = " | ".join(f"[{d}](#{slugify_anchor(d)}) ({fmt_cnt(by_domain[d])})" for d in doms)
         out.append(f"- **{dgroup}:** {items}")
     out.append("")
 
     for dgroup in DOMAIN_GROUP_ORDER:
         doms = [d for d, (g, _, _) in DOMAIN_META.items() if g == dgroup]
-        group_total = sum(len(by_domain[d]) for d in doms)
-        out.append(f"## {dgroup} ({group_total} papers)")
+        group_all = [p for d in doms for p in by_domain[d]]
+        out.append(f"## {dgroup} ({fmt_cnt(group_all)} papers)")
         out.append("")
         for d in doms:
             _, dom_subs, bottleneck = DOMAIN_META[d]
@@ -1060,7 +1082,7 @@ def generate_by_domain(data: dict[str, Any]) -> str:
             tr_cnt, tr_pct, vis = DOMAIN_TRAINED_AND_VIS[d]
             out.append(f'<a id="{slugify_anchor(d)}"></a>')
             out.append("")
-            out.append(f"### {d} ({len(grp)} papers)")
+            out.append(f"### {d} ({fmt_cnt(grp)} papers)")
             out.append("")
             out.append(
                 f"> **Trained WMs:** {tr_cnt} ({tr_pct}) | **V / I / S:** {vis} | **Dominant Substrates:** {dom_subs} | **Bottleneck:** {bottleneck}"
@@ -1084,14 +1106,14 @@ def generate_by_coupling(data: dict[str, Any]) -> str:
         "",
         "# Papers by Coupling Topology (Axis II)",
         "",
-        f"Complete **{len(papers)}-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `{meta['corpus_cutoff']}`). Return to [README.md](../README.md) or open the [Interactive Web Explorer]({PAGES_URL}).",
+        f"Complete **{fmt_cnt(papers)}-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `{meta['corpus_cutoff']}`; `(+k)` = auto-pending). Return to [README.md](../README.md) or open the [Interactive Web Explorer]({PAGES_URL}).",
         "",
         "| Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |",
         "| :--- | :---: | :---: | :--- | :--- | :---: | :---: |",
     ]
     for cname, canchor, binding, mod, lat, attr, _ in COUPLING_SPECS:
         out.append(
-            f"| **{cname}** | {binding} | {mod} | {lat} | {attr} | {len(by_coupling[cname])} | [Browse](#{canchor}) |"
+            f"| **{cname}** | {binding} | {mod} | {lat} | {attr} | {fmt_cnt(by_coupling[cname])} | [Browse](#{canchor}) |"
         )
     out.append("")
 
@@ -1099,7 +1121,7 @@ def generate_by_coupling(data: dict[str, Any]) -> str:
         grp = sort_category(by_coupling[cname])
         out.append(f'<a id="{canchor}"></a>')
         out.append("")
-        out.append(f"## {cname} ({len(grp)} papers)")
+        out.append(f"## {cname} ({fmt_cnt(grp)} papers)")
         out.append("")
         out.append(f"> **Binding:** {binding} | {desc}")
         out.append("")
@@ -1116,6 +1138,7 @@ def generate_by_consumption(data: dict[str, Any]) -> str:
     for p in papers:
         for c in p["axis3_consumption"]:
             by_consumption[c].append(p)
+    method_all = [p for p in papers if p["scope_group"] == "method_system"]
     eval_only = sort_category([p for p in papers if p["scope_group"] == "evaluation_study"])
 
     out: list[str] = [
@@ -1123,21 +1146,21 @@ def generate_by_consumption(data: dict[str, Any]) -> str:
         "",
         "# Papers by Agent Consumption Role (Axis III) & Evaluation",
         "",
-        f"Multi-label view of all **{meta['method_systems']} method systems** plus the **{len(eval_only)} dedicated evaluation & probing studies** (cutoff `{meta['corpus_cutoff']}`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer]({PAGES_URL}).",
+        f"Multi-label view of **{fmt_cnt(method_all)} method systems** plus **{fmt_cnt(eval_only)} dedicated evaluation & probing studies** (cutoff `{meta['corpus_cutoff']}`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer]({PAGES_URL}).",
         "",
         "## Quick Navigation",
         "",
     ]
     for pname, panchor, _ in CONSUMPTION_SPECS:
-        out.append(f"- [**{pname}**](#{panchor}) ({len(by_consumption[pname])} active papers)")
-    out.append(f"- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) ({len(eval_only)} dedicated studies)")
+        out.append(f"- [**{pname}**](#{panchor}) ({fmt_cnt(by_consumption[pname])} active papers)")
+    out.append(f"- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) ({fmt_cnt(eval_only)} dedicated studies)")
     out.append("")
 
     for pname, panchor, pdesc in CONSUMPTION_SPECS:
         grp = sort_category(by_consumption[pname])
         out.append(f'<a id="{panchor}"></a>')
         out.append("")
-        out.append(f"## {pname} ({len(grp)} papers)")
+        out.append(f"## {pname} ({fmt_cnt(grp)} papers)")
         out.append("")
         out.append(f"> {pdesc}")
         out.append("")
@@ -1148,7 +1171,7 @@ def generate_by_consumption(data: dict[str, Any]) -> str:
         [
             '<a id="evaluation-benchmarks-and-probes"></a>',
             "",
-            f"## Evaluation, Benchmarks & Probes ({len(eval_only)} dedicated studies)",
+            f"## Evaluation, Benchmarks & Probes ({fmt_cnt(eval_only)} dedicated studies)",
             "",
             "> Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.",
             "",

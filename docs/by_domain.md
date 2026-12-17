@@ -2,16 +2,16 @@
 
 # Papers by Interactive World Domain
 
-Complete **466-paper catalog** grouped by application domain (cutoff `2026-12-17`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+6)-paper catalog** grouped by application domain (cutoff `2026-12-17`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (85)
-- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (100) | [Autonomous Driving](#autonomous-driving) (7)
+- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84 (+1))
+- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97 (+3)) | [Autonomous Driving](#autonomous-driving) (6 (+1))
 - **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (55) | [Scientific & Clinical](#scientific-clinical) (22)
-- **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (97)
+- **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (96 (+1))
 
-## Digital & Software-Mediated Worlds (185 papers)
+## Digital & Software-Mediated Worlds (184 (+1) papers)
 
 <a id="web-gui-os"></a>
 
@@ -133,7 +133,7 @@ Complete **466-paper catalog** grouped by application domain (cutoff `2026-12-17
 
 <a id="games-long-horizon-planning"></a>
 
-### Games & Long-Horizon Planning (85 papers)
+### Games & Long-Horizon Planning (84 (+1) papers)
 
 > **Trained WMs:** 34 (40%) | **V / I / S:** ● / – / ◐ | **Dominant Substrates:** Code/PDDL, graphs, structured text | **Bottleneck:** Sparse credit assignment, rare-rule adequacy
 
@@ -225,11 +225,11 @@ Complete **466-paper catalog** grouped by application domain (cutoff `2026-12-17
 | 2023.05 | **ByteSized32**: A Corpus and Challenge Task for Generating Task-Specific World Models Expressed as Text Games | EMNLP 2023 | Code / PDDL | External | Benchmarks LLM synthesis of executable Python text-game simulators from natural-language task specifications. | [arXiv](https://arxiv.org/abs/2305.14879) |
 | 2023.04 | Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions | arXiv | Implicit Probe | Shared Loop | Precisely, ChatGPT can not construct the world model by playing the game or even reading the game manual; it may fail to leverage the world knowledge that it already has... | [arXiv](https://arxiv.org/abs/2304.02868) |
 
-## Physical & Embodied Worlds (107 papers)
+## Physical & Embodied Worlds (103 (+4) papers)
 
 <a id="embodied-robotics-vln"></a>
 
-### Embodied Robotics & VLN (100 papers)
+### Embodied Robotics & VLN (97 (+3) papers)
 
 > **Trained WMs:** 53 (55%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** Video rollouts, 3D views, physics, visual latents | **Bottleneck:** 3D occlusion, contact physics, sim-to-real transfer
 
@@ -338,7 +338,7 @@ Complete **466-paper catalog** grouped by application domain (cutoff `2026-12-17
 
 <a id="autonomous-driving"></a>
 
-### Autonomous Driving (7 papers)
+### Autonomous Driving (6 (+1) papers)
 
 > **Trained WMs:** 5 (83%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** BEV / layer-wise visual latents | **Bottleneck:** Millisecond control latency, interactive traffic
 
@@ -449,11 +449,11 @@ Complete **466-paper catalog** grouped by application domain (cutoff `2026-12-17
 | 2025.10 | Evolving Interactive Diagnostic Agents in a Virtual Clinical Environment | arXiv | NL / DOM | External | We present a framework for training large language models (LLMs) as diagnostic agents with reinforcement learning, enabling them to manage multi-turn interactive diagnostic processes... | [arXiv](https://arxiv.org/abs/2510.24654) |
 | 2024.10 | **DAVIS**: Planning Agent with Knowledge Graph-Powered Inner Monologue | Findings EMNLP 2024 | Symbolic Graph | External | Grounds an LLM planning agent in a persistent knowledge-graph world model supporting structured inner-monologue state queries. | [arXiv](https://arxiv.org/abs/2410.09252) |
 
-## General Benchmarks & Cross-Domain (97 papers)
+## General Benchmarks & Cross-Domain (96 (+1) papers)
 
 <a id="general-benchmarks-cross-domain"></a>
 
-### General Benchmarks & Cross-Domain (97 papers)
+### General Benchmarks & Cross-Domain (96 (+1) papers)
 
 > **Trained WMs:** 43 (45%) | **V / I / S:** mixed | **Dominant Substrates:** Cross-substrate evaluation harnesses & multi-domain frameworks | **Bottleneck:** Compute-matched controls, fidelity–utility decoupling
 

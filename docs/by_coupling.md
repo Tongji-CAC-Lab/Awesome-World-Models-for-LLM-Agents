@@ -2,18 +2,18 @@
 
 # Papers by Coupling Topology (Axis II)
 
-Complete **466-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-17`). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+6)-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-17`; `(+k)` = auto-pending). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 | Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |
 | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
-| **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 290 | [Browse](#decoupled-external-engine) |
+| **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 287 (+3) | [Browse](#decoupled-external-engine) |
 | **Shared-Backbone Loop** | `φ = θ` | Medium | High (in-context tokens) | Medium (shared priors) | 102 | [Browse](#shared-backbone-loop) |
-| **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 52 | [Browse](#deployment-free-internalized) |
-| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Medium | Adaptive / gated | Medium (coupled drift) | 22 | [Browse](#hybrid-co-evolution) |
+| **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 50 (+2) | [Browse](#deployment-free-internalized) |
+| **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Medium | Adaptive / gated | Medium (coupled drift) | 21 (+1) | [Browse](#hybrid-co-evolution) |
 
 <a id="decoupled-external-engine"></a>
 
-## Decoupled External Engine (290 papers)
+## Decoupled External Engine (287 (+3) papers)
 
 > **Binding:** `φ ∩ θ = ∅` | External video, 3D/physics, code sandbox, belief tracker, or separate predictor queried via API/tool.
 
@@ -423,7 +423,7 @@ Complete **466-paper catalog** grouped by how world model `M_phi` and host polic
 
 <a id="deployment-free-internalized"></a>
 
-## Deployment-Free Internalized (52 papers)
+## Deployment-Free Internalized (50 (+2) papers)
 
 > **Binding:** `φ → θ` | World dynamics distilled into policy weights during training for zero runtime simulator calls.
 
@@ -484,7 +484,7 @@ Complete **466-paper catalog** grouped by how world model `M_phi` and host polic
 
 <a id="hybrid-co-evolution"></a>
 
-## Hybrid / Co-Evolution (22 papers)
+## Hybrid / Co-Evolution (21 (+1) papers)
 
 > **Binding:** `φ ↔ θ (iter./hyb.)` | Symbiotic Co-Evolution: alternating real–simulated updates or joint-training hybrids (*Agima*).
 

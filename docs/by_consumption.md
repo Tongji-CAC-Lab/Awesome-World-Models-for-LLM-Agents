@@ -2,15 +2,15 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of all **393 method systems** plus the **73 dedicated evaluation & probing studies** (cutoff `2026-12-17`). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of **388 (+5) method systems** plus **72 (+1) dedicated evaluation & probing studies** (cutoff `2026-12-17`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
 - [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (258 active papers)
-- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (66 active papers)
-- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (165 active papers)
-- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (73 dedicated studies)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+3) active papers)
+- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 (+1) active papers)
+- [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (163 (+2) active papers)
+- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 (+1) dedicated studies)
 
 <a id="epistemic-grounding-and-retrieval"></a>
 
@@ -99,7 +99,7 @@ Multi-label view of all **393 method systems** plus the **73 dedicated evaluatio
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (258 papers)
+## Deliberative Foresight & Search (255 (+3) papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
@@ -366,7 +366,7 @@ Multi-label view of all **393 method systems** plus the **73 dedicated evaluatio
 
 <a id="safety-guardrails-and-recovery"></a>
 
-## Safety Guardrails & Recovery (66 papers)
+## Safety Guardrails & Recovery (65 (+1) papers)
 
 > Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery.
 
@@ -441,7 +441,7 @@ Multi-label view of all **393 method systems** plus the **73 dedicated evaluatio
 
 <a id="training-surrogate-rl-and-co-evolution"></a>
 
-## Training, Surrogate RL & Co-Evolution (165 papers)
+## Training, Surrogate RL & Co-Evolution (163 (+2) papers)
 
 > Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights.
 
@@ -615,7 +615,7 @@ Multi-label view of all **393 method systems** plus the **73 dedicated evaluatio
 
 <a id="evaluation-benchmarks-and-probes"></a>
 
-## Evaluation, Benchmarks & Probes (73 dedicated studies)
+## Evaluation, Benchmarks & Probes (72 (+1) dedicated studies)
 
 > Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.
 
