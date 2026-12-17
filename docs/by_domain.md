@@ -2,16 +2,16 @@
 
 # Papers by Interactive World Domain
 
-Complete **460-paper catalog** grouped by application domain (cutoff `2026-12-16`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **466-paper catalog** grouped by application domain (cutoff `2026-12-17`), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84)
-- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97) | [Autonomous Driving](#autonomous-driving) (6)
+- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (85)
+- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (100) | [Autonomous Driving](#autonomous-driving) (7)
 - **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (55) | [Scientific & Clinical](#scientific-clinical) (22)
-- **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (96)
+- **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (97)
 
-## Digital & Software-Mediated Worlds (184 papers)
+## Digital & Software-Mediated Worlds (185 papers)
 
 <a id="web-gui-os"></a>
 
@@ -133,12 +133,13 @@ Complete **460-paper catalog** grouped by application domain (cutoff `2026-12-16
 
 <a id="games-long-horizon-planning"></a>
 
-### Games & Long-Horizon Planning (84 papers)
+### Games & Long-Horizon Planning (85 papers)
 
 > **Trained WMs:** 34 (40%) | **V / I / S:** ● / – / ◐ | **Dominant Substrates:** Code/PDDL, graphs, structured text | **Bottleneck:** Sparse credit assignment, rare-rule adequacy
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{JiT-World: Just-in-Time Worlds: An}}$ $\color{#8b949e}{\textsf{Agentic World Model That}}$ $\color{#8b949e}{\textsf{Grows Where You Go}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Pixel / Video}}$ | $\color{#8b949e}{\textsf{Co-Evolution}}$ | $\color{#8b949e}{\textsf{JiT-World couples coding agents}}$ $\color{#8b949e}{\textsf{that build 3D boxes}}$ $\color{#8b949e}{\textsf{and NPC programs with}}$ $\color{#8b949e}{\textsf{a streaming video model}}$ $\color{#8b949e}{\textsf{rendering 2D-box-conditioned clips, yielding}}$ $\color{#8b949e}{\textsf{persistent, on-demand explorable worlds.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.22951)</sub> |
 | 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Couples symbolic PDDL/page-graph world models with discrepancy-triggered LLM repair and statistical gating, cutting LLM tokens 8.6-123x across open-world planning tasks. | [arXiv](https://arxiv.org/abs/2612.20708) |
 | 2026.12 | **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv | Latent | Internalized | Distills privileged multi-step solver plans into 10 continuous latent tokens with a hard bottleneck and GRPO, reaching 59.6-66.7% on unseen visual puzzles vs 32.1% for text world models. | [arXiv](https://arxiv.org/abs/2612.15943) |
 | 2026.12 | **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | Code / PDDL | External | Single-change failure-replay audit on ARC-AGI-3 showing offered world-model tools yield no gain over unchanged agents, whereas an exact engine simulator solves 9/22 idea-missing levels alone and 16/22 with the key idea. | [arXiv](https://arxiv.org/abs/2612.08999) |
@@ -224,16 +225,19 @@ Complete **460-paper catalog** grouped by application domain (cutoff `2026-12-16
 | 2023.05 | **ByteSized32**: A Corpus and Challenge Task for Generating Task-Specific World Models Expressed as Text Games | EMNLP 2023 | Code / PDDL | External | Benchmarks LLM synthesis of executable Python text-game simulators from natural-language task specifications. | [arXiv](https://arxiv.org/abs/2305.14879) |
 | 2023.04 | Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions | arXiv | Implicit Probe | Shared Loop | Precisely, ChatGPT can not construct the world model by playing the game or even reading the game manual; it may fail to leverage the world knowledge that it already has... | [arXiv](https://arxiv.org/abs/2304.02868) |
 
-## Physical & Embodied Worlds (103 papers)
+## Physical & Embodied Worlds (107 papers)
 
 <a id="embodied-robotics-vln"></a>
 
-### Embodied Robotics & VLN (97 papers)
+### Embodied Robotics & VLN (100 papers)
 
 > **Trained WMs:** 53 (55%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** Video rollouts, 3D views, physics, visual latents | **Bottleneck:** 3D occlusion, contact physics, sim-to-real transfer
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#8b949e}{\textsf{Robot Learning through Unified}}$ $\color{#8b949e}{\textsf{World Modeling}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Pixel / Video}}$ | $\color{#8b949e}{\textsf{Internalized}}$ | $\color{#8b949e}{\textsf{HWM-0 unifies embodied understanding,}}$ $\color{#8b949e}{\textsf{visual world prediction, and}}$ $\color{#8b949e}{\textsf{task-space action prediction in}}$ $\color{#8b949e}{\textsf{one checkpoint trained on}}$ $\color{#8b949e}{\textsf{100k hours, enabling closed-loop}}$ $\color{#8b949e}{\textsf{robot manipulation.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.24933)</sub> |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#8b949e}{\textsf{is Action Policy Learner}}$ $\color{#8b949e}{\textsf{in Latent Space}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Latent}}$ | $\color{#8b949e}{\textsf{Internalized}}$ | $\color{#8b949e}{\textsf{Two-stage framework internalizes a}}$ $\color{#8b949e}{\textsf{frozen video world model's}}$ $\color{#8b949e}{\textsf{latent states via a}}$ $\color{#8b949e}{\textsf{1M-parameter gateway and action}}$ $\color{#8b949e}{\textsf{expert for efficient robotic}}$ $\color{#8b949e}{\textsf{control without video generation.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.23913)</sub> |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#8b949e}{\textsf{Is Not Knowing Which}}$ $\color{#8b949e}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#8b949e}{\textsf{Model for Test-Time Steering}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Latent}}$ | $\color{#8b949e}{\textsf{External}}$ | $\color{#8b949e}{\textsf{RoboPRM is an architecture-agnostic}}$ $\color{#8b949e}{\textsf{progress ranking model trained}}$ $\color{#8b949e}{\textsf{on counterfactual rollouts that}}$ $\color{#8b949e}{\textsf{scores world-model candidate futures}}$ $\color{#8b949e}{\textsf{to steer robot policies}}$ $\color{#8b949e}{\textsf{at test time.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.23627)</sub> |
 | 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Trains an option-conditioned Gaussian-mixture world model and reachability critic to forecast multi-agent physical handover gray failures and trigger VLM replanning prior to commitment. | [arXiv](https://arxiv.org/abs/2612.23083) |
 | 2026.12 | **WORLDEDIT**: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them | arXiv | State Delta | Co-Evolution | Pairs LLM policy-weight editing agents with a differentiable state-delta world model for zero-sim hypothesis checks, 100-step rollout ranking, and 32-step BPTT gradient refinement. | [arXiv](https://arxiv.org/abs/2612.21440) |
 | 2026.12 | **Bri4Dge**: Bridging Agent Reasoning with World Model Prediction through 4D Point Steering | arXiv | 3D / Physics | External | Adds causal SE(3) 4D point latents to a video world model so an external VLM agent edits predicted metric point trajectories on triggers, lifting FurnitureBench from 20.8% to 47.5%. | [arXiv](https://arxiv.org/abs/2612.19475) |
@@ -334,7 +338,7 @@ Complete **460-paper catalog** grouped by application domain (cutoff `2026-12-16
 
 <a id="autonomous-driving"></a>
 
-### Autonomous Driving (6 papers)
+### Autonomous Driving (7 papers)
 
 > **Trained WMs:** 5 (83%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** BEV / layer-wise visual latents | **Bottleneck:** Millisecond control latency, interactive traffic
 
@@ -345,6 +349,7 @@ Complete **460-paper catalog** grouped by application domain (cutoff `2026-12-16
 | 2026.08 | **GAPL**: Grounded Action-effect Policy Learning for LLM-Based Trajectory Planning | arXiv | State Delta | External | We propose GAPL (Grounded Action-effect Policy Learning), a unified framework that integrates LLM-based effect estimation, simulation-based effect grounding, and policy optimization into a... | [arXiv](https://arxiv.org/abs/2608.18254) |
 | 2026.06 | **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving | arXiv | 3D / Physics | Internalized | We develop the Layer-Wise World-Model-Guided Driving framework (LWDrive). | [arXiv](https://arxiv.org/abs/2606.29879) |
 | 2026.05 | **Reason--Imagine--Act**: Closed-Loop LLM Decision Making with World Models for Autonomous Driving | IEEE ITSC 2026 | State Delta | Shared Loop | We propose Reason--Imagine--Act (RIA), a closed-loop framework that couples an LLM reasoner with an action-conditioned world model for online safety verification. | [arXiv](https://arxiv.org/abs/2605.24004) |
+| $\color{#8b949e}{\textsf{2026}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{A Declared World as}}$ $\color{#8b949e}{\textsf{a Guard for Self-Driving:}}$ $\color{#8b949e}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#8b949e}{\textsf{Whose Signal Cannot Be}}$ $\color{#8b949e}{\textsf{Read}}$ | $\color{#8b949e}{\textsf{Preprint 2026}}$ | $\color{#8b949e}{\textsf{Code / PDDL}}$ | $\color{#8b949e}{\textsf{External}}$ | $\color{#8b949e}{\textsf{A rule-based declared world}}$ $\color{#8b949e}{\textsf{infers hidden right-of-way permissions}}$ $\color{#8b949e}{\textsf{from traffic motion and}}$ $\color{#8b949e}{\textsf{guards language-model driving decisions}}$ $\color{#8b949e}{\textsf{at unreadable-signal junctions.}}$ | <sub>[DOI](https://doi.org/10.20944/preprints202612.1600.v1)</sub> |
 | 2025.12 | **MindDrive**: An All-in-One Framework Bridging World Models and Vision-Language Model for End-to-End Autonomous Driving | arXiv | Latent | Co-Evolution | Bridges latent driving world models with vision-language planning in a unified autonomous driving control loop. | [arXiv](https://arxiv.org/abs/2512.04441) |
 
 ## Social, Interactive-User & Scientific Worlds (77 papers)
@@ -444,16 +449,17 @@ Complete **460-paper catalog** grouped by application domain (cutoff `2026-12-16
 | 2025.10 | Evolving Interactive Diagnostic Agents in a Virtual Clinical Environment | arXiv | NL / DOM | External | We present a framework for training large language models (LLMs) as diagnostic agents with reinforcement learning, enabling them to manage multi-turn interactive diagnostic processes... | [arXiv](https://arxiv.org/abs/2510.24654) |
 | 2024.10 | **DAVIS**: Planning Agent with Knowledge Graph-Powered Inner Monologue | Findings EMNLP 2024 | Symbolic Graph | External | Grounds an LLM planning agent in a persistent knowledge-graph world model supporting structured inner-monologue state queries. | [arXiv](https://arxiv.org/abs/2410.09252) |
 
-## General Benchmarks & Cross-Domain (96 papers)
+## General Benchmarks & Cross-Domain (97 papers)
 
 <a id="general-benchmarks-cross-domain"></a>
 
-### General Benchmarks & Cross-Domain (96 papers)
+### General Benchmarks & Cross-Domain (97 papers)
 
 > **Trained WMs:** 43 (45%) | **V / I / S:** mixed | **Dominant Substrates:** Cross-substrate evaluation harnesses & multi-domain frameworks | **Bottleneck:** Compute-matched controls, fidelity–utility decoupling
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#8b949e}{\textsf{2026.12}}$ | $\color{#8b949e}{\textsf{[Auto-Pending]}}$ $\color{#8b949e}{\textsf{Orderbench: A Unified Benchmark}}$ $\color{#8b949e}{\textsf{for Temporal and Causal}}$ $\color{#8b949e}{\textsf{Reasoning Across Multimodal, World-Model,}}$ $\color{#8b949e}{\textsf{and Embodied AI Systems}}$ | $\color{#8b949e}{\textsf{arXiv}}$ | $\color{#8b949e}{\textsf{Pixel / Video}}$ | $\color{#8b949e}{\textsf{External}}$ | $\color{#8b949e}{\textsf{Orderbench is a unified}}$ $\color{#8b949e}{\textsf{4,000-sequence benchmark probing temporal}}$ $\color{#8b949e}{\textsf{ordering and event progression}}$ $\color{#8b949e}{\textsf{in MLLMs, VLAs, and}}$ $\color{#8b949e}{\textsf{world models across daily-life}}$ $\color{#8b949e}{\textsf{and robot domains.}}$ | <sub>[arXiv](https://arxiv.org/abs/2612.24283)</sub> |
 | 2026.12 | **CoWISE**: Jointly Training LLM Agents and World Models to Express and Use World Information | arXiv | Struct. Text | Co-Evolution | Jointly trains a shared LLM backbone via cold-start SFT and GRPO so task outcomes select among text and code world-model forms while internalizing foresight and noise filtering. | [arXiv](https://arxiv.org/abs/2612.18226) |
 | 2026.12 | **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | State Delta | Internalized | Jointly optimizes GRPO with auxiliary prediction of ordered multi-step task-relevant state changes from successful rollouts, adding zero inference-time world-model calls across ALFWorld, WebShop, and ScienceWorld. | [arXiv](https://arxiv.org/abs/2612.13675) |
 | 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | Implicit Probe | Shared Loop | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
