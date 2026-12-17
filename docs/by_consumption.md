@@ -2,15 +2,15 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of **388 (+5) method systems** plus **72 (+1) dedicated evaluation & probing studies** (cutoff `2026-12-17`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of **388 (+4) method systems** plus **72 dedicated evaluation & probing studies** (cutoff `2026-12-17`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
 - [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+3) active papers)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+2) active papers)
 - [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 (+1) active papers)
 - [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (163 (+2) active papers)
-- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 (+1) dedicated studies)
+- [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 dedicated studies)
 
 <a id="epistemic-grounding-and-retrieval"></a>
 
@@ -99,7 +99,7 @@ Multi-label view of **388 (+5) method systems** plus **72 (+1) dedicated evaluat
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (255 (+3) papers)
+## Deliberative Foresight & Search (255 (+2) papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
@@ -107,7 +107,6 @@ Multi-label view of **388 (+5) method systems** plus **72 (+1) dedicated evaluat
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.24933) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.23627) |
-| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{JiT-World: Just-in-Time Worlds: An}}$ $\color{#656d76}{\textsf{Agentic World Model That}}$ $\color{#656d76}{\textsf{Grows Where You Go}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Co-Evolution}}$ | $\color{#656d76}{\textsf{Games / Plan.}}$ | [arXiv](https://arxiv.org/abs/2612.22951) |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
 | 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.23083) |
 | 2026.12 | **WORLDEDIT**: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them | arXiv | State Delta | Co-Evolution | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.21440) |
@@ -615,13 +614,12 @@ Multi-label view of **388 (+5) method systems** plus **72 (+1) dedicated evaluat
 
 <a id="evaluation-benchmarks-and-probes"></a>
 
-## Evaluation, Benchmarks & Probes (72 (+1) dedicated studies)
+## Evaluation, Benchmarks & Probes (72 dedicated studies)
 
 > Diagnostic benchmarks, intrinsic probes, closed-loop fidelity–utility audits, WM-as-testbed evaluations, and safety red-teaming suites.
 
 | Date | Paper | Venue | Eval Role | Key Finding | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Orderbench: A Unified Benchmark}}$ $\color{#656d76}{\textsf{for Temporal and Causal}}$ $\color{#656d76}{\textsf{Reasoning Across Multimodal, World-Model,}}$ $\color{#656d76}{\textsf{and Embodied AI Systems}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Intrinsic Probe}}$ | $\color{#656d76}{\textsf{Orderbench is a unified}}$ $\color{#656d76}{\textsf{4,000-sequence benchmark probing temporal}}$ $\color{#656d76}{\textsf{ordering and event progression}}$ $\color{#656d76}{\textsf{in MLLMs, VLAs, and}}$ $\color{#656d76}{\textsf{world models across daily-life}}$ $\color{#656d76}{\textsf{and robot domains.}}$ | [arXiv](https://arxiv.org/abs/2612.24283) |
 | 2026.12 | **4DCodeArena**: Benchmarking Coding Agents for Executable 4D World Modeling | arXiv | Intrinsic Probe | Benchmarks 8 frontier coding agents on 158 executable Blender 4D world-modeling tasks with 4,233 hybrid checks, revealing universal physical-causality bottlenecks and negative token scaling. | [arXiv](https://arxiv.org/abs/2612.22564) |
 | 2026.12 | **DASHWORLD**: Benchmarking Visual World Modeling on Dashboards | arXiv | Intrinsic Probe | Benchmarks visual world modeling on 188 multilingual Tableau dashboards across 33 VLMs and 29 image editors, exposing a sharp gap between 98.6% recognition and 53.2% free-form prediction. | [arXiv](https://arxiv.org/abs/2612.17885) |
 | 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | WM-as-Testbed | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |

@@ -2,16 +2,16 @@
 
 # Papers by Interactive World Domain
 
-Complete **460 (+6)-paper catalog** grouped by application domain (cutoff `2026-12-17`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+4)-paper catalog** grouped by application domain (cutoff `2026-12-17`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84 (+1))
+- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84)
 - **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97 (+3)) | [Autonomous Driving](#autonomous-driving) (6 (+1))
 - **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (55) | [Scientific & Clinical](#scientific-clinical) (22)
-- **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (96 (+1))
+- **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (96)
 
-## Digital & Software-Mediated Worlds (184 (+1) papers)
+## Digital & Software-Mediated Worlds (184 papers)
 
 <a id="web-gui-os"></a>
 
@@ -133,13 +133,12 @@ Complete **460 (+6)-paper catalog** grouped by application domain (cutoff `2026-
 
 <a id="games-long-horizon-planning"></a>
 
-### Games & Long-Horizon Planning (84 (+1) papers)
+### Games & Long-Horizon Planning (84 papers)
 
 > **Trained WMs:** 34 (40%) | **V / I / S:** ● / – / ◐ | **Dominant Substrates:** Code/PDDL, graphs, structured text | **Bottleneck:** Sparse credit assignment, rare-rule adequacy
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{JiT-World: Just-in-Time Worlds: An}}$ $\color{#656d76}{\textsf{Agentic World Model That}}$ $\color{#656d76}{\textsf{Grows Where You Go}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Co-Evolution}}$ | $\color{#656d76}{\textsf{JiT-World couples coding agents}}$ $\color{#656d76}{\textsf{that build 3D boxes}}$ $\color{#656d76}{\textsf{and NPC programs with}}$ $\color{#656d76}{\textsf{a streaming video model}}$ $\color{#656d76}{\textsf{rendering 2D-box-conditioned clips, yielding}}$ $\color{#656d76}{\textsf{persistent, on-demand explorable worlds.}}$ | [arXiv](https://arxiv.org/abs/2612.22951) |
 | 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Couples symbolic PDDL/page-graph world models with discrepancy-triggered LLM repair and statistical gating, cutting LLM tokens 8.6-123x across open-world planning tasks. | [arXiv](https://arxiv.org/abs/2612.20708) |
 | 2026.12 | **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv | Latent | Internalized | Distills privileged multi-step solver plans into 10 continuous latent tokens with a hard bottleneck and GRPO, reaching 59.6-66.7% on unseen visual puzzles vs 32.1% for text world models. | [arXiv](https://arxiv.org/abs/2612.15943) |
 | 2026.12 | **The Idea Gap**: Why Open LLM Agents Fail New Environments | arXiv | Code / PDDL | External | Single-change failure-replay audit on ARC-AGI-3 showing offered world-model tools yield no gain over unchanged agents, whereas an exact engine simulator solves 9/22 idea-missing levels alone and 16/22 with the key idea. | [arXiv](https://arxiv.org/abs/2612.08999) |
@@ -449,17 +448,16 @@ Complete **460 (+6)-paper catalog** grouped by application domain (cutoff `2026-
 | 2025.10 | Evolving Interactive Diagnostic Agents in a Virtual Clinical Environment | arXiv | NL / DOM | External | We present a framework for training large language models (LLMs) as diagnostic agents with reinforcement learning, enabling them to manage multi-turn interactive diagnostic processes... | [arXiv](https://arxiv.org/abs/2510.24654) |
 | 2024.10 | **DAVIS**: Planning Agent with Knowledge Graph-Powered Inner Monologue | Findings EMNLP 2024 | Symbolic Graph | External | Grounds an LLM planning agent in a persistent knowledge-graph world model supporting structured inner-monologue state queries. | [arXiv](https://arxiv.org/abs/2410.09252) |
 
-## General Benchmarks & Cross-Domain (96 (+1) papers)
+## General Benchmarks & Cross-Domain (96 papers)
 
 <a id="general-benchmarks-cross-domain"></a>
 
-### General Benchmarks & Cross-Domain (96 (+1) papers)
+### General Benchmarks & Cross-Domain (96 papers)
 
 > **Trained WMs:** 43 (45%) | **V / I / S:** mixed | **Dominant Substrates:** Cross-substrate evaluation harnesses & multi-domain frameworks | **Bottleneck:** Compute-matched controls, fidelity–utility decoupling
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
-| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Orderbench: A Unified Benchmark}}$ $\color{#656d76}{\textsf{for Temporal and Causal}}$ $\color{#656d76}{\textsf{Reasoning Across Multimodal, World-Model,}}$ $\color{#656d76}{\textsf{and Embodied AI Systems}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Orderbench is a unified}}$ $\color{#656d76}{\textsf{4,000-sequence benchmark probing temporal}}$ $\color{#656d76}{\textsf{ordering and event progression}}$ $\color{#656d76}{\textsf{in MLLMs, VLAs, and}}$ $\color{#656d76}{\textsf{world models across daily-life}}$ $\color{#656d76}{\textsf{and robot domains.}}$ | [arXiv](https://arxiv.org/abs/2612.24283) |
 | 2026.12 | **CoWISE**: Jointly Training LLM Agents and World Models to Express and Use World Information | arXiv | Struct. Text | Co-Evolution | Jointly trains a shared LLM backbone via cold-start SFT and GRPO so task outcomes select among text and code world-model forms while internalizing foresight and noise filtering. | [arXiv](https://arxiv.org/abs/2612.18226) |
 | 2026.12 | **OSCP**: Ordered State-Change Prediction for Reinforcement Learning of Agents | arXiv | State Delta | Internalized | Jointly optimizes GRPO with auxiliary prediction of ordered multi-step task-relevant state changes from successful rollouts, adding zero inference-time world-model calls across ALFWorld, WebShop, and ScienceWorld. | [arXiv](https://arxiv.org/abs/2612.13675) |
 | 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | Implicit Probe | Shared Loop | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |

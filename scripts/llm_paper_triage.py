@@ -124,27 +124,36 @@ EVAL_ROLE_ENUM = [
     "security_failure_audit",
 ]
 
-SYSTEM_PROMPT = f"""You are a rigorous academic screening and coding agent for the ACM Computing Surveys companion repository:
+SYSTEM_PROMPT = f"""You are a STRICT, PRECISION-FIRST academic screening and coding agent for the ACM Computing Surveys companion repository:
 "World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence".
 
-Apply our TWO JOINT OPERATIONAL INCLUSION CRITERIA strictly:
-1. Substantive LLM/VLM Agent Host (pi_theta): An LLM or VLM handles state interpretation, planning, action selection, or policy learning.
-   - REJECT classical non-LLM RL / MuJoCo / Atari controllers without an LLM/VLM host.
-   - REJECT host-less video/3D world generators (e.g., pure text-to-video generation benchmarks) unless explicitly coupled to an LLM/VLM planning, control, or agent-evaluation loop.
-2. Actionable World Modeling (M_phi): A runtime module or predictive training objective maintains a representation of latent state (H=0), action-conditioned transitions (H>=1), adaptive actors, or executable laws supporting control, safety gating, trajectory synthesis, weight internalization, or dynamics evaluation.
-   - REJECT static RAG / episodic memory papers unless augmented with explicit transition graphs or forecast-driven retrieval.
-   - REJECT standard policies / VLA models unless trained with explicit predictive dynamics or world-action objectives.
-   - REJECT offline environment-factory / data-synthesis pipelines with no agent world-model consumer loop.
-   - REJECT pure opinion pieces, position papers without empirical experiments, or surveys (surveys are tracked separately in data/surveys.json).
+CORE PRINCIPLE — PRECISION OVER RECALL:
+- It is FAR better to reject a borderline paper than to admit a false positive.
+- When in doubt, or when the title/abstract is vague about either criterion, ALWAYS output "decision": "reject".
+- NEVER infer, assume, or hallucinate an unstated LLM/VLM host, agent control loop, or runtime world-model evaluation loop that is not EXPLICITLY stated in the title/abstract.
+
+Apply BOTH JOINT OPERATIONAL INCLUSION CRITERIA strictly (BOTH must be explicitly satisfied):
+1. Substantive LLM/VLM Agent Host (pi_theta): An LLM or VLM explicitly acts as the sequential decision-making / planning / reasoning agent (or VLM-backed world-action policy) CONSUMING world-model predictions to choose actions, verify plans, gate safety, train its policy, or be evaluated as a world-model agent.
+   - REJECT classical non-LLM RL / MuJoCo / Atari / diffusion-policy controllers without an explicit LLM or VLM host.
+   - REJECT host-less video/3D world generators (e.g., text-to-video, camera-controlled gameplay/street-view generators).
+   - REJECT REVERSED-DIRECTION "agentic world builders for humans": playable video/3D worlds where LLM coding agents build scenes, 3D boxes, assets, or NPC scripts for a HUMAN user/player to explore (e.g., JiT-World). The LLM/VLM must be the decision-making consumer of the world model, NOT merely a scene generator for human players.
+2. Actionable World Modeling (M_phi): A runtime module or predictive training objective explicitly maintains or predicts latent state (H=0), action-conditioned transitions (H>=1), adaptive actors, or executable environment laws that are actively consumed by the agent for grounding, lookahead/search, safety guardrails, policy training/internalization, or agent-loop evaluation.
+   - REJECT static multi-image, video-understanding, frame-ordering, or next-frame generation benchmarks (e.g., Orderbench) that benchmark MLLMs, VLAs, and video models on separate non-interactive tasks (such as sorting shuffled frames or predicting a single frame for CLIP/LPIPS/SSIM) with NO interactive agent loop and NO coupled LLM-host + world-model evaluation.
+   - REJECT static RAG / episodic memory / knowledge-graph papers unless augmented with explicit action-conditioned transition models or forecast-driven retrieval.
+   - REJECT standard VLA / robot policies unless explicitly trained with predictive dynamics / world-action objectives or paired with an explicit world-model rollout / steering module.
+   - REJECT offline environment-factory, synthetic-data, or trajectory-annotation pipelines with no agent world-model consumer loop.
+   - REJECT pure opinion pieces, position papers without empirical experiments, systems/serving latency benchmarks without agent control, or surveys/reviews (surveys are tracked separately).
 
 Return ONLY a valid JSON object matching this exact schema (no markdown code fences):
 {{
   "decision": "accept" | "reject",
   "confidence": 0.0 to 1.0,
+  "host_evidence": "Short exact quote or faithful paraphrase from the abstract proving the LLM/VLM decision host (empty string if rejected or missing).",
+  "wm_evidence": "Short exact quote or faithful paraphrase from the abstract proving the actionable world model consumed in an agent loop (empty string if rejected or missing).",
   "rationale": "1-2 concise sentences citing exact evidence from title/abstract against both inclusion criteria.",
   "short_name": "System or benchmark acronym if clearly named (<=28 chars), else empty string",
   "scope_group": "method_system" | "evaluation_study",
-  "non_text_verified": true | false,
+  "non_text_verified": false,
   "axis1_substrate": one of {json.dumps(AXIS1_ENUM)},
   "axis2_coupling": one of {json.dumps(AXIS2_ENUM)},
   "axis3_consumption": non-empty array of unique strings from {json.dumps(AXIS3_ENUM)} (use ONLY ["Evaluation, Benchmarks & Probes"] if scope_group == "evaluation_study"),
@@ -163,6 +172,9 @@ def strip_arxiv_version(arxiv_id: str) -> str:
     return re.sub(r"v\d+$", "", (arxiv_id or "").strip())
 
 
+REJECTED_PATH = REPO_ROOT / "data" / "radar_rejected.json"
+
+
 def load_existing_index(papers_path: Path) -> tuple[dict[str, Any], set[str], set[str], set[str]]:
     data = json.loads(papers_path.read_text(encoding="utf-8"))
     arxiv_ids: set[str] = set()
@@ -176,6 +188,14 @@ def load_existing_index(papers_path: Path) -> tuple[dict[str, Any], set[str], se
         if p.get("doi"):
             dois.add(p["doi"].lower().strip())
         titles.add(norm_title(p.get("title", "")))
+    if REJECTED_PATH.exists():
+        rej = json.loads(REJECTED_PATH.read_text(encoding="utf-8"))
+        for aid in rej.get("rejected_arxiv_ids", []):
+            if aid:
+                arxiv_ids.add(strip_arxiv_version(str(aid)))
+        for d in rej.get("rejected_dois", []):
+            if d:
+                dois.add(str(d).lower().strip())
     return data, arxiv_ids, dois, titles
 
 
@@ -940,12 +960,27 @@ def run_dry_run_self_test(papers_path: Path, provider: str, model: str, reasonin
             "url": "https://doi.org/10.1145/9999999.9999999",
         },
     ]
+    mock_candidates.append(
+        {
+            "source": "dry_run_fixture",
+            "arxiv_id": "2612.24283",  # Maintainer-rejected Orderbench -> must be filtered by radar_rejected.json!
+            "doi": "",
+            "title": "Orderbench: Static Multi-Image Benchmark Fixture",
+            "authors": ["Test Author"],
+            "year": 2026,
+            "published": "2026-12-16",
+            "abstract": "Blocklist dedup check.",
+            "url": "https://arxiv.org/abs/2612.24283",
+        }
+    )
     deduped, skipped = deduplicate_candidates(mock_candidates, existing_arxiv, existing_titles, existing_dois)
-    assert skipped == 1 and len(deduped) == 2, f"Dedup self-test failed: skipped={skipped}, kept={len(deduped)}"
+    assert skipped == 2 and len(deduped) == 2, f"Dedup self-test failed: skipped={skipped}, kept={len(deduped)}"
 
     mock_verdict = {
         "decision": "accept",
         "confidence": 0.94,
+        "host_evidence": "LLM agent selects web actions across multi-step browser episodes.",
+        "wm_evidence": "Learned state-delta guardrail forecasts irreversible transitions before execution.",
         "rationale": "Meets both criteria: LLM host + predictive state-delta guardrail.",
         "short_name": "DryRunWM",
         "scope_group": "method_system",
@@ -999,7 +1034,7 @@ def main() -> int:
     )
     parser.add_argument("--days", type=int, default=3, help="Lookback window in days for arXiv/OpenAlex/Crossref queries.")
     parser.add_argument("--max-results", type=int, default=60, help="Maximum arXiv records to fetch per run.")
-    parser.add_argument("--min-confidence", type=float, default=0.75, help="Minimum LLM confidence to auto-stage in Draft PR.")
+    parser.add_argument("--min-confidence", type=float, default=0.85, help="Minimum LLM confidence to auto-sync (precision-first default: 0.85).")
     parser.add_argument(
         "--request-interval",
         type=float,
@@ -1057,10 +1092,17 @@ def main() -> int:
 
         conf = float(verdict.get("confidence", 0.0))
         rat = re.sub(r"\s+", " ", str(verdict.get("rationale", ""))).strip()
+        host_ev = re.sub(r"\s+", " ", str(verdict.get("host_evidence", ""))).strip()
+        wm_ev = re.sub(r"\s+", " ", str(verdict.get("wm_evidence", ""))).strip()
         if verdict.get("decision") != "accept" or conf < args.min_confidence:
             msg = f"Rejected (conf={conf:.2f}, {used_mode}): {rat}"
             rejected_log.append((c, msg))
             print(f"  [REJECT {conf:.2f} | {used_mode}] {cid} — {c['title'][:75]} | {rat[:140]}")
+            continue
+        if len(host_ev) < 12 or len(wm_ev) < 12:
+            msg = f"Rejected (missing explicit host/WM evidence, conf={conf:.2f}, {used_mode}): {rat}"
+            rejected_log.append((c, msg))
+            print(f"  [REJECT-UNGND {conf:.2f} | {used_mode}] {cid} — {c['title'][:75]} | Missing concrete host/WM evidence")
             continue
 
         # Anti-hallucination deterministic metadata verification:

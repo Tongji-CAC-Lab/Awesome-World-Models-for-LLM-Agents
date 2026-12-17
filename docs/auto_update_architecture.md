@@ -60,10 +60,10 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
 
 ## 3. Prompt & Schema Engineering Safeguards
 
-1. **Explicit Inclusion + Exclusion Anchoring:** The system prompt in `scripts/llm_paper_triage.py` embeds both operational criteria and all four explicit exclusion classes (host-less video generators, non-LLM MBRL, static RAG/memory, offline factories/position drafts).
-2. **Closed-Vocabulary Enum Enforcement:** Every taxonomy field (`axis1_substrate`, `axis2_coupling`, `axis3_consumption`, `domain`, `eval_role`, `scope_group`) is constrained to the exact string enums declared in [`data/schema.json`](../data/schema.json). Any out-of-vocabulary LLM output is automatically discarded before touching `data/papers.json`.
-3. **Confidence Gating:** Candidates below `--min-confidence` (default `0.75`) are logged in the triage report as rejected/borderline rather than staged into the corpus.
-4. **Bibliographic Grounding (Zero Hallucinated Citations):** Title, author array, publication year, and canonical `https://arxiv.org/abs/<id>` URL are always populated deterministically from the official arXiv Atom API XML response—never copied from LLM completions.
+1. **Precision-First Inclusion + Hard-Negative Anchoring:** The system prompt in `scripts/llm_paper_triage.py` prioritizes precision over recall ("when in doubt, reject"), forbids inferring unstated loops, and explicitly blocks six false-positive classes (host-less video generators, reversed-direction human-played world builders such as *JiT-World*, static multi-family VQA/next-frame benchmarks such as *Orderbench*, non-LLM MBRL, static RAG/memory, and offline factories/surveys).
+2. **Mandatory Verbatim Evidence Gate + Confidence Gating:** Every `"accept"` decision must populate concrete `host_evidence` and `wm_evidence` quotes grounded in the abstract and clear `--min-confidence` (default **`0.85`**); manually rejected false positives are persisted in [`data/radar_rejected.json`](../data/radar_rejected.json) so they never re-enter future runs.
+3. **Closed-Vocabulary Enum Enforcement:** Every taxonomy field (`axis1_substrate`, `axis2_coupling`, `axis3_consumption`, `domain`, `eval_role`, `scope_group`) is constrained to the exact string enums declared in [`data/schema.json`](../data/schema.json). Any out-of-vocabulary LLM output is automatically discarded before touching `data/papers.json`.
+4. **Bibliographic Grounding (Zero Hallucinated Citations):** Title, author array, publication year, and canonical URL are always populated deterministically from official arXiv / OpenAlex / Crossref API responses—never copied from LLM completions.
 
 ---
 

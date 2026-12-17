@@ -1,0 +1,12 @@
+{
+  "description": "Maintainer-verified false positives permanently excluded from Automated Paper Radar re-ingestion.",
+  "rejected_arxiv_ids": [
+    "2612.24283",
+    "2612.22951"
+  ],
+  "rejected_dois": [],
+  "notes": {
+    "2612.24283": "Orderbench: static shuffled-frame ordering / single next-frame image benchmark evaluating MLLMs, VLAs, and video models separately with no interactive agent loop (full-text verified 2026-12-17).",
+    "2612.22951": "JiT-World: interactive video world generator built for human exploration where coding agents author 3D boxes/NPC scripts rather than consuming world-model predictions for sequential agent decision-making (full-text verified 2026-12-17)."
+  }
+}
