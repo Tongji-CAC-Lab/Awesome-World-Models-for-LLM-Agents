@@ -179,15 +179,47 @@ def load_existing_index(papers_path: Path) -> tuple[dict[str, Any], set[str], se
     return data, arxiv_ids, dois, titles
 
 
-def http_get_text(url: str, timeout: int = 25) -> str:
+def http_get_text(url: str, timeout: int = 25, max_retries: int = 3) -> str:
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": f"Awesome-World-Models-for-LLM-Agents/1.0 (mailto:{POLITE_MAILTO})"
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    backoff_seq = (4.0, 10.0, 20.0)
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                ra = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    wait_s = max(3.0, min(float(ra), 45.0)) if ra else backoff_seq[min(attempt, len(backoff_seq) - 1)]
+                except ValueError:
+                    wait_s = backoff_seq[min(attempt, len(backoff_seq) - 1)]
+                print(
+                    f"  [HTTP RETRY] {exc.code} from {urllib.parse.urlparse(url).netloc} — waiting {wait_s:.0f}s (attempt {attempt + 1}/{max_retries})",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                wait_s = backoff_seq[min(attempt, len(backoff_seq) - 1)]
+                print(
+                    f"  [HTTP RETRY] network error from {urllib.parse.urlparse(url).netloc} — waiting {wait_s:.0f}s (attempt {attempt + 1}/{max_retries})",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
 
 
 def clean_doi(raw: str) -> str:
@@ -272,8 +304,12 @@ def fetch_arxiv_candidates(query: str, max_results: int, days: int) -> list[dict
             "sortOrder": "descending",
         }
     )
-    xml_text = http_get_text(f"{ARXIV_API_URL}?{params}")
-    entries = parse_arxiv_atom(xml_text)
+    try:
+        xml_text = http_get_text(f"{ARXIV_API_URL}?{params}")
+        entries = parse_arxiv_atom(xml_text)
+    except Exception as exc:
+        print(f"  [WARN] arXiv API fetch failed after retries ({exc}); continuing with other sources.", file=sys.stderr)
+        return []
     cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat()
     return [e for e in entries if not e["published"] or e["published"] >= cutoff]
 
@@ -465,8 +501,12 @@ def verify_arxiv_metadata(arxiv_id: str) -> dict[str, Any] | None:
     clean_id = strip_arxiv_version(arxiv_id)
     if not re.match(r"^\d{4}\.\d{4,5}$", clean_id):
         return None
-    xml_text = http_get_text(f"{ARXIV_API_URL}?id_list={urllib.parse.quote(clean_id)}")
-    parsed = parse_arxiv_atom(xml_text)
+    try:
+        xml_text = http_get_text(f"{ARXIV_API_URL}?id_list={urllib.parse.quote(clean_id)}")
+        parsed = parse_arxiv_atom(xml_text)
+    except Exception as exc:
+        print(f"  [WARN] arXiv metadata re-verify skipped for {clean_id} ({exc}); using fetched API metadata.", file=sys.stderr)
+        return None
     for item in parsed:
         if item["arxiv_id"] == clean_id:
             return item
@@ -1021,8 +1061,13 @@ def main() -> int:
             print(f"  [REJECT {conf:.2f} | {used_mode}] {cid} — {c['title'][:75]} | {rat[:140]}")
             continue
 
-        # Anti-hallucination deterministic metadata verification (arXiv Atom API for arXiv IDs; official API payload for DOI works)
-        verified_meta = (verify_arxiv_metadata(c["arxiv_id"]) or c) if c.get("arxiv_id") else c
+        # Anti-hallucination deterministic metadata verification:
+        # Candidates fetched from source=="arxiv" already carry canonical arXiv Atom XML metadata;
+        # only call arXiv id_list for non-arXiv sources (HF Daily / OpenAlex / Crossref) that expose an arXiv ID.
+        if c.get("arxiv_id") and c.get("source") != "arxiv":
+            verified_meta = verify_arxiv_metadata(c["arxiv_id"]) or c
+        else:
+            verified_meta = c
         if c.get("arxiv_id") and verified_meta is not c:
             verified_meta.setdefault("doi", c.get("doi", ""))
             verified_meta.setdefault("venue", c.get("venue", f"arXiv {verified_meta['year']}"))
