@@ -40,6 +40,7 @@ SURVEY_ANALYSIS_PATH = REPO_ROOT / "docs" / "survey_analysis.md"
 
 REPO_SLUG = "Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents"
 PAGES_URL = "https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/"
+PREPRINT_URL = "https://www.preprints.org/manuscript/202612.1878"
 
 NON_TEXT_SUBSTRATES = {
     "Pixel / Video Rollouts",
@@ -586,7 +587,7 @@ def render_table1_matrix(surveys_data: dict[str, Any]) -> list[str]:
             last_group = grp_label
         v_str = s.get("table1_venue") or f"{s['venue']} {s['year']}"
         label = (
-            f"**{s['citation']}**"
+            f"[**{s['citation']}**]({s['url']}) ({v_str})"
             if s["id"] == "this_survey"
             else f"[{s['citation']}]({s['url']}) ({v_str})"
         )
@@ -682,6 +683,7 @@ def generate_readme(
         "</a>",
         "",
         "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) "
+        f"[![Preprint](https://img.shields.io/badge/Preprint-Preprints.org-b84a27?style=flat-square)]({PREPRINT_URL}) "
         f"[![Audited Papers](https://img.shields.io/badge/Papers-{n_verified}-1d6f72?style=flat-square)](#latest-papers) "
         + pending_badge
         + f"[![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)]({PAGES_URL}) "
@@ -722,11 +724,22 @@ def generate_readme(
         "- **`[2026-12-09]`** Full-text corpus update synced with the revised manuscript (**`N = 441` full-text verified papers**: `371` method systems + `70` evaluation studies; `181` peer-reviewed + `260` preprints; 8 new full-text additions after excluding abstract-triage candidates *HAWM* and *GridWorld-VLM* under C1), updated **`147`-configuration transfer audit** (`580` placements), refreshed all figures, and upgraded Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.",
         "- **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.",
         "- **`[Automation]`** Enabled a daily (`08:47 BJT / 00:47 UTC`) GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv, HuggingFace Daily, OpenAlex, and Crossref papers (all keyless/free) and auto-syncs validated additions to `main` (paper list only; auto-added entries are pinned at the top of each list in muted gray as `[Auto-Pending]` until full-text verified).",
-        "- **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).",
+        f"- **`[Preprint]`** Companion survey preprint is now available on **[Preprints.org (202612.1878)]({PREPRINT_URL})**. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).",
         "",
         "## Citation",
         "",
-        "*Our companion survey preprint is forthcoming — BibTeX will be updated here once the preprint is available.*",
+        f"If you find our survey or this curated repository helpful, please consider citing our [companion preprint]({PREPRINT_URL}):",
+        "",
+        "```bibtex",
+        "@article{li2026worldmodels,",
+        "  title   = {World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence},",
+        "  author  = {Li, Yishuo and Zhang, Qi and Wang, Cong and Hu, Liang and Ren, Yunfan and Zhu, Lei and Shen, Heng Tao},",
+        "  journal = {Preprints},",
+        "  year    = {2026},",
+        "  note    = {Preprints.org manuscript 202612.1878},",
+        f"  url     = {{{PREPRINT_URL}}}",
+        "}",
+        "```",
         "",
         "---",
         "",

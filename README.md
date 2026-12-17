@@ -9,7 +9,7 @@
   </picture>
 </a>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Audited Papers](https://img.shields.io/badge/Papers-460-1d6f72?style=flat-square)](#latest-papers) [![Auto-Pending](https://img.shields.io/badge/Auto--Pending-+4-656d76?style=flat-square)](#auto-pending) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Preprint](https://img.shields.io/badge/Preprint-Preprints.org-b84a27?style=flat-square)](https://www.preprints.org/manuscript/202612.1878) [![Audited Papers](https://img.shields.io/badge/Papers-460-1d6f72?style=flat-square)](#latest-papers) [![Auto-Pending](https://img.shields.io/badge/Auto--Pending-+4-656d76?style=flat-square)](#auto-pending) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
 
 **460 full-text audited papers** (`388` method systems + `72` evaluation studies | **183** peer-reviewed, **277** preprints) + **4 auto-pending** | **Last updated:** `2026-12-17`
 
@@ -42,11 +42,22 @@ A continuously updated reading list of empirical research on **world models for 
 - **`[2026-12-09]`** Full-text corpus update synced with the revised manuscript (**`N = 441` full-text verified papers**: `371` method systems + `70` evaluation studies; `181` peer-reviewed + `260` preprints; 8 new full-text additions after excluding abstract-triage candidates *HAWM* and *GridWorld-VLM* under C1), updated **`147`-configuration transfer audit** (`580` placements), refreshed all figures, and upgraded Li et al. (*Bridging the Agent-World Gap*) to **IEEE TSMC 2026**.
 - **`[2026-12-05]`** Released the structured **433-paper survey corpus** ([`data/papers.json`](data/papers.json)) and **145-configuration transfer audit** (upgraded to `147` on `2026-12-09`), organized both **chronologically** and **by taxonomy**.
 - **`[Automation]`** Enabled a daily (`08:47 BJT / 00:47 UTC`) GitHub Actions **LLM Paper Radar** ([`docs/auto_update_architecture.md`](docs/auto_update_architecture.md)) that triages new arXiv, HuggingFace Daily, OpenAlex, and Crossref papers (all keyless/free) and auto-syncs validated additions to `main` (paper list only; auto-added entries are pinned at the top of each list in muted gray as `[Auto-Pending]` until full-text verified).
-- **`[Companion]`** Companion paper preprint is forthcoming. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).
+- **`[Preprint]`** Companion survey preprint is now available on **[Preprints.org (202612.1878)](https://www.preprints.org/manuscript/202612.1878)**. Contributions, missing papers, and venue updates are always welcome via [Issue](.github/ISSUE_TEMPLATE/submit-paper.yml) or [PR](CONTRIBUTING.md).
 
 ## Citation
 
-*Our companion survey preprint is forthcoming — BibTeX will be updated here once the preprint is available.*
+If you find our survey or this curated repository helpful, please consider citing our [companion preprint](https://www.preprints.org/manuscript/202612.1878):
+
+```bibtex
+@article{li2026worldmodels,
+  title   = {World Models in LLM-Based Agents: Substrates, Coupling, Consumption, and Evidence},
+  author  = {Li, Yishuo and Zhang, Qi and Wang, Cong and Hu, Liang and Ren, Yunfan and Zhu, Lei and Shen, Heng Tao},
+  journal = {Preprints},
+  year    = {2026},
+  note    = {Preprints.org manuscript 202612.1878},
+  url     = {https://www.preprints.org/manuscript/202612.1878}
+}
+```
 
 ---
 
@@ -1320,7 +1331,7 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | [Zhang et al.](https://doi.org/10.1145/3794858) (CSUR'26) | ● | – | – | – | – | – | – | ● | ◐ | ◐ |
 | [Hou et al.; Geng et al.](https://doi.org/10.1177/02783649261488980) (IJRR'26; Prepr.'26) | – | – | ● | ● | ●<sup>◇</sup> | ◐ | ◐ | – | ● | – |
 | [Chu et al.; Li et al.](https://arxiv.org/abs/2604.22748) (Prepr.'26) | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | ● | ● |
-| **Li et al. (This Survey)** | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| [**Li et al. (This Survey)**](https://www.preprints.org/manuscript/202612.1878) (Prepr.'26) | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 
 <sub><sup>&#42;</sup>Li et al. (2026) restrict exposed transition interfaces to text. <sup>†</sup>Chen et al. (2026) cover 2D GUIs rather than 3D physical scenes. <sup>‡</sup>Huang et al. (2026) adopt a builder-centric rather than consumer-centric lens. <sup>◇</sup>Coupling rating reflects non-LLM robotic/VLA controllers.</sub>
 

@@ -89,7 +89,7 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | [Zhang et al.](https://doi.org/10.1145/3794858) (CSUR'26) | ● | – | – | – | – | – | – | ● | ◐ | ◐ |
 | [Hou et al.; Geng et al.](https://doi.org/10.1177/02783649261488980) (IJRR'26; Prepr.'26) | – | – | ● | ● | ●<sup>◇</sup> | ◐ | ◐ | – | ● | – |
 | [Chu et al.; Li et al.](https://arxiv.org/abs/2604.22748) (Prepr.'26) | ◐ | ● | ● | ● | ◐ | ◐ | ◐ | ● | ● | ● |
-| **Li et al. (This Survey)** | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| [**Li et al. (This Survey)**](https://www.preprints.org/manuscript/202612.1878) (Prepr.'26) | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 
 <sub><sup>&#42;</sup>Li et al. (2026) restrict exposed transition interfaces to text. <sup>†</sup>Chen et al. (2026) cover 2D GUIs rather than 3D physical scenes. <sup>‡</sup>Huang et al. (2026) adopt a builder-centric rather than consumer-centric lens. <sup>◇</sup>Coupling rating reflects non-LLM robotic/VLA controllers.</sub>
 
