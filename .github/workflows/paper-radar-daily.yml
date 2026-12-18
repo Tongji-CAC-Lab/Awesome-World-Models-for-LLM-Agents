@@ -1,9 +1,7 @@
 name: Agent Paper Radar (Auto-Sync)
 
 on:
-  schedule:
-    # Runs daily at 00:47 UTC = 08:47 Beijing Time (UTC+8), off the :00 peak to avoid GitHub cron drops
-    - cron: "47 0 * * *"
+  # Triggered daily at 09:00 Beijing Time (UTC+8) via external workflow_dispatch scheduler
   workflow_dispatch:
     inputs:
       days:

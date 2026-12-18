@@ -84,7 +84,7 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
 ## 5. Governance: Validated Auto-Sync & Top-Pinned Pending-Review Gray Styling
 
 In [`.github/workflows/paper-radar-daily.yml`](../.github/workflows/paper-radar-daily.yml):
-- The workflow runs **daily at 00:47 UTC (08:47 Beijing Time, UTC+8)** — intentionally off the `:00` top-of-hour peak to avoid GitHub Actions cron drops — with `LLM_REASONING_EFFORT=max` (auto-falling back gracefully on non-reasoning endpoints) and exits cleanly with zero commits if no novel high-confidence papers are found.
+- The workflow runs **daily at 09:00 Beijing Time (UTC+8)** (dispatched deterministically via `workflow_dispatch` to avoid GitHub's best-effort `on: schedule` queue drops) with `LLM_REASONING_EFFORT=max` (auto-falling back gracefully on non-reasoning endpoints) and exits cleanly with zero commits if no novel high-confidence papers are found.
 - It updates **only the paper list** (`data/papers.json` and auto-generated Markdown views) without modifying full-text audit artifacts (`data/transfer_audit_151.json`, `data/surveys.json`, or figures).
 - Every newly staged paper is tagged `"review_status": "auto_pending"`, rendered in **muted gray** and **pinned at the very top** of every chronological and category list in both `README.md` / `docs/by_*.md` and the Web Paper Explorer (`docs/index.html`) until maintainers complete a full-text check and promote it to `"verified"`.
 - After `scripts/validate_data.py` passes with 0 errors, the workflow commits and pushes directly to `main` (updating `README.md` and the live Web Explorer immediately) while publishing the full Accepted / Rejected audit table to the GitHub Actions run Summary page.
