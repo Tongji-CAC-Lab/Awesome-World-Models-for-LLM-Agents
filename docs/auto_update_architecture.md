@@ -1,6 +1,6 @@
 # Automated Paper Radar Architecture: LLM Triage Agent → Validated Auto-Sync to `main`
 
-This document explains why naive keyword scrapers break down on *"world model"* literature and details the production architecture implemented in [`scripts/llm_paper_triage.py`](../scripts/llm_paper_triage.py) and [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml).
+This document explains why naive keyword scrapers break down on *"world model"* literature and details the production architecture implemented in [`scripts/llm_paper_triage.py`](../scripts/llm_paper_triage.py) and [`.github/workflows/paper-radar-daily.yml`](../.github/workflows/paper-radar-daily.yml).
 
 ---
 
@@ -83,7 +83,7 @@ Conversely, strict narrow keywords miss valid studies that never put `"world mod
 
 ## 5. Governance: Validated Auto-Sync & Top-Pinned Pending-Review Gray Styling
 
-In [`.github/workflows/agent-paper-radar.yml`](../.github/workflows/agent-paper-radar.yml):
+In [`.github/workflows/paper-radar-daily.yml`](../.github/workflows/paper-radar-daily.yml):
 - The workflow runs **daily at 00:47 UTC (08:47 Beijing Time, UTC+8)** — intentionally off the `:00` top-of-hour peak to avoid GitHub Actions cron drops — with `LLM_REASONING_EFFORT=max` (auto-falling back gracefully on non-reasoning endpoints) and exits cleanly with zero commits if no novel high-confidence papers are found.
 - It updates **only the paper list** (`data/papers.json` and auto-generated Markdown views) without modifying full-text audit artifacts (`data/transfer_audit_151.json`, `data/surveys.json`, or figures).
 - Every newly staged paper is tagged `"review_status": "auto_pending"`, rendered in **muted gray** and **pinned at the very top** of every chronological and category list in both `README.md` / `docs/by_*.md` and the Web Paper Explorer (`docs/index.html`) until maintainers complete a full-text check and promote it to `"verified"`.

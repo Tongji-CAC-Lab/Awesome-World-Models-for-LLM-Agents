@@ -96,4 +96,4 @@ git add . && git commit -m "feat: companion corpus release for ACM CSUR world mo
 git remote add origin https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents.git && git push -u origin main
 ```
 
-After pushing, enable repository secrets (`OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`) and optional repository variables (`LLM_PROVIDER`, `LLM_MODEL`) under **Settings → Secrets and variables → Actions** to activate the scheduled Draft PR radar in [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml).
+After pushing, enable repository secrets (`OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`) and optional repository variables (`LLM_PROVIDER`, `LLM_MODEL`) under **Settings → Secrets and variables → Actions** to activate the scheduled Draft PR radar in [`.github/workflows/paper-radar-daily.yml`](.github/workflows/paper-radar-daily.yml).

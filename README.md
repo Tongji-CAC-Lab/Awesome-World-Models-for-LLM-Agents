@@ -1363,7 +1363,7 @@ Contributions of new empirical papers, missing links, or peer-reviewed venue upd
 
 - **No-Code Submission:** Open a [Paper Submission Issue](.github/ISSUE_TEMPLATE/submit-paper.yml).
 - **Pull Request:** Add one entry to [`data/papers.json`](data/papers.json), then run `python -X utf8 scripts/build_readme.py` and `python -X utf8 scripts/validate_data.py`. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
-- **Daily LLM Paper Radar (08:47 BJT):** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/agent-paper-radar.yml`](.github/workflows/agent-paper-radar.yml), auto-syncing validated new papers directly to `main` pinned at the top of each list in muted gray (`[Auto-Pending]`) until maintainer full-text verification (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).
+- **Daily LLM Paper Radar (08:47 BJT):** Powered by [`scripts/llm_paper_triage.py`](scripts/llm_paper_triage.py) + [`.github/workflows/paper-radar-daily.yml`](.github/workflows/paper-radar-daily.yml), auto-syncing validated new papers directly to `main` pinned at the top of each list in muted gray (`[Auto-Pending]`) until maintainer full-text verification (architecture: [docs/auto_update_architecture.md](docs/auto_update_architecture.md)).
 
 ## Star History
 
