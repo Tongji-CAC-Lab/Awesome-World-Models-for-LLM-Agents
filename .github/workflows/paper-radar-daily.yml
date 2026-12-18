@@ -4,9 +4,6 @@ on:
   schedule:
     # Runs daily at 00:47 UTC = 08:47 Beijing Time (UTC+8), off the :00 peak to avoid GitHub cron drops
     - cron: "47 0 * * *"
-    # Temporary live verification slots (removed immediately after schedule trigger is verified)
-    - cron: "17 4 * * *"
-    - cron: "27 4 * * *"
   workflow_dispatch:
     inputs:
       days:
