@@ -2,12 +2,12 @@
 
 # Papers by Coupling Topology (Axis II)
 
-Complete **460 (+4)-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-17`; `(+k)` = auto-pending). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+5)-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-20`; `(+k)` = auto-pending). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 | Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |
 | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
 | **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 287 (+2) | [Browse](#decoupled-external-engine) |
-| **Shared-Backbone Loop** | `φ = θ` | Medium | High (in-context tokens) | Medium (shared priors) | 102 | [Browse](#shared-backbone-loop) |
+| **Shared-Backbone Loop** | `φ = θ` | Medium | High (in-context tokens) | Medium (shared priors) | 102 (+1) | [Browse](#shared-backbone-loop) |
 | **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 50 (+2) | [Browse](#deployment-free-internalized) |
 | **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Medium | Adaptive / gated | Medium (coupled drift) | 21 | [Browse](#hybrid-co-evolution) |
 
@@ -311,12 +311,13 @@ Complete **460 (+4)-paper catalog** grouped by how world model `M_phi` and host 
 
 <a id="shared-backbone-loop"></a>
 
-## Shared-Backbone Loop (102 papers)
+## Shared-Backbone Loop (102 (+1) papers)
 
 > **Binding:** `φ = θ` | Single LLM/VLM prompted or structured to simulate transitions and select actions in one context loop.
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{UniPLM: Unified Physical Language}}$ $\color{#656d76}{\textsf{Model for Autonomous Driving}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Driving}}$ | $\color{#656d76}{\textsf{UniPLM unifies future scene}}$ $\color{#656d76}{\textsf{generation, world-prior injection, and}}$ $\color{#656d76}{\textsf{trajectory planning in a}}$ $\color{#656d76}{\textsf{1B VLM for closed-loop}}$ $\color{#656d76}{\textsf{autonomous driving.}}$ | [arXiv](https://arxiv.org/abs/2612.28074) |
 | 2026.12 | **WorldAA**: A Unified Framework for World Model Evaluation and Capability Analysis | arXiv | Implicit Probe | Benchmarks | Unified evaluation framework and toolkit benchmarking 20 foundation, VLA, world-action, and video world models across 24 benchmarks and eight capability dimensions, decoupling understanding from execution utility. | [arXiv](https://arxiv.org/abs/2612.13258) |
 | 2026.11 | Four Logged Interactions for Control of New Shapes: A Frozen Vision-Language Model Meets Latent World Models | arXiv | Struct. Text | Embodied / VLN | We study how a frozen vision-language model uses a small record of physical experience to control objects beyond those in the record. | [arXiv](https://arxiv.org/abs/2611.41017) |
 | 2026.11 | **ActField**: Learning Action Effects as Continuous-Time Latent Dynamics | arXiv | Latent | Embodied / VLN | We introduce ActField, a continuous-time JEPA world model that explicitly models latent state evolution through an action-conditioned vector field integrated over physical time. | [arXiv](https://arxiv.org/abs/2611.30659) |

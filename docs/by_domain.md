@@ -2,12 +2,12 @@
 
 # Papers by Interactive World Domain
 
-Complete **460 (+4)-paper catalog** grouped by application domain (cutoff `2026-12-17`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+5)-paper catalog** grouped by application domain (cutoff `2026-12-20`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
 - **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84)
-- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97 (+3)) | [Autonomous Driving](#autonomous-driving) (6 (+1))
+- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97 (+3)) | [Autonomous Driving](#autonomous-driving) (6 (+2))
 - **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (55) | [Scientific & Clinical](#scientific-clinical) (22)
 - **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (96)
 
@@ -224,7 +224,7 @@ Complete **460 (+4)-paper catalog** grouped by application domain (cutoff `2026-
 | 2023.05 | **ByteSized32**: A Corpus and Challenge Task for Generating Task-Specific World Models Expressed as Text Games | EMNLP 2023 | Code / PDDL | External | Benchmarks LLM synthesis of executable Python text-game simulators from natural-language task specifications. | [arXiv](https://arxiv.org/abs/2305.14879) |
 | 2023.04 | Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions | arXiv | Implicit Probe | Shared Loop | Precisely, ChatGPT can not construct the world model by playing the game or even reading the game manual; it may fail to leverage the world knowledge that it already has... | [arXiv](https://arxiv.org/abs/2304.02868) |
 
-## Physical & Embodied Worlds (103 (+4) papers)
+## Physical & Embodied Worlds (103 (+5) papers)
 
 <a id="embodied-robotics-vln"></a>
 
@@ -337,12 +337,13 @@ Complete **460 (+4)-paper catalog** grouped by application domain (cutoff `2026-
 
 <a id="autonomous-driving"></a>
 
-### Autonomous Driving (6 (+1) papers)
+### Autonomous Driving (6 (+2) papers)
 
 > **Trained WMs:** 5 (83%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** BEV / layer-wise visual latents | **Bottleneck:** Millisecond control latency, interactive traffic
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{UniPLM: Unified Physical Language}}$ $\color{#656d76}{\textsf{Model for Autonomous Driving}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Shared Loop}}$ | $\color{#656d76}{\textsf{UniPLM unifies future scene}}$ $\color{#656d76}{\textsf{generation, world-prior injection, and}}$ $\color{#656d76}{\textsf{trajectory planning in a}}$ $\color{#656d76}{\textsf{1B VLM for closed-loop}}$ $\color{#656d76}{\textsf{autonomous driving.}}$ | [arXiv](https://arxiv.org/abs/2612.28074) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{A Declared World as}}$ $\color{#656d76}{\textsf{a Guard for Self-Driving:}}$ $\color{#656d76}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#656d76}{\textsf{Whose Signal Cannot Be}}$ $\color{#656d76}{\textsf{Read}}$ | $\color{#656d76}{\textsf{Preprint 2026}}$ | $\color{#656d76}{\textsf{Code / PDDL}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{A rule-based declared world}}$ $\color{#656d76}{\textsf{infers hidden right-of-way permissions}}$ $\color{#656d76}{\textsf{from traffic motion and}}$ $\color{#656d76}{\textsf{guards language-model driving decisions}}$ $\color{#656d76}{\textsf{at unreadable-signal junctions.}}$ | [DOI](https://doi.org/10.20944/preprints202612.1600.v1) |
 | 2026.12 | **DriveVerse**: Agentic Driving World Modeling for Generation, Simulation and Evaluation | arXiv | Pixel / Video | External | Orchestrates three LLM agents, a 60 Hz traffic engine, and multi-view video generation to synthesize 90 solvable Waymo safety-critical scenarios where 8 VLM/VLA drivers score 20-50%. | [arXiv](https://arxiv.org/abs/2612.17071) |
 | 2026.11 | **Jev with Foresight**: Safe Language-Guided Autonomous Driving via a Language World Model | arXiv | Struct. Text | External | We present Jev-AD, which pairs Jev, a typed decision model that answers predefined questions with probabilities, not generated text, with a language world model that predicts for every... | [arXiv](https://arxiv.org/abs/2611.05448) |

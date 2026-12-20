@@ -2,12 +2,12 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of **388 (+4) method systems** plus **72 dedicated evaluation & probing studies** (cutoff `2026-12-17`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of **388 (+5) method systems** plus **72 dedicated evaluation & probing studies** (cutoff `2026-12-20`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
 - [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+2) active papers)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+3) active papers)
 - [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 (+1) active papers)
 - [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (163 (+2) active papers)
 - [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 dedicated studies)
@@ -99,12 +99,13 @@ Multi-label view of **388 (+4) method systems** plus **72 dedicated evaluation &
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (255 (+2) papers)
+## Deliberative Foresight & Search (255 (+3) papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{UniPLM: Unified Physical Language}}$ $\color{#656d76}{\textsf{Model for Autonomous Driving}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Shared Loop}}$ | $\color{#656d76}{\textsf{Driving}}$ | [arXiv](https://arxiv.org/abs/2612.28074) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.24933) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.23627) |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |

@@ -11,15 +11,15 @@
       "Heng Tao Shen"
     ],
     "affiliation": "Tongji University",
-    "corpus_cutoff": "2026-12-17",
+    "corpus_cutoff": "2026-12-20",
     "schema_version": "1.0.0",
-    "total_papers": 464,
-    "method_systems": 392,
+    "total_papers": 465,
+    "method_systems": 393,
     "evaluation_studies": 72,
     "peer_reviewed": 183,
-    "preprints": 281,
+    "preprints": 282,
     "verified_non_text_studies": 57,
-    "non_text_substrate_total": 89,
+    "non_text_substrate_total": 90,
     "trained_world_models": 218,
     "cited_in_survey_core": 143,
     "total_bib_references": 186,
@@ -16517,6 +16517,42 @@
       "added_date": "2026-12-17",
       "review_status": "auto_pending",
       "published_date": "2026-12"
+    },
+    {
+      "id": "arxiv:2612.28074",
+      "title": "UniPLM: Unified Physical Language Model for Autonomous Driving",
+      "short_name": "UniPLM",
+      "authors": [
+        "Weixuan Qiao",
+        "Zichao Dong",
+        "Xiaolu Liu",
+        "Xin Zhan",
+        "Junbo Chen",
+        "Jianke Zhu"
+      ],
+      "year": 2026,
+      "venue": "arXiv 2026",
+      "pub_track": "preprint",
+      "url": "https://arxiv.org/abs/2612.28074",
+      "arxiv_id": "2612.28074",
+      "doi": "",
+      "scope_group": "method_system",
+      "cited_in_survey": false,
+      "bib_key": null,
+      "flagship": false,
+      "non_text_verified": false,
+      "axis1_substrate": "Pixel / Video Rollouts",
+      "axis2_coupling": "Shared-Backbone Loop",
+      "axis3_consumption": [
+        "Deliberative Foresight & Search"
+      ],
+      "domain_group": "Physical & Embodied Worlds",
+      "domain": "Autonomous Driving",
+      "eval_role": "closed_loop_utility",
+      "summary": "UniPLM unifies future scene generation, world-prior injection, and trajectory planning in a 1B VLM for closed-loop autonomous driving.",
+      "added_date": "2026-12-20",
+      "review_status": "auto_pending",
+      "published_date": "2026-12-17"
     }
   ]
 }
