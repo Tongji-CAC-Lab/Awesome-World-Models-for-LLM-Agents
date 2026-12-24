@@ -2,23 +2,24 @@
 
 # Papers by Coupling Topology (Axis II)
 
-Complete **460 (+5)-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-20`; `(+k)` = auto-pending). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+7)-paper catalog** grouped by how world model `M_phi` and host policy `pi_theta` are bound (cutoff `2026-12-24`; `(+k)` = auto-pending). Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 | Coupling Topology | Parameter Binding | Modularity | Test-Time WM Cost | Attribution | Papers | Jump |
 | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
-| **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 287 (+2) | [Browse](#decoupled-external-engine) |
+| **Decoupled External Engine** | `φ ∩ θ = ∅` | High | External call / sim. latency | High (clean ablation) | 287 (+3) | [Browse](#decoupled-external-engine) |
 | **Shared-Backbone Loop** | `φ = θ` | Medium | High (in-context tokens) | Medium (shared priors) | 102 (+1) | [Browse](#shared-backbone-loop) |
-| **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 50 (+2) | [Browse](#deployment-free-internalized) |
+| **Deployment-Free Internalized** | `φ → θ` | Low | Zero extra WM calls | Low (weight entangled) | 50 (+3) | [Browse](#deployment-free-internalized) |
 | **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Medium | Adaptive / gated | Medium (coupled drift) | 21 | [Browse](#hybrid-co-evolution) |
 
 <a id="decoupled-external-engine"></a>
 
-## Decoupled External Engine (287 (+2) papers)
+## Decoupled External Engine (287 (+3) papers)
 
 > **Binding:** `φ ∩ θ = ∅` | External video, 3D/physics, code sandbox, belief tracker, or separate predictor queried via API/tool.
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Rehearsal: Scalable World Model-Based}}$ $\color{#656d76}{\textsf{Reinforcement Learning for Embodied}}$ $\color{#656d76}{\textsf{Intelligence}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | $\color{#656d76}{\textsf{Rehearsal: distributed offline MBRL}}$ $\color{#656d76}{\textsf{framework pairing a 5,000-hour}}$ $\color{#656d76}{\textsf{action-conditioned robot world model}}$ $\color{#656d76}{\textsf{(Saros) with rubric-guided rollouts}}$ $\color{#656d76}{\textsf{(RIMPO) to post-train VLA}}$ $\color{#656d76}{\textsf{policies.}}$ | [arXiv](https://arxiv.org/abs/2612.34257) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | $\color{#656d76}{\textsf{RoboPRM is an architecture-agnostic}}$ $\color{#656d76}{\textsf{progress ranking model trained}}$ $\color{#656d76}{\textsf{on counterfactual rollouts that}}$ $\color{#656d76}{\textsf{scores world-model candidate futures}}$ $\color{#656d76}{\textsf{to steer robot policies}}$ $\color{#656d76}{\textsf{at test time.}}$ | [arXiv](https://arxiv.org/abs/2612.23627) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{A Declared World as}}$ $\color{#656d76}{\textsf{a Guard for Self-Driving:}}$ $\color{#656d76}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#656d76}{\textsf{Whose Signal Cannot Be}}$ $\color{#656d76}{\textsf{Read}}$ | $\color{#656d76}{\textsf{Preprint 2026}}$ | $\color{#656d76}{\textsf{Code / PDDL}}$ | $\color{#656d76}{\textsf{Driving}}$ | $\color{#656d76}{\textsf{A rule-based declared world}}$ $\color{#656d76}{\textsf{infers hidden right-of-way permissions}}$ $\color{#656d76}{\textsf{from traffic motion and}}$ $\color{#656d76}{\textsf{guards language-model driving decisions}}$ $\color{#656d76}{\textsf{at unreadable-signal junctions.}}$ | [DOI](https://doi.org/10.20944/preprints202612.1600.v1) |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | Code / Tools | Reconstructs enterprise manuals into a System Functional Graph and executable FastAPI/SQLite/MCP sandbox for GRPO agent training and inference retrieval on EnterpriseArena. | [arXiv](https://arxiv.org/abs/2612.23819) |
@@ -423,12 +424,13 @@ Complete **460 (+5)-paper catalog** grouped by how world model `M_phi` and host 
 
 <a id="deployment-free-internalized"></a>
 
-## Deployment-Free Internalized (50 (+2) papers)
+## Deployment-Free Internalized (50 (+3) papers)
 
 > **Binding:** `φ → θ` | World dynamics distilled into policy weights during training for zero runtime simulator calls.
 
 | Date | Paper | Venue | Substrate | Domain | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Lean World Model: Formal}}$ $\color{#656d76}{\textsf{Theorem Proving with Lean}}$ $\color{#656d76}{\textsf{World Models}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Struct. Text}}$ | $\color{#656d76}{\textsf{Code / Tools}}$ | $\color{#656d76}{\textsf{Trains Qwen3 provers to}}$ $\color{#656d76}{\textsf{predict Lean goal states}}$ $\color{#656d76}{\textsf{and error messages alongside}}$ $\color{#656d76}{\textsf{proof steps, enabling in-response}}$ $\color{#656d76}{\textsf{proof repair and self-error}}$ $\color{#656d76}{\textsf{flagging before Lean verification.}}$ | [arXiv](https://arxiv.org/abs/2612.34760) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | $\color{#656d76}{\textsf{HWM-0 unifies embodied understanding,}}$ $\color{#656d76}{\textsf{visual world prediction, and}}$ $\color{#656d76}{\textsf{task-space action prediction in}}$ $\color{#656d76}{\textsf{one checkpoint trained on}}$ $\color{#656d76}{\textsf{100k hours, enabling closed-loop}}$ $\color{#656d76}{\textsf{robot manipulation.}}$ | [arXiv](https://arxiv.org/abs/2612.24933) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#656d76}{\textsf{is Action Policy Learner}}$ $\color{#656d76}{\textsf{in Latent Space}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | $\color{#656d76}{\textsf{Two-stage framework internalizes a}}$ $\color{#656d76}{\textsf{frozen video world model's}}$ $\color{#656d76}{\textsf{latent states via a}}$ $\color{#656d76}{\textsf{1M-parameter gateway and action}}$ $\color{#656d76}{\textsf{expert for efficient robotic}}$ $\color{#656d76}{\textsf{control without video generation.}}$ | [arXiv](https://arxiv.org/abs/2612.23913) |
 | 2026.12 | **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv | Latent | Games / Plan. | Distills privileged multi-step solver plans into 10 continuous latent tokens with a hard bottleneck and GRPO, reaching 59.6-66.7% on unseen visual puzzles vs 32.1% for text world models. | [arXiv](https://arxiv.org/abs/2612.15943) |

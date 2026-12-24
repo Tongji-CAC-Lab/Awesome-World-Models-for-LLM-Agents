@@ -2,16 +2,16 @@
 
 # Papers by Interactive World Domain
 
-Complete **460 (+5)-paper catalog** grouped by application domain (cutoff `2026-12-20`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Complete **460 (+7)-paper catalog** grouped by application domain (cutoff `2026-12-24`; `(+k)` = auto-pending awaiting full-text verification), with one-sentence summaries. Return to [README.md](../README.md) or browse in the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84)
-- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97 (+3)) | [Autonomous Driving](#autonomous-driving) (6 (+2))
+- **Digital & Software-Mediated Worlds:** [Web / GUI / OS](#web-gui-os) (50) | [Code / SWE / Tools](#code-swe-tools) (50 (+1)) | [Games & Long-Horizon Planning](#games-long-horizon-planning) (84)
+- **Physical & Embodied Worlds:** [Embodied Robotics & VLN](#embodied-robotics-vln) (97 (+4)) | [Autonomous Driving](#autonomous-driving) (6 (+2))
 - **Social, Interactive-User & Scientific Worlds:** [Social & User Simulation](#social-user-simulation) (55) | [Scientific & Clinical](#scientific-clinical) (22)
 - **General Benchmarks & Cross-Domain:** [General Benchmarks & Cross-Domain](#general-benchmarks-cross-domain) (96)
 
-## Digital & Software-Mediated Worlds (184 papers)
+## Digital & Software-Mediated Worlds (184 (+1) papers)
 
 <a id="web-gui-os"></a>
 
@@ -74,12 +74,13 @@ Complete **460 (+5)-paper catalog** grouped by application domain (cutoff `2026-
 
 <a id="code-swe-tools"></a>
 
-### Code / SWE / Tools (50 papers)
+### Code / SWE / Tools (50 (+1) papers)
 
 > **Trained WMs:** 22 (44%) | **V / I / S:** ● / ◐ / – | **Dominant Substrates:** Executable code, schemas, tool traces | **Bottleneck:** Long-tail specs, error-path optimism bias
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Lean World Model: Formal}}$ $\color{#656d76}{\textsf{Theorem Proving with Lean}}$ $\color{#656d76}{\textsf{World Models}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Struct. Text}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Trains Qwen3 provers to}}$ $\color{#656d76}{\textsf{predict Lean goal states}}$ $\color{#656d76}{\textsf{and error messages alongside}}$ $\color{#656d76}{\textsf{proof steps, enabling in-response}}$ $\color{#656d76}{\textsf{proof repair and self-error}}$ $\color{#656d76}{\textsf{flagging before Lean verification.}}$ | [arXiv](https://arxiv.org/abs/2612.34760) |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Reconstructs enterprise manuals into a System Functional Graph and executable FastAPI/SQLite/MCP sandbox for GRPO agent training and inference retrieval on EnterpriseArena. | [arXiv](https://arxiv.org/abs/2612.23819) |
 | 2026.12 | **4DCodeArena**: Benchmarking Coding Agents for Executable 4D World Modeling | arXiv | Code / PDDL | External | Benchmarks 8 frontier coding agents on 158 executable Blender 4D world-modeling tasks with 4,233 hybrid checks, revealing universal physical-causality bottlenecks and negative token scaling. | [arXiv](https://arxiv.org/abs/2612.22564) |
 | 2026.12 | **HarnessWorld**: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses | arXiv | Struct. Text | Co-Evolution | Models agent-harness code edits as state transitions with an online LoRA language world model for multi-step lookahead, outperforming exhaustive search while cutting GPU hours over 42%. | [arXiv](https://arxiv.org/abs/2612.15249) |
@@ -224,16 +225,17 @@ Complete **460 (+5)-paper catalog** grouped by application domain (cutoff `2026-
 | 2023.05 | **ByteSized32**: A Corpus and Challenge Task for Generating Task-Specific World Models Expressed as Text Games | EMNLP 2023 | Code / PDDL | External | Benchmarks LLM synthesis of executable Python text-game simulators from natural-language task specifications. | [arXiv](https://arxiv.org/abs/2305.14879) |
 | 2023.04 | Can Large Language Models Play Text Games Well? Current State-of-the-Art and Open Questions | arXiv | Implicit Probe | Shared Loop | Precisely, ChatGPT can not construct the world model by playing the game or even reading the game manual; it may fail to leverage the world knowledge that it already has... | [arXiv](https://arxiv.org/abs/2304.02868) |
 
-## Physical & Embodied Worlds (103 (+5) papers)
+## Physical & Embodied Worlds (103 (+6) papers)
 
 <a id="embodied-robotics-vln"></a>
 
-### Embodied Robotics & VLN (97 (+3) papers)
+### Embodied Robotics & VLN (97 (+4) papers)
 
 > **Trained WMs:** 53 (55%) | **V / I / S:** – / ● / ● | **Dominant Substrates:** Video rollouts, 3D views, physics, visual latents | **Bottleneck:** 3D occlusion, contact physics, sim-to-real transfer
 
 | Date | Paper | Venue | Substrate | Coupling | Key Contribution | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Rehearsal: Scalable World Model-Based}}$ $\color{#656d76}{\textsf{Reinforcement Learning for Embodied}}$ $\color{#656d76}{\textsf{Intelligence}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Rehearsal: distributed offline MBRL}}$ $\color{#656d76}{\textsf{framework pairing a 5,000-hour}}$ $\color{#656d76}{\textsf{action-conditioned robot world model}}$ $\color{#656d76}{\textsf{(Saros) with rubric-guided rollouts}}$ $\color{#656d76}{\textsf{(RIMPO) to post-train VLA}}$ $\color{#656d76}{\textsf{policies.}}$ | [arXiv](https://arxiv.org/abs/2612.34257) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{HWM-0 unifies embodied understanding,}}$ $\color{#656d76}{\textsf{visual world prediction, and}}$ $\color{#656d76}{\textsf{task-space action prediction in}}$ $\color{#656d76}{\textsf{one checkpoint trained on}}$ $\color{#656d76}{\textsf{100k hours, enabling closed-loop}}$ $\color{#656d76}{\textsf{robot manipulation.}}$ | [arXiv](https://arxiv.org/abs/2612.24933) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#656d76}{\textsf{is Action Policy Learner}}$ $\color{#656d76}{\textsf{in Latent Space}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Two-stage framework internalizes a}}$ $\color{#656d76}{\textsf{frozen video world model's}}$ $\color{#656d76}{\textsf{latent states via a}}$ $\color{#656d76}{\textsf{1M-parameter gateway and action}}$ $\color{#656d76}{\textsf{expert for efficient robotic}}$ $\color{#656d76}{\textsf{control without video generation.}}$ | [arXiv](https://arxiv.org/abs/2612.23913) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{RoboPRM is an architecture-agnostic}}$ $\color{#656d76}{\textsf{progress ranking model trained}}$ $\color{#656d76}{\textsf{on counterfactual rollouts that}}$ $\color{#656d76}{\textsf{scores world-model candidate futures}}$ $\color{#656d76}{\textsf{to steer robot policies}}$ $\color{#656d76}{\textsf{at test time.}}$ | [arXiv](https://arxiv.org/abs/2612.23627) |
