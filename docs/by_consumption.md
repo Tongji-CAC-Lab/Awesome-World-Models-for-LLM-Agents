@@ -2,24 +2,25 @@
 
 # Papers by Agent Consumption Role (Axis III) & Evaluation
 
-Multi-label view of **388 (+7) method systems** plus **72 dedicated evaluation & probing studies** (cutoff `2026-12-24`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
+Multi-label view of **388 (+9) method systems** plus **72 dedicated evaluation & probing studies** (cutoff `2026-12-25`; `(+k)` = auto-pending). Multi-role systems appear under every pathway they activate. Return to [README.md](../README.md) or open the [Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/).
 
 ## Quick Navigation
 
-- [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 active papers)
-- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+4) active papers)
-- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 (+2) active papers)
+- [**Epistemic Grounding & Retrieval**](#epistemic-grounding-and-retrieval) (76 (+1) active papers)
+- [**Deliberative Foresight & Search**](#deliberative-foresight-and-search) (255 (+6) active papers)
+- [**Safety Guardrails & Recovery**](#safety-guardrails-and-recovery) (65 (+4) active papers)
 - [**Training, Surrogate RL & Co-Evolution**](#training-surrogate-rl-and-co-evolution) (163 (+4) active papers)
 - [**Evaluation, Benchmarks & Probes**](#evaluation-benchmarks-and-probes) (72 dedicated studies)
 
 <a id="epistemic-grounding-and-retrieval"></a>
 
-## Epistemic Grounding & Retrieval (76 papers)
+## Epistemic Grounding & Retrieval (76 (+1) papers)
 
 > Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{WorldRUA: Zero-Shot Robot-Use Agents}}$ $\color{#656d76}{\textsf{with a Built-in World}}$ $\color{#656d76}{\textsf{Model}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{3D / Physics}}$ | $\color{#656d76}{\textsf{Shared Loop}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38306) |
 | 2026.12 | **EES**: From Manuals to Worlds: Synthesizing Executable Enterprise Environments for LLM Agents | NeurIPS 2026 Workshop | Code / PDDL | External | Code / Tools | [arXiv](https://arxiv.org/abs/2612.23819) |
 | 2026.12 | **CoMind**: A world-modelling account of long-term theory of mind in humans and machines | arXiv | Belief (H=0) | External | Social / User | [arXiv](https://arxiv.org/abs/2612.22006) |
 | 2026.12 | **Closure**: Treating Reasoning as a Cost in Open-World Agentic Planning | arXiv | Symbolic Graph | External | Games / Plan. | [arXiv](https://arxiv.org/abs/2612.20708) |
@@ -99,12 +100,14 @@ Multi-label view of **388 (+7) method systems** plus **72 dedicated evaluation &
 
 <a id="deliberative-foresight-and-search"></a>
 
-## Deliberative Foresight & Search (255 (+4) papers)
+## Deliberative Foresight & Search (255 (+6) papers)
 
 > Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Action-Risk Halting: Predicting What}}$ $\color{#656d76}{\textsf{Matters: Calibrated Action Risk}}$ $\color{#656d76}{\textsf{for Accepting Latent Forecasts}}$ $\color{#656d76}{\textsf{in Dynamic Robot Manipulation}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38688) |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{WorldRUA: Zero-Shot Robot-Use Agents}}$ $\color{#656d76}{\textsf{with a Built-in World}}$ $\color{#656d76}{\textsf{Model}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{3D / Physics}}$ | $\color{#656d76}{\textsf{Shared Loop}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38306) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Lean World Model: Formal}}$ $\color{#656d76}{\textsf{Theorem Proving with Lean}}$ $\color{#656d76}{\textsf{World Models}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Struct. Text}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Code / Tools}}$ | [arXiv](https://arxiv.org/abs/2612.34760) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{UniPLM: Unified Physical Language}}$ $\color{#656d76}{\textsf{Model for Autonomous Driving}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Shared Loop}}$ | $\color{#656d76}{\textsf{Driving}}$ | [arXiv](https://arxiv.org/abs/2612.28074) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Pixel / Video}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.24933) |
@@ -367,12 +370,14 @@ Multi-label view of **388 (+7) method systems** plus **72 dedicated evaluation &
 
 <a id="safety-guardrails-and-recovery"></a>
 
-## Safety Guardrails & Recovery (65 (+2) papers)
+## Safety Guardrails & Recovery (65 (+4) papers)
 
 > Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery.
 
 | Date | Paper | Venue | Substrate | Coupling | Domain | Link |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Action-Risk Halting: Predicting What}}$ $\color{#656d76}{\textsf{Matters: Calibrated Action Risk}}$ $\color{#656d76}{\textsf{for Accepting Latent Forecasts}}$ $\color{#656d76}{\textsf{in Dynamic Robot Manipulation}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Latent}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38688) |
+| $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{WorldRUA: Zero-Shot Robot-Use Agents}}$ $\color{#656d76}{\textsf{with a Built-in World}}$ $\color{#656d76}{\textsf{Model}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{3D / Physics}}$ | $\color{#656d76}{\textsf{Shared Loop}}$ | $\color{#656d76}{\textsf{Embodied / VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38306) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Lean World Model: Formal}}$ $\color{#656d76}{\textsf{Theorem Proving with Lean}}$ $\color{#656d76}{\textsf{World Models}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{Struct. Text}}$ | $\color{#656d76}{\textsf{Internalized}}$ | $\color{#656d76}{\textsf{Code / Tools}}$ | [arXiv](https://arxiv.org/abs/2612.34760) |
 | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{A Declared World as}}$ $\color{#656d76}{\textsf{a Guard for Self-Driving:}}$ $\color{#656d76}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#656d76}{\textsf{Whose Signal Cannot Be}}$ $\color{#656d76}{\textsf{Read}}$ | $\color{#656d76}{\textsf{Preprint 2026}}$ | $\color{#656d76}{\textsf{Code / PDDL}}$ | $\color{#656d76}{\textsf{External}}$ | $\color{#656d76}{\textsf{Driving}}$ | [DOI](https://doi.org/10.20944/preprints202612.1600.v1) |
 | 2026.12 | **FleetAlign**: Aligning Embodied Multi-Agent Systems against Compounding Gray Failure | arXiv | Belief (H=0) | External | Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.23083) |

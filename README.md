@@ -9,9 +9,9 @@
   </picture>
 </a>
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Preprint](https://img.shields.io/badge/Preprint-Preprints.org-b84a27?style=flat-square)](https://www.preprints.org/manuscript/202612.1878) [![Audited Papers](https://img.shields.io/badge/Papers-460-1d6f72?style=flat-square)](#latest-papers) [![Auto-Pending](https://img.shields.io/badge/Auto--Pending-+7-656d76?style=flat-square)](#auto-pending) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Preprint](https://img.shields.io/badge/Preprint-Preprints.org-b84a27?style=flat-square)](https://www.preprints.org/manuscript/202612.1878) [![Audited Papers](https://img.shields.io/badge/Papers-460-1d6f72?style=flat-square)](#latest-papers) [![Auto-Pending](https://img.shields.io/badge/Auto--Pending-+9-656d76?style=flat-square)](#auto-pending) [![Web Explorer](https://img.shields.io/badge/Web_Explorer-Interactive-1d4f6d?style=flat-square&logo=githubpages&logoColor=white)](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-2d6a4f?style=flat-square)](CONTRIBUTING.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents?style=social)](https://github.com/Tongji-CAC-Lab/Awesome-World-Models-for-LLM-Agents/stargazers)
 
-**460 full-text audited papers** (`388` method systems + `72` evaluation studies | **183** peer-reviewed, **277** preprints) + **7 auto-pending** | **Last updated:** `2026-12-24`
+**460 full-text audited papers** (`388` method systems + `72` evaluation studies | **183** peer-reviewed, **277** preprints) + **9 auto-pending** | **Last updated:** `2026-12-25`
 
 </div>
 
@@ -64,7 +64,7 @@ If you find our survey or this curated repository helpful, please consider citin
 ## Table of Contents
 
 - [**Latest Papers** *(Chronological, newest first)*](#latest-papers)
-  - [**Auto-Triaged — Pending Review** (7)](#auto-pending)
+  - [**Auto-Triaged — Pending Review** (9)](#auto-pending)
   - [**Year 2026** (323)](#year-2026)
   - [**Year 2025** (87)](#year-2025)
   - [**Year 2024** (37)](#year-2024)
@@ -78,8 +78,8 @@ If you find our survey or this curated repository helpful, please consider citin
     - [1.5 Explicit Belief Carriers (55)](#substrate-explicit-belief-carriers)
     - [1.6 Executable Code & PDDL (69 (+1))](#substrate-executable-code-pddl)
     - [1.7 Pixel / Video Rollouts (33 (+3))](#substrate-pixel-video-rollouts)
-    - [1.8 3D / Active-View / Physics (14)](#substrate-3d-active-view-physics)
-    - [1.9 Latent & Visual Features (39 (+2))](#substrate-latent-visual-features)
+    - [1.8 3D / Active-View / Physics (14 (+1))](#substrate-3d-active-view-physics)
+    - [1.9 Latent & Visual Features (39 (+3))](#substrate-latent-visual-features)
     - [1.10 Prompt-Only Implicit Probes (5)](#substrate-prompt-only-implicit-probes)
   - [**2. Coupling Topologies (Axis II)**](#2-coupling-topologies-axis-ii) *(full view: [by_coupling.md](docs/by_coupling.md))*
   - [**3. Agent Consumption Roles (Axis III)**](#3-agent-consumption-roles-axis-iii) *(full view: [by_consumption.md](docs/by_consumption.md))*
@@ -94,21 +94,23 @@ If you find our survey or this curated repository helpful, please consider citin
 
 # Latest Papers
 
-All **460 full-text audited papers** (+ **7 auto-pending** pinned at top in muted gray) sorted chronologically (newest first by `YYYY.MM`). Verified papers follow by year with recent entries expanded by default.
+All **460 full-text audited papers** (+ **9 auto-pending** pinned at top in muted gray) sorted chronologically (newest first by `YYYY.MM`). Verified papers follow by year with recent entries expanded by default.
 
 <a id="auto-pending"></a>
 
-## Auto-Triaged — Pending Full-Text Review (7 papers)
+## Auto-Triaged — Pending Full-Text Review (9 papers)
 
 > Automatically staged by Paper Radar (abstract triage) and rendered in muted gray at the top of every list until maintainers complete full-text PDF verification.
 
-1. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Lean World Model: Formal}}$ $\color{#656d76}{\textsf{Theorem Proving with Lean}}$ $\color{#656d76}{\textsf{World Models}}$ [[paper]](https://arxiv.org/abs/2612.34760)
-2. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Rehearsal: Scalable World Model-Based}}$ $\color{#656d76}{\textsf{Reinforcement Learning for Embodied}}$ $\color{#656d76}{\textsf{Intelligence}}$ [[paper]](https://arxiv.org/abs/2612.34257)
-3. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{UniPLM: Unified Physical Language}}$ $\color{#656d76}{\textsf{Model for Autonomous Driving}}$ [[paper]](https://arxiv.org/abs/2612.28074)
-4. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ [[paper]](https://arxiv.org/abs/2612.24933)
-5. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#656d76}{\textsf{is Action Policy Learner}}$ $\color{#656d76}{\textsf{in Latent Space}}$ [[paper]](https://arxiv.org/abs/2612.23913)
-6. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ [[paper]](https://arxiv.org/abs/2612.23627)
-7. `[2026.12, Preprint 2026]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{A Declared World as}}$ $\color{#656d76}{\textsf{a Guard for Self-Driving:}}$ $\color{#656d76}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#656d76}{\textsf{Whose Signal Cannot Be}}$ $\color{#656d76}{\textsf{Read}}$ [[paper]](https://doi.org/10.20944/preprints202612.1600.v1)
+1. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Action-Risk Halting: Predicting What}}$ $\color{#656d76}{\textsf{Matters: Calibrated Action Risk}}$ $\color{#656d76}{\textsf{for Accepting Latent Forecasts}}$ $\color{#656d76}{\textsf{in Dynamic Robot Manipulation}}$ [[paper]](https://arxiv.org/abs/2612.38688)
+2. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{WorldRUA: Zero-Shot Robot-Use Agents}}$ $\color{#656d76}{\textsf{with a Built-in World}}$ $\color{#656d76}{\textsf{Model}}$ [[paper]](https://arxiv.org/abs/2612.38306)
+3. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Lean World Model: Formal}}$ $\color{#656d76}{\textsf{Theorem Proving with Lean}}$ $\color{#656d76}{\textsf{World Models}}$ [[paper]](https://arxiv.org/abs/2612.34760)
+4. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Rehearsal: Scalable World Model-Based}}$ $\color{#656d76}{\textsf{Reinforcement Learning for Embodied}}$ $\color{#656d76}{\textsf{Intelligence}}$ [[paper]](https://arxiv.org/abs/2612.34257)
+5. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{UniPLM: Unified Physical Language}}$ $\color{#656d76}{\textsf{Model for Autonomous Driving}}$ [[paper]](https://arxiv.org/abs/2612.28074)
+6. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{HWM-0 Technical Report: Scaling}}$ $\color{#656d76}{\textsf{Robot Learning through Unified}}$ $\color{#656d76}{\textsf{World Modeling}}$ [[paper]](https://arxiv.org/abs/2612.24933)
+7. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#656d76}{\textsf{is Action Policy Learner}}$ $\color{#656d76}{\textsf{in Latent Space}}$ [[paper]](https://arxiv.org/abs/2612.23913)
+8. `[arXiv 2026.12]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ [[paper]](https://arxiv.org/abs/2612.23627)
+9. `[2026.12, Preprint 2026]` $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{A Declared World as}}$ $\color{#656d76}{\textsf{a Guard for Self-Driving:}}$ $\color{#656d76}{\textsf{Language-Model Decisions at Junctions}}$ $\color{#656d76}{\textsf{Whose Signal Cannot Be}}$ $\color{#656d76}{\textsf{Read}}$ [[paper]](https://doi.org/10.20944/preprints202612.1600.v1)
 
 <a id="year-2026"></a>
 
@@ -625,8 +627,8 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 | 1.5 | **Explicit Belief Carriers** | 55 | 20 (36%) | 23 | [Browse](#substrate-explicit-belief-carriers) |
 | 1.6 | **Executable Code & PDDL** | 69 (+1) | 17 (25%) | 22 | [Browse](#substrate-executable-code-pddl) |
 | 1.7 | **Pixel / Video Rollouts** | 33 (+3) | 19 (58%) | 10 | [Browse](#substrate-pixel-video-rollouts) |
-| 1.8 | **3D / Active-View / Physics** | 14 | 7 (50%) | 7 | [Browse](#substrate-3d-active-view-physics) |
-| 1.9 | **Latent & Visual Features** | 39 (+2) | 30 (77%) | 11 | [Browse](#substrate-latent-visual-features) |
+| 1.8 | **3D / Active-View / Physics** | 14 (+1) | 7 (50%) | 7 | [Browse](#substrate-3d-active-view-physics) |
+| 1.9 | **Latent & Visual Features** | 39 (+3) | 30 (77%) | 11 | [Browse](#substrate-latent-visual-features) |
 | 1.10 | **Prompt-Only Implicit Probes** | 5 | 0 (0%) | 2 | [Browse](#substrate-prompt-only-implicit-probes) |
 
 <sub><sup>&#42;</sup>Within-row share of papers training a world model and peer-reviewed counts strictly reflect the full-text audited core (`218 / 460 = 47.4%`); `(+k)` denotes auto-pending entries pinned at the top of that section.</sub>
@@ -1159,24 +1161,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-3d-active-view-physics"></a>
 
-### 1.8 3D / Active-View / Physics (14)
+### 1.8 3D / Active-View / Physics (14 (+1))
 
 *Controllable 3D scene renders, novel-viewpoint synthesis, BEV maps, and physics engines.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{WorldRUA: Zero-Shot Robot-Use Agents}}$ $\color{#656d76}{\textsf{with a Built-in World}}$ $\color{#656d76}{\textsf{Model}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{Shared Loop / Embodied}}$ $\color{#656d76}{\textsf{/ VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38306) |
 | **Bri4Dge**: Bridging Agent Reasoning with World Model Prediction through 4D Point Steering | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.19475) |
 | **BodyHarness**: An Efficient Path Toward General-Purpose Humanoid Autonomy | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.16041) |
 | **HS-CVR**: Test-Time Scaling with World Models for Spatial Reasoning | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.13006) |
 | From Views to Worlds: Active Exploration over 3D Worlds for Vision-Language Models | NeurIPS 2026 | 2026.10 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2610.24676) |
 | **ParallelWorld**: Test-Time Scaling for Agentic Embodied Reasoning | arXiv | 2026.08 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2608.22971) |
-| **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving | arXiv | 2026.06 | <kbd>Internalized</kbd> Driving | [arXiv](https://arxiv.org/abs/2606.29879) |
 
 <details>
-<summary><strong>View earlier 8 papers in 3D / Active-View / Physics</strong> (14 papers)</summary>
+<summary><strong>View earlier 9 papers in 3D / Active-View / Physics</strong> (14 (+1) papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **LWDrive**: Layer-Wise World-Model-Guided Vision-Language Model Planning for Autonomous Driving | arXiv | 2026.06 | <kbd>Internalized</kbd> Driving | [arXiv](https://arxiv.org/abs/2606.29879) |
 | **Astra-WM**: Thinking with Imagination: Agentic Visual Spatial Reasoning with World Simulators | NeurIPS 2026 | 2026.06 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2606.06476) |
 | **WorldVLM**: Distilling World Model Imagination into VLMs for Dynamic Spatial Reasoning | ACM MM 2026 | 2026.04 | <kbd>Internalized</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2604.26934) |
 | **WorldMAP**: Bootstrapping Vision-Language Navigation Trajectory Prediction with Generative World Models | arXiv | 2026.04 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2604.07957) |
@@ -1190,24 +1193,25 @@ Complete deduplicated taxonomy view ordered chronologically (newest `YYYY.MM` fi
 
 <a id="substrate-latent-visual-features"></a>
 
-### 1.9 Latent & Visual Features (39 (+2))
+### 1.9 Latent & Visual Features (39 (+3))
 
 *Continuous latent vectors, visual tokens, or compressed thought slots decoded into actions/values.*
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Action-Risk Halting: Predicting What}}$ $\color{#656d76}{\textsf{Matters: Calibrated Action Risk}}$ $\color{#656d76}{\textsf{for Accepting Latent Forecasts}}$ $\color{#656d76}{\textsf{in Dynamic Robot Manipulation}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{External / Embodied /}}$ $\color{#656d76}{\textsf{VLN}}$ | [arXiv](https://arxiv.org/abs/2612.38688) |
 | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{Cosmos-Latent-Policy: Video Foundation Model}}$ $\color{#656d76}{\textsf{is Action Policy Learner}}$ $\color{#656d76}{\textsf{in Latent Space}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{Internalized / Embodied /}}$ $\color{#656d76}{\textsf{VLN}}$ | [arXiv](https://arxiv.org/abs/2612.23913) |
 | $\color{#656d76}{\textsf{[Auto-Pending]}}$ $\color{#656d76}{\textsf{RoboPRM: Knowing How Far}}$ $\color{#656d76}{\textsf{Is Not Knowing Which}}$ $\color{#656d76}{\textsf{Way: Robotics Progress Ranking}}$ $\color{#656d76}{\textsf{Model for Test-Time Steering}}$ | $\color{#656d76}{\textsf{arXiv}}$ | $\color{#656d76}{\textsf{2026.12}}$ | $\color{#656d76}{\textsf{External / Embodied /}}$ $\color{#656d76}{\textsf{VLN}}$ | [arXiv](https://arxiv.org/abs/2612.23627) |
 | **PLAR**: Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles | arXiv | 2026.12 | <kbd>Internalized</kbd> Games / Plan. | [arXiv](https://arxiv.org/abs/2612.15943) |
 | From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making | arXiv | 2026.12 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2612.03548) |
 | **Social-JEPA / LID-Bench**: Imagine, Don't Narrate: The Generative Bottleneck in World Models of Interaction Dynamics | NeurIPS 2026 | 2026.12 | <kbd>External</kbd> Social / User | [arXiv](https://arxiv.org/abs/2612.01242) |
-| **ForeSay**: Reading World-Model Predictions with Language | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
 
 <details>
-<summary><strong>View earlier 35 papers in Latent & Visual Features</strong> (39 (+2) papers)</summary>
+<summary><strong>View earlier 36 papers in Latent & Visual Features</strong> (39 (+3) papers)</summary>
 
 | Paper | Venue | Date | Coupling / Domain | Link |
 | :--- | :--- | :---: | :--- | :---: |
+| **ForeSay**: Reading World-Model Predictions with Language | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.41120) |
 | **AWAM-0**: Agentic World Action Model for Embodied Intelligence | arXiv | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.39553) |
 | **ActField**: Learning Action Effects as Continuous-Time Latent Dynamics | arXiv | 2026.11 | <kbd>Shared Loop</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.30659) |
 | Seeing Together, Acting Apart: Shared Environmental Understanding for Multi-Robot Navigation | NeurIPS 2026 | 2026.11 | <kbd>External</kbd> Embodied / VLN | [arXiv](https://arxiv.org/abs/2611.30310) |
@@ -1266,32 +1270,32 @@ How world model `M_phi` and policy `pi_theta` bind during training and inference
 
 | Coupling Topology | Binding | Test-Time WM Cost | Papers | Full List |
 | :--- | :---: | :--- | :---: | :---: |
-| **Decoupled External Engine** | `φ ∩ θ = ∅` | External call / sim. latency | 287 (+3) | [View](docs/by_coupling.md#decoupled-external-engine) |
-| **Shared-Backbone Loop** | `φ = θ` | High (in-context tokens) | 102 (+1) | [View](docs/by_coupling.md#shared-backbone-loop) |
+| **Decoupled External Engine** | `φ ∩ θ = ∅` | External call / sim. latency | 287 (+4) | [View](docs/by_coupling.md#decoupled-external-engine) |
+| **Shared-Backbone Loop** | `φ = θ` | High (in-context tokens) | 102 (+2) | [View](docs/by_coupling.md#shared-backbone-loop) |
 | **Deployment-Free Internalized** | `φ → θ` | Zero extra WM calls | 50 (+3) | [View](docs/by_coupling.md#deployment-free-internalized) |
 | **Hybrid / Co-Evolution** | `φ ↔ θ (iter./hyb.)` | Adaptive / gated | 21 | [View](docs/by_coupling.md#hybrid-co-evolution) |
 
 ## 3. Agent Consumption Roles (Axis III)
 
-Multi-label classification of the **388 audited method systems** (+ 7 auto-pending) by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.
+Multi-label classification of the **388 audited method systems** (+ 9 auto-pending) by which agent computation predictions rewrite. Browse full listings in **[docs/by_consumption.md](docs/by_consumption.md)**.
 
 | Consumption Pathway | Active Systems | What Predictions Rewrite | Full List |
 | :--- | :---: | :--- | :---: |
-| **Epistemic Grounding & Retrieval** | 76 | Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval. | [View](docs/by_consumption.md#epistemic-grounding-and-retrieval) |
-| **Deliberative Foresight & Search** | 255 (+4) | Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating. | [View](docs/by_consumption.md#deliberative-foresight-and-search) |
-| **Safety Guardrails & Recovery** | 65 (+2) | Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery. | [View](docs/by_consumption.md#safety-guardrails-and-recovery) |
+| **Epistemic Grounding & Retrieval** | 76 (+1) | Tracks hidden state beliefs (`H = 0`), Theory-of-Mind user intent, or forecast keys for memory retrieval. | [View](docs/by_consumption.md#epistemic-grounding-and-retrieval) |
+| **Deliberative Foresight & Search** | 255 (+6) | Evaluates candidate actions via lookahead rollouts, tree search (MCTS/MPC), value ranking, or VoC gating. | [View](docs/by_consumption.md#deliberative-foresight-and-search) |
+| **Safety Guardrails & Recovery** | 65 (+4) | Pre-commit risk vetting, hard policy vetoes, probabilistic runtime monitors, and post-execution error recovery. | [View](docs/by_consumption.md#safety-guardrails-and-recovery) |
 | **Training, Surrogate RL & Co-Evolution** | 163 (+4) | Synthesizes trajectories, serves as a resettable RL sandbox, provides rewards, or internalizes dynamics into weights. | [View](docs/by_consumption.md#training-surrogate-rl-and-co-evolution) |
 
 ## 4. Interactive World Domains
 
-Browse all **460 audited papers** (+ 7 auto-pending) grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.
+Browse all **460 audited papers** (+ 9 auto-pending) grouped by application domain in **[docs/by_domain.md](docs/by_domain.md)**.
 
 | Macro Regime | Domain | Papers | Trained<sup>&#42;</sup> | `V / I / S` | Full List |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | Digital & Software-Mediated Worlds | **Web / GUI / OS** | 50 | 30 (60%) | ◐ / ◐ / ◐ | [View](docs/by_domain.md#web-gui-os) |
 | Digital & Software-Mediated Worlds | **Code / SWE / Tools** | 50 (+1) | 22 (44%) | ● / ◐ / – | [View](docs/by_domain.md#code-swe-tools) |
 | Digital & Software-Mediated Worlds | **Games & Long-Horizon Planning** | 84 | 34 (40%) | ● / – / ◐ | [View](docs/by_domain.md#games-long-horizon-planning) |
-| Physical & Embodied Worlds | **Embodied Robotics & VLN** | 97 (+4) | 53 (55%) | – / ● / ● | [View](docs/by_domain.md#embodied-robotics-vln) |
+| Physical & Embodied Worlds | **Embodied Robotics & VLN** | 97 (+6) | 53 (55%) | – / ● / ● | [View](docs/by_domain.md#embodied-robotics-vln) |
 | Physical & Embodied Worlds | **Autonomous Driving** | 6 (+2) | 5 (83%) | – / ● / ● | [View](docs/by_domain.md#autonomous-driving) |
 | Social, Interactive-User & Scientific Worlds | **Social & User Simulation** | 55 | 24 (44%) | – / ◐ / ● | [View](docs/by_domain.md#social-user-simulation) |
 | Social, Interactive-User & Scientific Worlds | **Scientific & Clinical** | 22 | 7 (32%) | ◐ / ◐† / ● | [View](docs/by_domain.md#scientific-clinical) |
@@ -1352,14 +1356,14 @@ Legend: `●` Primary / strict | `◐` Partial / mixed | `–` Not covered.
 | Resource | Description |
 | :--- | :--- |
 | **[Interactive Web Explorer](https://tongji-cac-lab.github.io/Awesome-World-Models-for-LLM-Agents/)** (`docs/index.html`) | Search full summaries, filter across all axes/domains/years, copy BibTeX |
-| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of 460 full-text verified (+ 7 auto-pending) papers with 3-axis labels & summaries |
+| **[`data/papers.json`](data/papers.json)** ([schema](data/schema.json)) | Machine-readable living list of 460 full-text verified (+ 9 auto-pending) papers with 3-axis labels & summaries |
 | **[`data/transfer_audit_151.json`](data/transfer_audit_151.json)** | 151 deduplicated mechanism configurations (618 placements, 28 families; `N = 460` full-text audited corpus) |
 | **[`data/surveys.json`](data/surveys.json)** | Structured related-surveys comparison table |
 | **[`docs/survey_analysis.md`](docs/survey_analysis.md)** | Taxonomy diagram, 4-check rigor audit, 5 failure regimes, and transfer analysis |
 | **[`docs/taxonomy.md`](docs/taxonomy.md)** | Formal POMDP definitions, inclusion criteria, equations, and 6 open frontiers |
-| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 460 (+7)-paper tables with summaries grouped by application domain |
-| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 460 (+7)-paper tables with summaries grouped by coupling topology |
-| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways (388 (+7)) + 72 dedicated evaluation studies |
+| **[`docs/by_domain.md`](docs/by_domain.md)** | Full 460 (+9)-paper tables with summaries grouped by application domain |
+| **[`docs/by_coupling.md`](docs/by_coupling.md)** | Full 460 (+9)-paper tables with summaries grouped by coupling topology |
+| **[`docs/by_consumption.md`](docs/by_consumption.md)** | Multi-label method pathways (388 (+9)) + 72 dedicated evaluation studies |
 
 <a id="contributing-and-auto-update"></a>
 
